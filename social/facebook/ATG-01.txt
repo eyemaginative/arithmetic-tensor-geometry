@@ -1,0 +1,58 @@
+ATG — ARITHMETIC TENSOR GEOMETRY
+Facebook publication series · Release 0.1
+Publish only after the public site has been verified. Each anchor opens its corresponding laboratory.
+
+POST 01A — TENSOR PRODUCTS
+
+What happens when two vectors become one mathematical object?
+
+u = (2, 3)
+v = (4, 5)
+
+u ⊗ v = [ 8  10 ]
+        [12  15 ]
+
+Every entry is formed by multiplying one component of u by one component of v. The determinant is always zero: a nonzero outer product has rank one.
+
+Try it: change both vectors and see whether you can produce a nonzero determinant.
+
+Interactive laboratory: https://eyemaginative.github.io/arithmetic-tensor-geometry/lessons/ATG-01/#product
+
+#ArithmeticTensorGeometry #ATG #Mathematics #TensorAlgebra
+
+POST 01B — SHARED INDICES AND CONTRACTION
+
+What if three mathematical objects share one label?
+
+D(2) = e₁ ⊗ e₁ ⊗ e₁ + e₂ ⊗ e₂ ⊗ e₂
+
+This tensor has eight coefficients, but only two are nonzero. The same label must occur at every site.
+
+Contracting it against three dual vectors gives:
+S = x₁y₁z₁ + x₂y₂z₂
+
+Try x = (1,2), y = (3,4), z = (5,6). Can you predict S before opening the laboratory?
+
+Interactive laboratory: https://eyemaginative.github.io/arithmetic-tensor-geometry/lessons/ATG-01/#shared
+
+#ArithmeticTensorGeometry #ATG #TensorAlgebra #Mathematics
+
+POST 01C — THE GEOMETRY OF INFORMATION
+
+Can shared mathematical information have a geometric price?
+
+w = n × Δ × log₂(d)
+
+Δ = half the convex-hull perimeter
+ d = shared index dimension
+ n = independent tensor copies
+
+For a unit equilateral triangle, Δ = 1.5. With d = 8 and n = 2, w = 9.
+
+Move the third point. Change the index dimension. Increase the number of copies. Watch the geometric price respond in real time.
+
+Interactive laboratory: https://eyemaginative.github.io/arithmetic-tensor-geometry/lessons/ATG-01/#price
+
+This illustrates the shared-index price construction, not a general tensor price solver or proof of the wider research theory.
+
+#ArithmeticTensorGeometry #ATG #Mathematics #TensorGeometry
