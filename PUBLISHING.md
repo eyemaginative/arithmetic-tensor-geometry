@@ -1,9 +1,11 @@
-# Publication instructions
+# Publication policy — v0.2.0
 
-Target: https://github.com/eyemaginative/arithmetic-tensor-geometry (main, /docs).
+This cumulative release is approved for manual publication by the project owner. The parent public commit is `06a64b53648005871bf63f5683fd38feddb0c59c` (v0.1.0).
 
-Owner approved licensing on December 14, 2026. Remote publication remains manual. Verify SHA256SUMS.txt and use a fresh clone dedicated to ATG. Copy only the manifest-listed files and the manifest itself into the clone (not the enclosing folder). Include dotfiles. Review the staged files and README replacement before committing; review the commit before pushing. Never copy credentials, personal files or private project files. Do not force-push. No remote operations are performed by this package.
+- Extract into a separate release directory. Do not overwrite development source or the existing publication clone.
+- Verify SHA256SUMS.txt against the independently supplied manifest hash and every listed file. Run `python -B -m unittest discover -s tests -v` and `node tests/test_networks.js` if tools are already installed.
+- Use a fresh, isolated clone of the public ATG repository. Check the exact parent commit, stage only the release inventory, and verify the staged Git tree against the supplied release tree hash.
+- Review the staged diff. The owner must separately authorize the local commit and the ordinary fast-forward push to main. No force push, GitHub settings changes or UTT4 access.
+- GitHub Pages remains configured for main /docs. After pushing, verify the Pages deployment at the exact new commit, homepage, ATG-02 laboratories, and the original ATG-01 lesson. Check Facebook previews separately before social sharing.
 
-GitHub Pages is already configured for main /docs. After authorized publication, inspect the deployment and visit https://eyemaginative.github.io/arithmetic-tensor-geometry/. Verify live laboratories and the Facebook preview before sharing posts.
-
-Local preview: open docs/index.html or run `python -m http.server --directory docs 8080` from the project root.
+Original software: MIT. Original educational material: CC BY 4.0. See LICENSE.md. No new deployment or social posting is asserted by this package.

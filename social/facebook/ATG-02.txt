@@ -1,0 +1,25 @@
+Publication-ready teaching drafts — share only after the live ATG-02 deployment is verified.
+
+ATG-02.01 — When a tensor network becomes a calculation
+
+Cᵢₖ = Σⱼ Aᵢⱼ Bⱼₖ
+
+Connect two tensors along a compatible shared index. Sum over that index. What remains is another tensor. Matrix multiplication is a familiar instance of this network operation.
+
+Explore the laboratory: https://eyemaginative.github.io/arithmetic-tensor-geometry/lessons/ATG-02/#contraction
+
+ATG-02.02 — Change the inside, preserve the outside
+
+(AG)(G⁻¹B) = AB
+
+An invertible change of basis and its inverse cancel on a contracted edge. The internal representations can change without changing the final tensor.
+
+Explore: https://eyemaginative.github.io/arithmetic-tensor-geometry/lessons/ATG-02/#gauge
+
+ATG-02.03 — What local transformations cannot do
+
+A local linear map cannot increase the matrix rank of any tensor flattening. Project a binary shared-index tensor onto one simple summand. The cut ranks drop from (2,2,2) to (1,1,1). Local maps acting on that simple tensor alone cannot reconstruct the original shared-index tensor.
+
+Explore: https://eyemaginative.github.io/arithmetic-tensor-geometry/lessons/ATG-02/#restriction
+
+#ATG #TensorNetworks #Mathematics #ArithmeticTensorGeometry
