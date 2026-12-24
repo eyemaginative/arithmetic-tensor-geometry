@@ -1,0 +1,21 @@
+ATG-06 — The Strange Geometry of P-adic Numbers (share only after live deployment and Facebook preview verification)
+
+How far apart are 1 and 1001?
+
+In ordinary arithmetic, 1000 units. In 2-adic arithmetic, only 1/8.
+
+Why? 1000 = 2³ × 125, and the 2-adic distance is 2⁻³. Divisibility by powers of a prime determines a different geometry.
+
+Our sixth interactive lesson lets you:
+• Compare ordinary and p-adic distance.
+• Build compatible p-adic digits, including the digits of −1.
+• Explore nested residue classes and the strong triangle inequality.
+• Lift roots from modulo p to higher powers, with branches that can die or split.
+
+Try lifting the roots of X²−2 modulo 7: (3,4) become (10,39) modulo 49, then (108,235) modulo 343.
+
+This is classical foundational mathematics preparing us for the arithmetic side of tensor geometry. See the exact calculations and work through the exercises.
+
+https://eyemaginative.github.io/arithmetic-tensor-geometry/lessons/ATG-06/
+
+Independent mathematical education · Free interactive laboratories · No login required

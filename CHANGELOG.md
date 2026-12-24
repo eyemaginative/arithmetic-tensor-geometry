@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.6.0 — December 24, 2026
+
+- ATG-06: p-adic valuation, absolute value and distance, compatible finite rational residues, ultrametric residue trees and finite Hensel-style root lifting.
+- Four independent laboratories, exact Python and JavaScript functions, eight mastery exercises and answers, original social preview and publication draft.
+- Prior lessons and mathematical sources preserved.
+- Owner reported all ten functional browser acceptance checks passed, including repeated roots that fail to lift and that branch.
+- Parent v0.5.0 manually published at `c6a8a60931a0a48103542d131f204edb176eb43b`; GitHub Pages success and live ATG-05 retrieval verified.
+
 ## v0.5.0 — December 24, 2026
 
 - ATG-05: exact real quadratic fields, conjugation, trace, norm and minimal polynomials.
