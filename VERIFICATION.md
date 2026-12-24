@@ -1,35 +1,24 @@
-# ATG v0.3.0 — release verification
+# ATG v0.4.0 — release verification
 
-- Parent v0.2.0 archive SHA-256: `722c86e8e95440275b9ee87994ceb1d7955777ca5d181d12fba4f0562cfaec52`. All 27 parent manifest entries verified. The reconstructed 28-file Git tree exactly matches the remote tree `8611a27bff0bb04d5a7b3fdd0940b108a902036d` at public commit `68516499b5fec4af22d56ec3d215b5c51dc384a9`. Owner confirmed v0.2.0 browser and Facebook preview after re-scraping.
-- Python unittest: 34/34 PASS (9 ATG-01, 12 ATG-02, 13 ATG-03). ATG-03 includes support identity, hull and degenerate cases, sample convergence on reference shapes, translation, rotation, scaling, diagonal price and agreement with ATG-01.
-- Node numerical regression: ATG-02 216 map combinations and 11 shear cases PASS. ATG-03 six reference shape cases and 864 scale/rotation/translation combinations PASS, plus support identities, quadrature, validation, price and ATG-01 agreement.
-- Node simulated UI event smoke test: PASS for initialization, all seven shape choices, angle, interior site, transformations, dimensions, copies, sample count, four resets and finite SVG attributes. This is a mock DOM and NOT a browser rendering test.
-- Local links/anchors/assets: 51/51 PASS; JavaScript syntax PASS. Preview image: original 1200 × 630 PNG, visually inspected. Published ATG-01 and ATG-02 lesson HTML, scripts, media, numerical code, and tests unchanged. No changes to licenses.
-- Independent Chromium launch failed because the installed shell wrapper could not locate its browser executable. Real browser rendering and responsive layout were not independently tested by the assistant. Owner reported all 12 browser checks as PASS on December 24, 2026, while noting that they are still learning the arithmetic. This is reported functional acceptance, not independent certification of the mathematical claims. Final homepage label and live Facebook preview remain pending.
-- No remote writes; prepared for manual publication subject to separate owner authorization. Formulas refer to the specific planar shared diagonal index and independent tensor-power copies, not a general asymptotic spectrum solver.
+- Parent release archive SHA-256: `432c6d2a7f2c5f12e745a58e9805868a9636e524294aa758b2b41256d898ae74`. All 36 parent manifest entries verified; the reconstructed 37-file Git tree exactly matches `8e73c16032ff4691607d7b702ac1dc95a3afa76a` at published commit `bf6f1c922c92e43f22f73c41cf3cfae408f53c73`. GitHub Pages deployment 51604154140 succeeded; live ATG-03 retrieval verified. ATG-03 Facebook preview not reported yet.
+- Python unittest: 46/46 PASS (34 prior, 12 new). JavaScript ATG-04: 81 explicit row-support cut profiles and 2,025 exact power comparisons pass. Rank/subrank bounds, diagonal operations, conversion obstruction, rate bounds and validation pass.
+- Earlier Node regression: 216 ATG-02 local map combinations, 11 shear cases, 864 ATG-03 transformation cases, and ATG-03 simulated UI pass.
+- ATG-04 UI: dependency-free simulated DOM event smoke test passes initialization, seven presets, custom controls, all four resets, cut status, exact powers, rate, root bounds, and finite SVG attributes. Not a browser or layout engine.
+- Local links/anchors/assets: 68/68 PASS, JavaScript syntax PASS, original 1200 × 630 social image visually inspected. Previous lesson pages, code, media and tests unchanged. No license changes.
+- Owner reported all ten functional browser checks as PASS on December 24, 2026, including responsive layout and prior module regression. The local Chromium executable was unavailable during candidate development; browser rendering was not independently tested by the assistant. Final homepage label, live deployment and social preview remain pending.
+- Mathematical scope: fixed three-site tensors over a field; four independent wire dimensions; three cut spectral points and elementary bounds only. A passed cut test is not a conversion proof. Full Strassen duality theorem is cited, not proved or implemented. No remote writes.
 
-## Owner browser acceptance
+## Owner browser acceptance (functional checks, not independent certification of research claims)
 
-Open docs/index.html locally; open ATG-03 from the homepage. No installation required.
+1. Homepage: v0.4.0 label, navigate to ATG-04.
+2. Default diagonal choices a=2,b=3,n=3 show 5, 6 and 8.
+3. Source pair AB dimension 2 has cut profile (2,2,1), target three-way dimension 2 has (2,2,2); cut C is blocked, rate bound 0.
+4. Choose source three-way dimension 2 and target three-way dimension 4. Source copies 1/target copies 1 obstruct; set source copies 2, target copies 1: all cuts pass, necessary rate upper bound 0.5.
+5. Choose source three pair indices of dimension 2 each; source profile (4,4,4), rank root bounds [4,8], subrank root bounds [1,4].
+6. Set source to three-way shared dimension 2, examine source, power 3: rank and subrank power bounds both [8,8], roots both 2.
+7. Change target to all dimensions 1: rate displays no finite cut bound; cut success is explicitly not a proof of conversion.
+8. Move a source or target dimension slider: diagram, cut profile and derived results update.
+9. Verify all four reset buttons.
+10. Check narrow-window layout and that the original ATG-01 through ATG-03 modules still function.
 
-1. Homepage: v0.3.0 label and new lesson navigation.
-2. Default equilateral triangle: P = 3.0000; mean width = 0.9549; normalized Δ = 1.5000; projection at 45° = 0.9659; original price = 1.5000.
-3. At angle 0°, directional width = 1.0000; rotating direction moves the interval.
-4. Unit square: P = 4.0000; Δ = 2.0000. Add centroid site: 4 hull vertices / 5 sites with unchanged widths.
-5. Segment length two: P = 4.0000, Δ = 2.0000. Collinear shape has same Δ. Coincident sites: width, P, Δ and price all zero.
-6. Numerical mean width: increase samples to 512; for square, estimate is within 0.00003 of P/π.
-7. Translation and rotation: for unit square scale 1, transformed Δ = 2.0000.
-8. Scaling: unit square scale 3 gives transformed Δ = 6.0000; scale 0 gives zero.
-9. Price: unit square, scale 3, d = 8, n = 2 gives original price 12 and transformed 36; d = 1 gives zero.
-10. Reset sites, samples, transformation and price independently; verify the respective controls return to defaults.
-11. Responsive layout at narrow mobile width: controls and diagrams visible and usable without page overflow.
-12. ATG-01 and ATG-02 regression: open lesson and operate original laboratories.
-
-All 12 checks reported PASS for the candidate. Finalization changes release labels, documentation, and Facebook draft heading only; the complete lesson HTML pages, math code, tests and media are unchanged. Local commit and public push require separate manual owner authorization.
-
-## Hand-check reference
-
-- Unit square: P = 1+1+1+1 = 4; normalized mean width Δ = P/2 = 2. At 0°, projection interval is [0,1]; at 45°, the extreme values are 0 and √2.
-- Dimension eight means log₂ 8 = 3. Two independent copies of the unit square have price 2 × 2 × 3 = 12. Tripling the side length makes P = 12, Δ = 6, and the transformed price 36.
-- Equilateral side-one triangle: P = 3; ordinary mean width = 3/π ≈ 0.9549; Δ = 1.5. A segment of length two has generalized perimeter 4 and Δ = 2. Coincident sites have Δ = 0.
-- The ordinary mean width and normalized mean width have different definitions. The exact geometric identity does not constitute a proof of the general arithmetic tensor geometry research claims.
+All ten checks reported PASS on the candidate. Finalization changes only release labels, documentation, and the Facebook draft heading, with the tested lesson HTML, code, media, and tests unchanged. Local commit and public push require separate owner authorization.

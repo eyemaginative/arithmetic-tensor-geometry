@@ -1,0 +1,20 @@
+ATG-04 — ASYMPTOTIC SPECTRA OF TENSORS
+Publication-ready drafts — share after v0.4.0 deployment and Meta Sharing Debugger acceptance.
+
+POST 1 — Add choices or combine choices?
+Imagine two shared labels with 2 and 3 possibilities.
+Choosing one group gives 2+3=5. Choosing one label from each group gives 2×3=6. Repeating a two-valued shared index three times gives 2³=8.
+Explore direct sums, tensor products and powers:
+https://eyemaginative.github.io/arithmetic-tensor-geometry/lessons/ATG-04/#operations
+
+POST 2 — Three stations, three tests
+A pair of stations A and B share a two-valued index; C is independent. The three single-site cut ranks are (2,2,1). A three-way shared two-valued index has ranks (2,2,2).
+Local linear maps alone cannot increase a cut rank. C's rank cannot become 2, so this conversion is impossible by such maps alone.
+https://eyemaginative.github.io/arithmetic-tensor-geometry/lessons/ATG-04/#spectral
+
+POST 3 — What happens as we repeat a tensor?
+Three copies of a dimension-two diagonal give 8 shared labels. The cube root of 8 is 2. Asymptotic tensor quantities use a root to express per-copy growth.
+Three cut ranks give useful obstructions and bounds, not the full spectrum; passing the tests is not proof that a conversion exists.
+https://eyemaginative.github.io/arithmetic-tensor-geometry/lessons/ATG-04/
+
+#ArithmeticTensorGeometry #Mathematics #TensorAlgebra #Education #AsymptoticSpectrum

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATG-04 | Asymptotic Spectra of Tensors</title>
+<meta name="description" content="Learn tensor operations, cut spectral points, local restriction obstructions and asymptotic rank bounds.">
+<link rel="canonical" href="https://eyemaginative.github.io/arithmetic-tensor-geometry/lessons/ATG-04/">
+<meta property="og:type" content="website"><meta property="og:title" content="ATG-04 | Asymptotic Spectra of Tensors">
+<meta property="og:description" content="Add and combine shared indices, test local transformations and investigate asymptotic tensor bounds.">
+<meta property="og:url" content="https://eyemaginative.github.io/arithmetic-tensor-geometry/lessons/ATG-04/">
+<meta property="og:image" content="https://eyemaginative.github.io/arithmetic-tensor-geometry/assets/images/atg04-preview.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three tensor sites connected by shared indices, illustrating the three cut ranks and copy inequalities">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:dark;--bg:#101b2a;--panel:#182638;--border:#34465c;--ink:#edf4fa;--muted:#aebfd2;--teal:#62e2d1;--gold:#f4c675}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,sans-serif}header{border-bottom:1px solid var(--border);background:linear-gradient(120deg,#14263b,#11202d)}main,header .inner{max-width:1000px;margin:auto;padding:24px}h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.1;margin:14px 0}h2{font-size:1.6rem;line-height:1.25;margin-top:0}h3{font-size:1.13rem;margin-top:18px}p{margin:9px 0 15px}a{color:var(--teal)}.eyebrow,.tag{font-size:.78rem;font-weight:700;letter-spacing:.12em;color:var(--teal);text-transform:uppercase}.tag{color:var(--gold)}.muted,small{color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}nav a,button{display:inline-block;padding:9px 14px;border:1px solid var(--border);border-radius:8px;background:#203348;text-decoration:none;color:var(--ink);font:inherit;cursor:pointer;touch-action:manipulation}nav a:hover,button:hover{border-color:var(--teal)}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:clamp(14px,3vw,27px);margin:20px 0 32px;scroll-margin-top:16px}.card>.tag{margin-bottom:10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:20px}.grid>*{min-width:0}.lab{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px}.lab>*{min-width:0}.formula{font:600 clamp(1rem,3.4vw,1.35rem)/1.5 Georgia,serif;background:var(--bg);border-left:3px solid var(--teal);padding:15px;margin:16px 0;overflow-wrap:anywhere}.control{display:block;margin:12px 0}label{display:block;font-weight:600}input[type=range]{display:block;width:100%;accent-color:var(--teal);margin:10px 0 16px}select{display:block;width:100%;background:#101b2a;color:var(--ink);border:1px solid var(--border);padding:10px;border-radius:6px;font:inherit}output{float:right;color:var(--teal);font-variant-numeric:tabular-nums}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:10px;margin:16px 0}.metric{background:var(--bg);padding:12px;border-radius:9px;min-width:0}.metric strong{display:block;font-size:clamp(1.2rem,3.2vw,1.65rem);color:var(--teal);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.metric small{display:block}
+svg{width:100%;height:auto;display:block;background:var(--bg);border:1px solid var(--border);border-radius:10px}svg text{font-family:system-ui,sans-serif;fill:#c5d5e6;font-size:12px}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin:8px 0}.swatch{display:inline-block;width:13px;height:4px;vertical-align:middle;margin-right:5px;background:var(--teal)}.gold{background:var(--gold)}.pale{background:#91a4b9}details{border-top:1px solid var(--border);padding:12px 0}summary{cursor:pointer;font-weight:650;color:var(--teal)}footer{padding:24px 0;border-top:1px solid var(--border);color:var(--muted)}code{color:#c2f5ed}li{margin-bottom:9px}.coordinates{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.status{padding:12px;border-left:3px solid var(--gold);background:#101b2a}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.check{display:flex;align-items:center;gap:9px;font-weight:400}input[type=checkbox]{accent-color:var(--teal);width:18px;height:18px}figure{margin:0}figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:8px;border:1px solid var(--border);text-align:right}td:first-child,th:first-child{text-align:left}th{color:var(--muted);font-size:.84rem}.tablewrap{overflow:auto}
+@media(max-width:700px){.lab{grid-template-columns:1fr}main,header .inner{padding:15px}nav a,button{padding:8px 10px}.card{margin-top:16px}.metrics{grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr))}}
+
+.diagram{max-height:300px}.wire-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px}.wire-controls label{font-size:.88rem}.wire-controls input{margin-bottom:8px}.profile{display:flex;justify-content:space-around;align-items:center;gap:6px;font-variant-numeric:tabular-nums}.profile>div{flex:1;text-align:center;padding:10px 5px;background:var(--bg);border-radius:8px;min-width:0}.profile strong{display:block;color:var(--teal);font-size:1.55rem;overflow-wrap:anywhere}.ok{color:var(--teal)}.blocked{color:#ffb0b0}.status.obstructed{border-color:#ffb0b0}.steps{padding-left:1.4em}.tile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:5px;margin:10px 0}.tile{padding:5px 1px;text-align:center;background:#203e4d;border:1px solid #477b81;border-radius:6px;font-size:.82rem;overflow-wrap:anywhere}.tile.alt{background:#403b30;border-color:#a38349;color:#f4c675}.compact{font-size:.9rem}.number{overflow-wrap:anywhere}.tablewrap td{overflow-wrap:anywhere}.tablewrap table{table-layout:fixed}.tablewrap th{white-space:normal}
+</style></head><body>
+<header><div class="inner"><div class="eyebrow">ATG · Module 04 · Algebraic foundations</div><h1>Asymptotic spectra of tensors</h1><p>Discover quantities that survive changes of basis, obey simple addition and multiplication laws, and reveal when a tensor conversion is impossible.</p><nav aria-label="Lesson navigation"><a href="../../index.html">Library</a><a href="../ATG-03/index.html">ATG-03</a><a href="#operations">Operations</a><a href="#spectral">Cut ranks</a><a href="#conversion">Conversion</a><a href="#powers">Asymptotics</a><a href="#exercises">Exercises</a></nav></div></header>
+<main>
+<section class="card">
+<h2>Start with a familiar idea: shared labels</h2>
+<p>Imagine three stations A, B and C. Each can record the same label. If a label has two possibilities, 0 and 1, the three stations can agree on either (0,0,0) or (1,1,1). There are two shared possibilities, not eight independent possibilities.</p>
+<div class="formula">D₂ = e₀⊗e₀⊗e₀ + e₁⊗e₁⊗e₁</div>
+<p>In general D<sub>d</sub> represents d shared possibilities. We will ask how mathematical quantities change when we combine such objects, transform each station locally, or repeat a tensor many times. The experiments below use exact integers and selected three-site wire-product tensors. They do not solve general tensor rank.</p>
+</section>
+
+<section class="card" id="operations">
+<div class="tag">Laboratory A · direct sum and tensor product</div><h2>Add choices, or combine choices?</h2>
+<p>Suppose a first label has two possibilities and a second has three. If we make a choice from either group, with a tag to tell them apart, there are five possibilities. If we make both choices, there are six ordered pairs.</p>
+<div class="grid">
+<div><label for="a">First dimension a <output id="aVal"></output></label><input id="a" type="range" min="1" max="5" value="2" step="1"></div>
+<div><label for="b">Second dimension b <output id="bVal"></output></label><input id="b" type="range" min="1" max="5" value="3" step="1"></div></div>
+<div class="grid">
+<div><h3>Direct sum D<sub>a</sub> ⊕ D<sub>b</sub></h3><div class="tile-grid" id="sumTiles"></div><p class="formula" id="sumEquation"></p><p>Disjoint labeled alternatives. Local spaces add dimensions.</p></div>
+<div><h3>Tensor product D<sub>a</sub> ⊗ D<sub>b</sub></h3><div class="tile-grid" id="productTiles"></div><p class="formula" id="productEquation"></p><p>Independent paired choices. Corresponding local spaces multiply dimensions.</p></div></div>
+<label for="diagCopies">Repeat D<sub>a</sub> n times <output id="diagCopiesVal"></output></label><input id="diagCopies" type="range" min="1" max="12" step="1" value="3">
+<div class="formula" id="powerEquation"></div>
+<button id="resetOps">Reset operations</button>
+<h3>Hand calculation</h3>
+<p>Set a = 2, b = 3, n = 3. Compute 2 + 3 = 5, 2 × 3 = 6 and 2 × 2 × 2 = 8. The laboratory reproduces these values exactly.</p>
+<p>Formally, grouping tensor factors by site gives D<sub>a</sub> ⊕ D<sub>b</sub> ≅ D<sub>a+b</sub> and D<sub>a</sub> ⊗ D<sub>b</sub> ≅ D<sub>ab</sub>. The symbol ≅ means equivalent after relabeling local bases, not that the raw arrays are literally identical before regrouping.</p>
+</section>
+
+<section class="card" id="spectral">
+<div class="tag">Laboratory B · spectral points and cuts</div><h2>Three stations, three tests</h2>
+<p>Use four independent shared indices: one on each pair AB, AC, BC and one on ABC. A dimension-one index is trivial. These are products of shared diagonal tensors placed at the named sites; the missing factors of a pair index are one-dimensional.</p>
+<div class="grid">
+<div>
+<label for="sourcePreset">Source configuration S</label>
+<select id="sourcePreset"><option value="pairAB">Pair AB, dimension 2</option><option value="pairAC">Pair AC, dimension 2</option><option value="pairBC">Pair BC, dimension 2</option><option value="shared2">Three-way shared dimension 2</option><option value="shared4">Three-way shared dimension 4</option><option value="triangle">Three pair indices, dimension 2 each</option><option value="trivial">All dimensions 1</option><option value="custom">Custom</option></select>
+<div class="wire-controls" id="sourceControls"></div>
+<svg class="diagram" id="sourceDiagram" viewBox="0 0 400 290" role="img" aria-label="Source wire diagram"></svg>
+<div class="profile" id="sourceProfile"></div>
+</div>
+<div>
+<label for="targetPreset">Target configuration T</label>
+<select id="targetPreset"><option value="pairAB">Pair AB, dimension 2</option><option value="pairAC">Pair AC, dimension 2</option><option value="pairBC">Pair BC, dimension 2</option><option value="shared2" selected>Three-way shared dimension 2</option><option value="shared4">Three-way shared dimension 4</option><option value="triangle">Three pair indices, dimension 2 each</option><option value="trivial">All dimensions 1</option><option value="custom">Custom</option></select>
+<div class="wire-controls" id="targetControls"></div>
+<svg class="diagram" id="targetDiagram" viewBox="0 0 400 290" role="img" aria-label="Target wire diagram"></svg>
+<div class="profile" id="targetProfile"></div>
+</div></div>
+<p class="muted compact">A subdued connection has dimension one. The central circle represents the independent index shared by all three sites. The drawings encode topology, not geometric distances or physical wire prices.</p>
+<button id="resetWires">Reset source and target</button>
+<h3>Compute the three cut ranks</h3>
+<div class="formula">r<sub>A</sub> = d<sub>AB</sub>d<sub>AC</sub>d<sub>ABC</sub><br>r<sub>B</sub> = d<sub>AB</sub>d<sub>BC</sub>d<sub>ABC</sub><br>r<sub>C</sub> = d<sub>AC</sub>d<sub>BC</sub>d<sub>ABC</sub></div>
+<p>For example AB dimension 2, all others 1, gives (2, 2, 1): A and B share a nontrivial label, but C is independent. A cut groups one site against the other two and regards the tensor as a matrix. Each independent index crossing the cut contributes its dimension to that matrix's rank. More formally, after regrouping, crossing diagonal index factors give matrices of rank d; factors entirely on the other side or entirely on the selected side are nonzero vectors and contribute rank 1. Kronecker product ranks multiply.</p>
+<h3>What a spectral point does</h3>
+<p>For a fixed tensor order and field, take tensors up to equivalence by local restrictions (including harmless changes of local bases or zero padding). Their direct sum and tensor product form a semiring. A spectral point φ maps these objects into nonnegative real numbers, respecting the following rules.</p>
+<ol class="steps"><li><strong>Additivity:</strong> φ(S ⊕ T) = φ(S) + φ(T).</li><li><strong>Multiplicativity:</strong> φ(S ⊗ T) = φ(S)φ(T).</li><li><strong>Normalization:</strong> φ(D<sub>d</sub>) = d, including φ(0) = 0.</li><li><strong>Monotonicity:</strong> if T is a local linear restriction of S, φ(T) ≤ φ(S).</li></ol>
+<p>Each single-site flattening rank is such a spectral point: direct sums form block-diagonal flattenings (up to zero columns), tensor products form Kronecker products after permutations, and multiplying matrices by local maps cannot increase rank. These three examples are not the full spectrum.</p>
+<div class="tablewrap"><table><thead><tr><th>Operation</th><th>Cut A</th><th>Cut B</th><th>Cut C</th></tr></thead><tbody id="profileOps"></tbody></table></div>
+<p>These operations report cut ranks only; a direct sum of wire products is not generally another wire product of the four displayed dimensions.</p>
+</section>
+
+<section class="card" id="conversion">
+<div class="tag">Laboratory C · local restriction obstruction</div><h2>Can the source produce the target?</h2>
+<p>Local linear maps at A, B and C act independently; they are not allowed to introduce additional shared indices. In ATG-02 we proved that none of the three cut ranks can increase.</p>
+<div class="grid"><div><label for="sourceCopies">Source copies m <output id="sourceCopiesVal"></output></label><input id="sourceCopies" type="range" min="1" max="18" value="1"></div><div><label for="targetCopies">Target copies n <output id="targetCopiesVal"></output></label><input id="targetCopies" type="range" min="1" max="18" value="1"></div></div>
+<div class="formula">S<sup>⊗m</sup> → T<sup>⊗n</sup> requires r<sub>i</sub>(S)<sup>m</sup> ≥ r<sub>i</sub>(T)<sup>n</sup> for every cut i</div>
+<div class="tablewrap"><table><thead><tr><th>Cut</th><th>Source power</th><th>Target power</th><th>Test</th></tr></thead><tbody id="conversionRows"></tbody></table></div>
+<div id="conversionStatus" class="status" aria-live="polite"></div>
+<div class="metrics"><div class="metric"><small>Necessary rate upper bound (target copies / source copy)</small><strong id="rateBound"></strong></div><div class="metric"><small>Requested rate n/m</small><strong id="requestedRate"></strong></div></div>
+<button id="resetConversion">Reset copy counts</button>
+<h3>Hand calculation: a conversion that is impossible</h3>
+<p>With source a dimension-two AB pair and target all three sites sharing dimension two, the profiles are (2,2,1) and (2,2,2). C would have to increase its rank from 1 to 2. The conversion is impossible using only these local maps. Repeating the source does not fix C: every power of 1 is 1.</p>
+<p>For three positive ranks, take logarithms of every necessary inequality. Whenever r<sub>i</sub>(T) &gt; 1, n/m ≤ log r<sub>i</sub>(S) / log r<sub>i</sub>(T). The smallest such ratio gives a necessary upper bound. If all target ranks are 1, these cuts give no finite rate bound. Passing the displayed inequalities is <strong>not proof that a conversion exists</strong>.</p>
+</section>
+
+<section class="card" id="powers">
+<div class="tag">Laboratory D · asymptotic bounds</div><h2>What happens as the number of copies grows?</h2>
+<p>Tensor rank R(T) is the minimum number of simple tensor products in a sum representing T. Subrank Q(T) is the largest d such that a local restriction can produce D<sub>d</sub> from T. For nonzero tensors these are positive integers.</p>
+<div class="formula">R̃(T) = lim<sub>n→∞</sub> R(T<sup>⊗n</sup>)<sup>1/n</sup> &nbsp; · &nbsp; Q̃(T) = lim<sub>n→∞</sub> Q(T<sup>⊗n</sup>)<sup>1/n</sup></div>
+<p>Rank is submultiplicative and subrank is supermultiplicative under tensor products; the appropriate root limits exist (by the subadditive/superadditive limit lemma applied to logarithms). The roots account for repeated copies without treating exponential growth as a new per-copy cost.</p>
+<div class="grid"><div><label for="boundChoice">Tensor to examine</label><select id="boundChoice"><option value="source">Source S</option><option value="target">Target T</option></select></div><div><label for="boundCopies">Power n <output id="boundCopiesVal"></output></label><input id="boundCopies" type="range" min="1" max="12" step="1" value="3"></div></div>
+<div class="metrics"><div class="metric"><small>Rank root bounds (all n)</small><strong id="rankRoot"></strong></div><div class="metric"><small>Subrank root bounds (all n)</small><strong id="subrankRoot"></strong></div></div>
+<div class="tablewrap"><table><thead><tr><th>Quantity for selected tensor power</th><th>Lower bound</th><th>Upper bound</th></tr></thead><tbody id="powerRows"></tbody></table></div>
+<p id="boundReason" class="status"></p>
+<button id="resetBounds">Reset asymptotic controls</button>
+<h3>Where the bounds come from</h3>
+<p>All cut ranks are lower bounds on rank. Expanding all independent wire labels gives at most d<sub>AB</sub>d<sub>AC</sub>d<sub>BC</sub>d<sub>ABC</sub> simple terms, so it is an upper bound on rank. To obtain a diagonal of dimension d<sub>ABC</sub>, select a fixed label on each pair index at the two corresponding sites. Every subrank is at most the smallest cut rank. The same arguments hold for powers, and taking roots gives the displayed uniform bounds.</p>
+<p>Set source to three-way shared dimension two. Rank and subrank are both exactly 2; for three copies both are 8, whose cube root is 2. Now select three pair indices each dimension two. The cut ranks are (4,4,4), rank bounds [4,8], subrank bounds [1,4]. These are bounds, not necessarily the actual quantities; the root intervals do not improve just because this simple calculation is repeated.</p>
+<h3>The asymptotic spectrum theorem</h3>
+<p>Strassen's asymptotic spectral theory relates the regularized rank and subrank to all spectral points under the tensor restriction preorder. In the standard tensor semiring over a field, the asymptotic rank is the maximum spectral value and the asymptotic subrank is the minimum spectral value. This theorem is cited, not proved here. We only compute three cut spectral points and simple constructive bounds; optimizing over these three is not optimizing over the full spectrum.</p>
+<div class="formula">R̃(T) = max<sub>φ∈X</sub> φ(T) &nbsp; · &nbsp; Q̃(T) = min<sub>φ∈X</sub> φ(T)</div>
+<p>For the diagonal D<sub>d</sub> every spectral point is d, so these values agree. For general tensors the full spectrum may distinguish different capabilities that the three cut ranks cannot separate.</p>
+</section>
+
+<section class="card" id="exercises"><h2>Mastery exercises</h2><p>Work each simple calculation on paper before revealing the explanation.</p>
+<details><summary>1. D₂ ⊕ D₄ and D₂ ⊗ D₄: how many possibilities?</summary><p>Six labeled alternatives; eight ordered pairs. Therefore the resulting diagonals are D₆ and D₈.</p></details>
+<details><summary>2. Three copies of D₃: how many shared labels?</summary><p>3 × 3 × 3 = 27. Each spectral point gives 27 on the power, and its cube root is 3.</p></details>
+<details><summary>3. AB = 2, AC = 3, BC = 1, ABC = 2: what are the three cut ranks?</summary><p>A: 2×3×2 = 12. B: 2×1×2 = 4. C: 3×1×2 = 6.</p></details>
+<details><summary>4. Why cannot a pair AB produce D₂ by local maps?</summary><p>C has cut rank 1 in the source and 2 in D₂. A local linear restriction cannot increase that rank.</p></details>
+<details><summary>5. D₂ powers to D₄ powers: how many source copies for three target copies?</summary><p>D₄³ has 64 shared possibilities. D₂⁶ has 64, while D₂⁵ has only 32. Six copies are necessary and sufficient here by diagonal equivalence.</p></details>
+<details><summary>6. What does an all-pass cut comparison tell us?</summary><p>Only that these three necessary inequalities do not obstruct the conversion. Other obstructions can exist; a constructive local map or a general theorem is needed to establish feasibility.</p></details>
+<details><summary>7. Triangle of three dimension-two pair wires: find rank and subrank bounds.</summary><p>Profile (4,4,4), rank between 4 and 8, subrank between 1 and 4. These simple bounds alone do not identify the exact rank or subrank.</p></details>
+<details><summary>8. Why take an n-th root in asymptotic rank?</summary><p>If the rank of n copies were exactly 5ⁿ, the root would be 5. The root converts exponential growth into a per-copy growth scale; with submultiplicative rank, the regularized value may be lower than the single-copy rank.</p></details>
+</section>
+<section class="card"><h2>Connection to Euclidean and arithmetic tensor geometry</h2>
+<p>ATG-03 taught the planar geometry of one shared index. The research introduces geometry-dependent scaled logarithms of spectral invariants. The algebraic examples here prepare the language but do not construct the full geometry-dependent family or prove its classification. An individual flattening rank does not by itself encode spatial distances.</p>
+<ul><li><a href="https://www.math.ias.edu/~avi/PUBLICATIONS/Wigderson_Zuiddam_Final_2025.pdf">Avi Wigderson and Jeroen Zuiddam, Asymptotic Spectra: Theory, Applications and Extensions</a>.</li><li><a href="https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026">Euclidean geometry in the asymptotic spectrum of tensors</a>.</li><li><a href="https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026">Arithmetic tensor geometry</a>.</li></ul>
+<p>Next: ATG-05, arithmetic geometry and number fields.</p></section>
+<footer>Independent educational project · <a href="../../index.html">Library</a> · <a href="../../licenses.html">Licenses and attribution</a></footer>
+</main><script src="../../assets/js/atg04.js"></script><script src="../../assets/js/atg04-ui.js"></script></body></html>

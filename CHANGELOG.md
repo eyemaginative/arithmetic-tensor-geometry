@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.4.0 — December 24, 2026
+
+- ATG-04: four laboratories, intuitive introductions, hand calculations, formal explanations and eight exercises.
+- Added exact integer wire-product cut profiles and power comparisons; rank/subrank bounds are explicitly limited to the example family.
+- Preserved ATG-01 through ATG-03 lesson pages, media, educational code and regression tests.
+- Owner reported all ten functional browser acceptance checks passed.
+- Confirmed future virtual laboratory design: mathematics governs the environment and gameplay; game development is deferred.
+- Parent v0.3.0 manually published at `bf6f1c922c92e43f22f73c41cf3cfae408f53c73`; GitHub Pages success and live ATG-03 retrieval verified.
+
 ## v0.3.0 — December 24, 2026
 
 - Four ATG-03 laboratories, derivations, eight exercises and solutions.
