@@ -1,24 +1,28 @@
-# ATG v0.4.0 — release verification
+# ATG v0.5.0 — release verification
 
-- Parent release archive SHA-256: `432c6d2a7f2c5f12e745a58e9805868a9636e524294aa758b2b41256d898ae74`. All 36 parent manifest entries verified; the reconstructed 37-file Git tree exactly matches `8e73c16032ff4691607d7b702ac1dc95a3afa76a` at published commit `bf6f1c922c92e43f22f73c41cf3cfae408f53c73`. GitHub Pages deployment 51604154140 succeeded; live ATG-03 retrieval verified. ATG-03 Facebook preview not reported yet.
-- Python unittest: 46/46 PASS (34 prior, 12 new). JavaScript ATG-04: 81 explicit row-support cut profiles and 2,025 exact power comparisons pass. Rank/subrank bounds, diagonal operations, conversion obstruction, rate bounds and validation pass.
-- Earlier Node regression: 216 ATG-02 local map combinations, 11 shear cases, 864 ATG-03 transformation cases, and ATG-03 simulated UI pass.
-- ATG-04 UI: dependency-free simulated DOM event smoke test passes initialization, seven presets, custom controls, all four resets, cut status, exact powers, rate, root bounds, and finite SVG attributes. Not a browser or layout engine.
-- Local links/anchors/assets: 68/68 PASS, JavaScript syntax PASS, original 1200 × 630 social image visually inspected. Previous lesson pages, code, media and tests unchanged. No license changes.
-- Owner reported all ten functional browser checks as PASS on December 24, 2026, including responsive layout and prior module regression. The local Chromium executable was unavailable during candidate development; browser rendering was not independently tested by the assistant. Final homepage label, live deployment and social preview remain pending.
-- Mathematical scope: fixed three-site tensors over a field; four independent wire dimensions; three cut spectral points and elementary bounds only. A passed cut test is not a conversion proof. Full Strassen duality theorem is cited, not proved or implemented. No remote writes.
+- Parent release archive SHA-256: `c455b6e933e97c0dc20a457dc1a07e13347722163a1d28d75977b99da02fe6bd`; manifest SHA-256 `a7a4ead584860ffc79fe5410f12fd1e43055068fd77b3b297909c60fdc8d3aba`. All 45 parent manifest entries verified; reconstructed 46-file Git tree matches `079f1738411cdca676682e03ec8eaf19943d9ddd` at published commit `0f0fdb42a5faf0492eb31a4deef3947a77db269c`.
+- GitHub Pages deployment 51609107694 successful; live ATG-04 retrieval verified. Owner reported all ten ATG-04 functional checks passed; ATG-04 Facebook refresh remains unreported.
+- Python unittest: 58/58 PASS (46 prior, 12 new). ATG-05 JavaScript: 2,500 exact coefficient-pair cases, 544 rational-slope conic cases and 32 prime/radicand residue cases; explicit arithmetic, minimal polynomial, zero and invalid input checks pass.
+- Earlier Node regression: ATG-02 216 local map combinations and 11 shears, ATG-03 864 transformation cases and simulated UI, ATG-04 81 row-support cut profiles, 2,025 exact power comparisons and simulated UI pass.
+- ATG-05 simulated DOM event smoke test: initialization, field and embedding controls, rational and zero elements, all 32 residue choices, 416 slope choices, four resets, finite SVG attributes PASS. This is not browser rendering or layout testing.
+- Local links/anchors/assets: 85/85 PASS across seven pages; JavaScript syntax PASS. 1200 × 630 original social preview inspected. Previous lesson pages, code, media, tests and licenses unchanged.
+- Scope: four selected positive squarefree radicands, exact rational coefficients, two real embeddings, finite-slope rational parametrization of a norm-one conic, enumeration over eight prime fields. Approximate rendering/decimal embeddings are explicitly marked. Does not establish the advanced arithmetic tensor geometry research theorem.
+- Owner reported 10/10 functional browser acceptance checks passed on December 24, 2026. Screenshots confirm field operations, division by zero, rational-point values, finite-field cases, and the repeated-root case D=5, p=5 with root 0 and ten norm-one points. The local Chromium wrapper was missing its executable during candidate development; browser rendering was not independently tested by the assistant. Final homepage label, live deployment and social preview remain pending. No remote modifications, no Git commits and no pushes.
+- Candidate archive SHA-256: `f7330ce1828636545a384c78cabe8d662395d98dd33a7b81c5d5f988d2e858a5`. Finalization changes only labels, documentation, social draft heading and manifest. All lesson pages, mathematics, tests and media remain byte-identical to the accepted candidate.
 
-## Owner browser acceptance (functional checks, not independent certification of research claims)
+## Owner browser acceptance — simple functional checks
 
-1. Homepage: v0.4.0 label, navigate to ATG-04.
-2. Default diagonal choices a=2,b=3,n=3 show 5, 6 and 8.
-3. Source pair AB dimension 2 has cut profile (2,2,1), target three-way dimension 2 has (2,2,2); cut C is blocked, rate bound 0.
-4. Choose source three-way dimension 2 and target three-way dimension 4. Source copies 1/target copies 1 obstruct; set source copies 2, target copies 1: all cuts pass, necessary rate upper bound 0.5.
-5. Choose source three pair indices of dimension 2 each; source profile (4,4,4), rank root bounds [4,8], subrank root bounds [1,4].
-6. Set source to three-way shared dimension 2, examine source, power 3: rank and subrank power bounds both [8,8], roots both 2.
-7. Change target to all dimensions 1: rate displays no finite cut bound; cut success is explicitly not a proof of conversion.
-8. Move a source or target dimension slider: diagram, cut profile and derived results update.
-9. Verify all four reset buttons.
-10. Check narrow-window layout and that the original ATG-01 through ATG-03 modules still function.
+These checks compare visible controls and values with expected results; they do not require independent mathematical proof.
 
-All ten checks reported PASS on the candidate. Finalization changes only release labels, documentation, and the Facebook draft heading, with the tested lesson HTML, code, media, and tests unchanged. Local commit and public push require separate owner authorization.
+1. Homepage v0.5.0, navigate to ATG-05.
+2. Reset field: z=1+√2, w=1−√2, sum=2, product=−1.
+3. Set C=0, E=0: division displays "Undefined (division by zero)"; reset.
+4. Default embeddings: conjugate 1−√2, trace 2, norm −1, inverse −1+√2; polynomial X²−2X−1.
+5. Set D=5, A=B=1, M=2: minimal polynomial X²−X−1; set B=0: X−1/2. Reset z and D.
+6. Reset slope: x=3, y=2, norm=1. Set slope denominator to 3: x=11/7, y=6/7, norm stays 1.
+7. Reset prime: D=2, p=7 roots 3 and 4; six norm-one points. Set p=3: no roots; four points.
+8. In Laboratory A set Radicand D=5. Without resetting, scroll to Laboratory D and set Prime p=5. Root 0, ten norm-one points and repeated-root status. Then click Reset prime and D.
+9. Move sliders and verify four reset controls.
+10. Check narrow-window usability and that ATG-01 through ATG-04 still open and function.
+
+All ten checks reported PASS on the candidate. Local commit and public push require separate owner authorization.

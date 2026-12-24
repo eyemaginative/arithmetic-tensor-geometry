@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.5.0 — December 24, 2026
+
+- ATG-05: exact real quadratic fields, conjugation, trace, norm and minimal polynomials.
+- Four laboratories, rational norm-one conic, finite prime-field solutions and eight mastery exercises.
+- Exact Python/JavaScript implementations and tests; social preview and publication draft.
+- Prior lessons and computational sources preserved.
+- Owner reported all ten functional browser acceptance checks passed, including the repeated-root case D=5, p=5.
+- Parent v0.4.0 manually published at `0f0fdb42a5faf0492eb31a4deef3947a77db269c`; GitHub Pages success and live ATG-04 retrieval verified.
+
 ## v0.4.0 — December 24, 2026
 
 - ATG-04: four laboratories, intuitive introductions, hand calculations, formal explanations and eight exercises.

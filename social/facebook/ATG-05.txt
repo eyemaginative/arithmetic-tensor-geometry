@@ -1,0 +1,22 @@
+ATG-05 — Arithmetic Geometry and Number Fields (share only after live deployment and Facebook preview verification)
+
+A square has sides of exactly one unit. How long is its diagonal?
+
+By Pythagoras, it is √2. No rational fraction can describe that length exactly. Rather than rounding the number, let's extend our arithmetic.
+
+Our fifth interactive mathematical lesson introduces the quadratic field ℚ(√D). In this field, every element has the form a + b√D, with rational a and b.
+
+Try four experiments:
+• Perform exact arithmetic with irrational numbers.
+• Explore conjugation, embeddings, trace and norm.
+• Generate rational points on the curve x² − Dy² = 1.
+• Discover which solutions exist when arithmetic is performed modulo a prime.
+
+A small example: (1 + √2)(1 − √2) = −1.
+Another: 3² − 2·2² = 1.
+
+Both are exact calculations, not numerical approximations. These are classical mathematical foundations for our later study of arithmetic tensor geometry.
+
+https://eyemaginative.github.io/arithmetic-tensor-geometry/lessons/ATG-05/
+
+Independent mathematical education · Free interactive laboratories · No login required
