@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.3.0 — December 24, 2026
+
+- Four ATG-03 laboratories, derivations, eight exercises and solutions.
+- Added Python and JavaScript planar geometry, reference tests, and Facebook drafts.
+- ATG-01 and ATG-02 lesson pages, scripts, code, images, animation, and tests preserved.
+- Owner reported all 12 browser acceptance checks passed; mathematical verification is separate from browser acceptance.
+- Parent v0.2.0 published at commit `68516499b5fec4af22d56ec3d215b5c51dc384a9`; owner confirmed live site and Facebook preview.
+
 ## v0.2.0 — December 24, 2026
 
 - Added ATG-02: three interactive laboratories, proof sketches and seven exercises.

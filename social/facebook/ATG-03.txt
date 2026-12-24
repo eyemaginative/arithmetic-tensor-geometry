@@ -1,0 +1,40 @@
+ATG-03 — EUCLIDEAN TENSOR GEOMETRY AND MEAN WIDTH
+
+Publication-ready drafts — share only after v0.3.0 has deployed successfully.
+First open Meta Sharing Debugger, paste the new lesson link, click Debug and Scrape Again, and verify the preview.
+
+POST 1 — How wide is a geometric object?
+A triangle has a perimeter, an area and a collection of directional widths. Rotate a projection axis and the width generally changes.
+
+u(θ) = (cos θ, sin θ)
+w(θ) = max(p · u) − min(p · u)
+
+Move the third point, rotate the direction and watch the supporting lines and projection interval. The width is determined by the extreme points, not how many interior sites we add.
+
+Interactive laboratory:
+https://eyemaginative.github.io/arithmetic-tensor-geometry/lessons/ATG-03/#projection
+
+POST 2 — From directional width to geometric price
+What happens when we average the width over every direction?
+
+The planar perimeter identity gives:
+Mean width = P / π
+Normalized mean width Δ = P / 2
+
+For a shared index with d possible values and n independent copies:
+Price = n Δ log₂ d
+
+This is the introductory planar shared-index price, not a general price formula for arbitrary tensors. Try a segment, square, triangle or an irregular point set. Compare numerical integration with the perimeter identity.
+
+Interactive laboratory:
+https://eyemaginative.github.io/arithmetic-tensor-geometry/lessons/ATG-03/
+
+POST 3 — Geometry that survives movement
+Translate a point set. Rotate it. Its mean width is invariant. Scale it by three and the mean width triples.
+
+Can you predict what will happen to the shared-index price when the dimension is 8 and the number of copies is 2?
+
+Interactive laboratory:
+https://eyemaginative.github.io/arithmetic-tensor-geometry/lessons/ATG-03/#invariance
+
+#ArithmeticTensorGeometry #Mathematics #TensorAlgebra #Geometry #MeanWidth #Education

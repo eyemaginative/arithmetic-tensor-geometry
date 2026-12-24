@@ -1,8 +1,8 @@
 # Curriculum
 
 - ATG-01: Tensor algebra and geometric price — published in v0.1.0
-- ATG-02: Tensor networks and local transformations — included in v0.2.0
-- ATG-03: Euclidean tensor geometry and mean width — planned
+- ATG-02: Tensor networks and local transformations — published in v0.2.0
+- ATG-03: Euclidean tensor geometry and mean width — included in v0.3.0
 - ATG-04: Asymptotic spectra of tensors — planned
 - ATG-05: Arithmetic geometry and number fields — planned
 - ATG-06: p-adic mathematics — planned

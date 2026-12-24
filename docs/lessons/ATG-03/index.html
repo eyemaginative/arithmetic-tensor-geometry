@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATG-03 | Euclidean Tensor Geometry and Mean Width</title>
+<meta name="description" content="Learn support functions, convex hulls, directional width, geometric invariance and shared-index prices through interactive mathematics.">
+<link rel="canonical" href="https://eyemaginative.github.io/arithmetic-tensor-geometry/lessons/ATG-03/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ATG-03 | Euclidean Tensor Geometry and Mean Width">
+<meta property="og:description" content="Rotate projections, discover the geometry of convex hulls, and connect mean width to the cost of a shared index.">
+<meta property="og:url" content="https://eyemaginative.github.io/arithmetic-tensor-geometry/lessons/ATG-03/">
+<meta property="og:image" content="https://eyemaginative.github.io/arithmetic-tensor-geometry/assets/images/atg03-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A triangle projected onto a direction, with the planar mean-width and normalized-width equations">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:dark;--bg:#101b2a;--panel:#182638;--border:#34465c;--ink:#edf4fa;--muted:#aebfd2;--teal:#62e2d1;--gold:#f4c675}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,sans-serif}header{border-bottom:1px solid var(--border);background:linear-gradient(120deg,#14263b,#11202d)}main,header .inner{max-width:1000px;margin:auto;padding:24px}h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.1;margin:14px 0}h2{font-size:1.6rem;line-height:1.25;margin-top:0}h3{font-size:1.13rem;margin-top:18px}p{margin:9px 0 15px}a{color:var(--teal)}.eyebrow,.tag{font-size:.78rem;font-weight:700;letter-spacing:.12em;color:var(--teal);text-transform:uppercase}.tag{color:var(--gold)}.muted,small{color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}nav a,button{display:inline-block;padding:9px 14px;border:1px solid var(--border);border-radius:8px;background:#203348;text-decoration:none;color:var(--ink);font:inherit;cursor:pointer;touch-action:manipulation}nav a:hover,button:hover{border-color:var(--teal)}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:clamp(14px,3vw,27px);margin:20px 0 32px;scroll-margin-top:16px}.card>.tag{margin-bottom:10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:20px}.grid>*{min-width:0}.lab{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px}.lab>*{min-width:0}.formula{font:600 clamp(1rem,3.4vw,1.35rem)/1.5 Georgia,serif;background:var(--bg);border-left:3px solid var(--teal);padding:15px;margin:16px 0;overflow-wrap:anywhere}.control{display:block;margin:12px 0}label{display:block;font-weight:600}input[type=range]{display:block;width:100%;accent-color:var(--teal);margin:10px 0 16px}select{display:block;width:100%;background:#101b2a;color:var(--ink);border:1px solid var(--border);padding:10px;border-radius:6px;font:inherit}output{float:right;color:var(--teal);font-variant-numeric:tabular-nums}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:10px;margin:16px 0}.metric{background:var(--bg);padding:12px;border-radius:9px;min-width:0}.metric strong{display:block;font-size:clamp(1.2rem,3.2vw,1.65rem);color:var(--teal);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.metric small{display:block}
+svg{width:100%;height:auto;display:block;background:var(--bg);border:1px solid var(--border);border-radius:10px}svg text{font-family:system-ui,sans-serif;fill:#c5d5e6;font-size:12px}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin:8px 0}.swatch{display:inline-block;width:13px;height:4px;vertical-align:middle;margin-right:5px;background:var(--teal)}.gold{background:var(--gold)}.pale{background:#91a4b9}details{border-top:1px solid var(--border);padding:12px 0}summary{cursor:pointer;font-weight:650;color:var(--teal)}footer{padding:24px 0;border-top:1px solid var(--border);color:var(--muted)}code{color:#c2f5ed}li{margin-bottom:9px}.coordinates{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.status{padding:12px;border-left:3px solid var(--gold);background:#101b2a}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.check{display:flex;align-items:center;gap:9px;font-weight:400}input[type=checkbox]{accent-color:var(--teal);width:18px;height:18px}figure{margin:0}figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:8px;border:1px solid var(--border);text-align:right}td:first-child,th:first-child{text-align:left}th{color:var(--muted);font-size:.84rem}.tablewrap{overflow:auto}
+@media(max-width:700px){.lab{grid-template-columns:1fr}main,header .inner{padding:15px}nav a,button{padding:8px 10px}.card{margin-top:16px}.metrics{grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr))}}
+</style>
+</head>
+<body>
+<header><div class="inner"><div class="eyebrow">ATG · Module 03 · Euclidean foundations</div>
+<h1>Euclidean tensor geometry and mean width</h1>
+<p>Project a set of sites onto a line, measure its convex hull, and see how geometric size determines the price of a shared index.</p>
+<nav aria-label="Lesson navigation"><a href="../../index.html">Library</a><a href="../ATG-02/index.html">ATG-02</a><a href="#projection">Projection</a><a href="#hull">Mean width</a><a href="#invariance">Invariance</a><a href="#price">Price</a><a href="#exercises">Exercises</a></nav>
+</div></header>
+<main>
+<section class="card">
+<h2>From tensor algebra to geometry</h2>
+<p>In ATG-01 we considered three planar sites A, B, C. A diagonal tensor can encode the same index at all three sites. ATG-02 introduced local maps and quantities that cannot increase under restrictions. Now we study the geometric coefficient that appears when such a shared index is priced.</p>
+<p>A site is a point in the plane. Its coordinates are not tensor coefficients. We distinguish the <strong>geometry of the sites</strong> from the <strong>dimension of the shared index</strong>.</p>
+<div class="formula">u(θ) = (cos θ, sin θ) &nbsp; · &nbsp; p · u(θ) = x cos θ + y sin θ</div>
+<p>The dot product above is the signed coordinate of a point's orthogonal projection onto the oriented line through the origin. A change of origin changes these coordinates, but not their range.</p>
+</section>
+
+<section class="card" id="projection">
+<div class="tag">Laboratory A · projection and support</div>
+<h2>How wide is a set in a chosen direction?</h2>
+<p>Given a nonempty finite set S, the support function is h<sub>S</sub>(u) = max<sub>p∈S</sub> p · u. The directional width is the distance between the two extreme projected coordinates.</p>
+<div class="formula">w(θ) = max(p · u) − min(p · u) = h<sub>S</sub>(u) + h<sub>S</sub>(−u)</div>
+<div class="lab">
+<figure>
+<svg id="projectionPlot" viewBox="0 0 600 410" role="img" aria-labelledby="projTitle"><title id="projTitle">Selected sites, supporting lines, projection axis and interval</title></svg>
+<div class="legend"><span><i class="swatch"></i> Convex hull</span><span><i class="swatch gold"></i> Projection interval</span><span><i class="swatch pale"></i> Supporting lines</span></div>
+<figcaption>Dashed rays join each point to its projection. The two parallel supporting lines are perpendicular to the direction u.</figcaption>
+</figure>
+<div>
+<label for="shape">Site configuration</label>
+<select id="shape">
+<option value="triangle">Equilateral / editable triangle</option><option value="segment">Segment (length 2)</option><option value="square">Unit square</option><option value="rectangle">2 × 1 rectangle</option><option value="irregular">Irregular set with interior sites</option><option value="collinear">Collinear sites</option><option value="point">Coincident sites</option>
+</select>
+<div id="triangleControls">
+<label for="cx" class="control">Third site x <output id="cxVal"></output></label><input type="range" id="cx" min="-0.5" max="1.5" step=".01" value=".5">
+<label for="cy" class="control">Third site y <output id="cyVal"></output></label><input type="range" id="cy" min="-.5" max="1.5" step="any" value=".8660254037844386">
+</div>
+<label class="check"><input id="interior" type="checkbox"> Add a site at the centroid</label>
+<label for="angle" class="control">Projection angle <output id="angleVal"></output></label><input type="range" id="angle" min="0" max="180" step="1" value="45">
+<p class="coordinates muted" id="coordinates"></p>
+<button id="resetProjection">Reset sites and direction</button>
+</div></div>
+<div class="metrics"><div class="metric"><small>Minimum projection</small><strong id="minProj"></strong></div><div class="metric"><small>Maximum / h(u)</small><strong id="maxProj"></strong></div><div class="metric"><small>h(−u)</small><strong id="minusSupport"></strong></div><div class="metric"><small>Directional width</small><strong id="width"></strong></div></div>
+<p>The width is unchanged when the sign of u is reversed. It can still vary as u rotates: it is not necessarily a diameter.</p>
+</section>
+
+<section class="card" id="hull">
+<div class="tag">Laboratory B · convex hull and mean width</div>
+<h2>Average the width over all directions</h2>
+<p>The convex hull conv(S) consists of all convex combinations of sites. A linear function has the same maximum over S and over its hull. Interior sites therefore do not change support functions or widths.</p>
+<div class="formula">w̄ = (1/π) ∫₀<sup>π</sup> w(θ) dθ &nbsp; · &nbsp; Δ = (π/2) w̄</div>
+<p>Here w̄ is the ordinary directional average. Δ is <strong>normalized mean width</strong>, scaled so a segment of length L has Δ = L. These conventions are different; the factor π/2 is essential.</p>
+<div class="lab">
+<figure><svg id="widthChart" viewBox="0 0 600 300" role="img" aria-labelledby="chartTitle"><title id="chartTitle">Width versus angle, midpoint samples and exact mean</title></svg><div class="legend"><span><i class="swatch"></i> Width curve</span><span><i class="swatch gold"></i> Mean width</span><span><i class="swatch pale"></i> Numerical samples</span></div><figcaption>Samples are equally spaced midpoint angles between 0° and 180°. The continuous curve is itself drawn using finite samples.</figcaption></figure>
+<div>
+<label for="samples">Integration sample count <output id="samplesVal"></output></label><input type="range" id="samples" min="3" max="9" value="6" step="1">
+<p>Numerically approximate the integral:</p><div class="formula">w̄<sub>N</sub> = (1/N) Σ w((k + ½)π/N), k = 0,…,N−1</div>
+<button id="resetSamples">Reset sample count</button>
+</div></div>
+<div class="metrics"><div class="metric"><small>Hull vertices / sites</small><strong id="hullCount"></strong></div><div class="metric"><small>Generalized perimeter P</small><strong id="perimeter"></strong></div><div class="metric"><small>Mean width P/π</small><strong id="mean"></strong></div><div class="metric"><small>Normalized mean width Δ</small><strong id="delta"></strong></div><div class="metric"><small>Estimated mean width</small><strong id="estimate"></strong></div><div class="metric"><small>Absolute quadrature error</small><strong id="error"></strong></div></div>
+<h3>Derivation: why the planar formula holds</h3>
+<p>For a convex polygon, traverse the boundary once. Except at supporting edges, the boundary consists of two chains that project monotonically between the extreme coordinates. The total absolute change in projected coordinate is therefore twice the width.</p>
+<div class="formula">2w(θ) = Σ<sub>edges e</sub> |e · u(θ)|</div>
+<p>For any edge of length ℓ and orientation φ, the projection magnitude is ℓ|cos(θ−φ)|. Integrating over any interval of length π gives 2ℓ because the integral of |cos| over a period is 2. Thus 2∫w = 2Σℓ and:</p>
+<div class="formula">∫₀<sup>π</sup> w(θ) dθ = P &nbsp; ⇒ &nbsp; w̄ = P/π &nbsp; ⇒ &nbsp; Δ = P/2</div>
+<p>For a degenerate segment, count its two traversals so P = 2L; for a single point P = 0. This is the continuous extension of the same formula. The numerical library uses the convex hull and computes P from its extreme vertices, rather than connecting the input sites in arbitrary order.</p>
+</section>
+
+<section class="card" id="invariance">
+<div class="tag">Laboratory C · Euclidean transformations</div>
+<h2>What changes when we move the geometry?</h2>
+<p>Apply the map p′ = sR<sub>φ</sub>p + t with nonnegative scale s. Translation leaves every width unchanged. Rotation shifts the width function in angle, but leaves its average unchanged. Scaling multiplies widths by s.</p>
+<div class="lab">
+<figure><svg id="transformPlot" viewBox="0 0 600 340" role="img" aria-labelledby="transTitle"><title id="transTitle">Original and transformed point sets drawn using the same coordinate scale</title></svg><div class="legend"><span><i class="swatch pale"></i> Original hull</span><span><i class="swatch"></i> Transformed hull</span></div><figcaption>Both outlines use one scale and origin. With s = 0 all transformed points coincide.</figcaption></figure>
+<div>
+<label for="tx" class="control">Translation x <output id="txVal"></output></label><input type="range" id="tx" min="-2" max="2" step=".1" value="0">
+<label for="ty" class="control">Translation y <output id="tyVal"></output></label><input type="range" id="ty" min="-2" max="2" step=".1" value="0">
+<label for="rotation" class="control">Rotation <output id="rotationVal"></output></label><input type="range" id="rotation" min="-180" max="180" step="1" value="0">
+<label for="scale" class="control">Scale <output id="scaleVal"></output></label><input type="range" id="scale" min="0" max="3" step=".05" value="1">
+<button id="resetTransform">Reset transformation</button>
+</div></div>
+<div class="metrics"><div class="metric"><small>Original Δ</small><strong id="originalDelta"></strong></div><div class="metric"><small>Transformed Δ</small><strong id="changedDelta"></strong></div><div class="metric"><small>Predicted sΔ</small><strong id="predicted"></strong></div></div>
+<div class="status" id="invariantStatus"></div>
+<p>Moving the sites is not the local tensor restriction of ATG-02. These are separate operations: one modifies geometric positions, the other acts on tensor factors.</p>
+</section>
+
+<section class="card" id="price">
+<div class="tag">Laboratory D · shared-index geometric price</div>
+<h2>Connect geometry to information</h2>
+<p>Consider the diagonal tensor D<sub>d</sub> = Σ<sub>j=0</sub><sup>d−1</sup> e<sub>j</sub> ⊗ ⋯ ⊗ e<sub>j</sub> on the selected sites (one tensor factor per listed site). For the planar shared index, the normalized geometric coefficient Δ multiplies log₂ d, the information in bits. For n independent copies modeled by the tensor power:</p>
+<div class="formula">Price(D<sub>d</sub><sup>⊗n</sup>) = n Δ log₂ d = n (P/2) log₂ d</div>
+<div class="grid"><div><label for="dimension">Index dimension d <output id="dimensionVal"></output></label><input type="range" id="dimension" min="1" max="32" step="1" value="2"></div><div><label for="copies">Independent copies n <output id="copiesVal"></output></label><input type="range" id="copies" min="1" max="10" step="1" value="1"></div></div>
+<div class="metrics"><div class="metric"><small>Bits log₂ d per copy</small><strong id="bits"></strong></div><div class="metric"><small>Original price</small><strong id="originalPrice"></strong></div><div class="metric"><small>Transformed price</small><strong id="changedPrice"></strong></div></div>
+<p id="priceExpression" class="formula"></p>
+<button id="resetPrice">Reset dimension and copies</button>
+<p>A dimension-one shared index has zero price. Coincident sites also have zero planar geometric coefficient. This calculator describes the specified shared-index construction and independent copies; it is not a solver for arbitrary tensor prices or a proof of the asymptotic spectrum theorem.</p>
+</section>
+
+<section class="card" id="exercises">
+<h2>Mastery exercises</h2>
+<p>Try each exercise before opening its solution. Verify your result in the laboratories.</p>
+<details><summary>1. Why does changing the origin not affect width?</summary><p>Translation adds t · u to every projection, including both extremes. The difference cancels this common term.</p></details>
+<details><summary>2. What is the maximum and mean width of a unit square?</summary><p>Its width is |cos θ| + |sin θ|. The maximum is √2 at 45°; its perimeter is 4, so w̄ = 4/π and Δ = 2.</p></details>
+<details><summary>3. Why does an interior site leave the width unchanged?</summary><p>A convex combination of sites has a projection that is a convex combination of their projected coordinates. It cannot exceed their maximum or fall below their minimum.</p></details>
+<details><summary>4. Find Δ for a segment of length 2 and confirm with integration.</summary><p>For a horizontal segment w(θ) = 2|cos θ|, so w̄ = 4/π and Δ = 2. The generalized perimeter is 4, not 2.</p></details>
+<details><summary>5. Why does a rotation leave Δ unchanged?</summary><p>Rotation by φ replaces w(θ) by w(θ−φ). The function is π-periodic; integrating over a complete period leaves the average unchanged.</p></details>
+<details><summary>6. An equilateral side-one triangle shares one dimension-eight index in two copies. Find its price.</summary><p>P = 3, Δ = 1.5, log₂ 8 = 3. The price is 2 × 1.5 × 3 = 9.</p></details>
+<details><summary>7. A scale-three transformation acts on a unit square with d = 8, n = 2. Find the new price.</summary><p>The original price is 2 × 2 × 3 = 12. Scale three makes Δ = 6, so the new price is 36. Rotation and translation would not change this result.</p></details>
+<details><summary>8. Does adding a fourth interior site prove that the two diagonal tensors are identical?</summary><p>No. Their factor counts and coefficient arrays may differ. They have the same hull-based geometric coefficient, but equality of a single numerical quantity does not identify the tensors.</p></details>
+</section>
+
+<section class="card">
+<h2>Research connection and reading</h2>
+<p>The geometric normalization used here matches the planar shared-index coefficient described in the arithmetic tensor geometry research. The research on Euclidean geometry in the asymptotic spectrum of tensors establishes much more about families of tensor invariants; our derivation is only the geometric part. ATG-04 will introduce the algebraic properties required of spectral points.</p>
+<ul><li><a href="https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026">Euclidean geometry in the asymptotic spectrum of tensors</a> (research manuscript, November 24, 2026).</li>
+<li><a href="https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026">Arithmetic tensor geometry</a> (research manuscript, December 11, 2026).</li>
+<li><a href="https://mathworld.wolfram.com/CauchysPerimeterFormula.html">Cauchy's perimeter formula</a>, MathWorld.</li></ul>
+<p>Computations use bounded floating-point coordinates, approximate trigonometric evaluations and numerical quadrature; the displayed analytical identities are exact in real arithmetic.</p>
+</section>
+<footer>Independent educational project · <a href="../../index.html">Library</a> · <a href="../../licenses.html">Licenses and attribution</a></footer>
+</main>
+<script src="../../assets/js/atg03.js"></script>
+<script src="../../assets/js/atg03-ui.js"></script>
+</body></html>
