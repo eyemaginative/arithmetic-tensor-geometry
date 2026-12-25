@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.7.0 — December 25, 2026
+
+- ATG-07: rational product formula, finite adelic tuples, coprime congruences and simultaneous real/local approximation.
+- Four independent exact laboratories, eight mastery exercises and answers, social preview and publication draft.
+- All previous lesson pages, software, tests, media and licenses preserved.
+- Parent v0.6.0 manually published at `78bbc0de9ba5adb69b9ef87739f8e1b62a4b4d98`; successful deployment and live ATG-06 retrieval verified.
+- Owner reported all ten local browser checks passed; screenshots confirm the four laboratories, zero handling, idele distinction and coprimality validation. Prepared for separate manual commit and push approval.
+
 ## v0.6.0 — December 24, 2026
 
 - ATG-06: p-adic valuation, absolute value and distance, compatible finite rational residues, ultrametric residue trees and finite Hensel-style root lifting.

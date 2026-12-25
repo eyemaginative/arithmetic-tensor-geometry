@@ -1,0 +1,24 @@
+ATG-07 — ADELIC MATHEMATICS AND PRODUCT FORMULAS
+Publication draft — share only after manual publication and live preview verification.
+
+One number. Many different geometries.
+
+The ordinary magnitude of 12 is 12. But 12 = 2² × 3, so its 2-adic magnitude is 1/4 and its 3-adic magnitude is 1/3. Every other prime-adic magnitude is 1.
+
+Multiply the measurements:
+12 × (1/4) × (1/3) = 1.
+
+This is not an approximation. Every nonzero rational number obeys this product formula. Its prime factors cancel exactly across all the arithmetic places.
+
+What if the real and prime-adic coordinates are allowed to differ? Adeles assemble these local viewpoints, requiring integral coordinates at all but finitely many primes. Ideles are their invertible elements.
+
+Our four interactive laboratories let you:
+• Change a rational number and verify the product formula.
+• Assemble an adele and test whether it is an idele or a diagonal rational.
+• Combine congruences using the Chinese remainder theorem.
+• Approach a real target while preserving two prime-power residues.
+
+Explore the mathematics (after v0.7.0 is live):
+https://eyemaginative.github.io/arithmetic-tensor-geometry/lessons/ATG-07/
+
+Independent educational project. Classical arithmetic foundations; not a claim to prove an advanced research theorem.

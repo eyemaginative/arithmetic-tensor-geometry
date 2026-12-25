@@ -1,28 +1,29 @@
-# ATG v0.6.0 — release verification
+# ATG v0.7.0 — release verification
 
-- Parent release archive SHA-256: `4486b62033e4ffdfcc81dd84bf9ae3a65929dae75448d03379001cb6ea9be936`; manifest SHA-256 `beb516bdb6ec8375ce738c31a9d8ebe8284bca9c7cedd32c2946170833a05ca9`. All 54 parent manifest entries verified; reconstructed 55-file Git tree matches `2d7cad0898cf21f6135510cdd319e2cb7cf0b1cc` at published commit `c6a8a60931a0a48103542d131f204edb176eb43b`.
-- GitHub Pages deployment 51613883993 successful; live ATG-05 retrieval verified. Owner reported ten ATG-05 browser checks passed; ATG-05 Facebook preview refresh not yet reported.
-- Python unittest: 71/71 PASS (58 prior, 13 new). JavaScript ATG-06: 1,764 multiplicative norm cases, 2,916 ultrametric triples, 756 rational digit cases, 120 root-lifting levels compared with 790,020 independently enumerated residues. Examples, zero, negative valuation, invalid inputs and residue group compatibility pass.
-- Earlier Node regression: ATG-02 216 local map combinations and 11 shears; ATG-03 864 transformation cases and simulated UI; ATG-04 81 row-support cut profiles, 2,025 exact power comparisons and simulated UI; ATG-05 2,500 exact field pairs, 544 rational conic points, 32 residue cases and simulated UI; all PASS.
-- ATG-06 simulated DOM event smoke test: examples, invalid input handling, zero and negative valuation, 24 digit choices, 24 tree choices, 120 lift choices, independent resets and finite SVG attributes PASS. This is not a browser renderer or layout test.
-- Local links/anchors/assets: 102/102 PASS across eight pages; JavaScript syntax PASS. Original 1200 × 630 preview visually inspected. All prior lesson pages, code, media, tests and licenses unchanged.
-- Scope: exact rational p-adic norm and distance for p=2,3,5,7; finite compatible residues at precision 1–6 for p-integral rationals; residue partitions of three integers; finite lifting of X²−D for D=1,2,3,5,7. Not an implementation of arbitrary infinite p-adic numbers or general Hensel theorem, and not a proof of advanced arithmetic tensor geometry.
-- Owner reported 10/10 functional browser acceptance checks passed on December 24, 2026. Screenshots confirm default and zero distance, negative and rational digits, the nonintegral rational case, ultrametric geometry and all three root-lifting examples. The local Chromium wrapper was missing its executable during candidate development; browser rendering was not independently tested by the assistant. Final homepage label, live deployment and social preview remain pending. No remote writes, commits or pushes.
-- Candidate archive SHA-256: `38438b1066a13d5ccb2e78b3e246514df98b32a968a26910058666a57e9cee66`. Finalization changes only release labels, documentation, social draft heading and manifest. Tested lesson pages, mathematics, tests and media remain byte-identical to the accepted candidate.
+- Parent release archive SHA-256: `73714c0a8c0305d4cd156f8543257f6fb9974f8696a4a94defbe921d09df9715`; manifest SHA-256: `1f01eb547fff7d42da54ad4fd41f92c8aff4372e3253c73e257fbf716c5cf858`. All 63 parent manifest entries verified. Parent 64-file Git tree reconstructed and matched `5ef522f0db3ca5479795b024ec8edea66cb01e1a` of public commit `78bbc0de9ba5adb69b9ef87739f8e1b62a4b4d98`.
+- Published v0.6.0: owner reported 10/10 local browser checks and successful manual commit/push. GitHub Pages deployment 51639739000 succeeded; live ATG-06 retrieval verified. Social preview refresh not yet reported.
+- Python unittest discovery: 85/85 PASS (71 prior, 14 new). ATG-07 exact JavaScript checks: 3,000 rational products, 349 coprime CRT cases with independent brute-force comparison, 1,575 local/real approximation cases with direct exact bound and residue checks, zero, invalid inputs and primes outside the selected UI list. Python separately tests the same number of rational, CRT and approximation inputs with Fraction arithmetic.
+- All 12 existing and new Node test scripts PASS, including prior network, geometry, spectrum, quadratic field and p-adic numerical and simulated DOM tests.
+- ATG-07 simulated UI: initial examples, all four independent resets, invalid and zero inputs, non-diagonal norm-one tuple, 192 distinct-prime/exponent CRT choices, all 101 approximation slider values PASS. Simulation is not actual browser rendering.
+- Local links, anchors and assets: 119/119 PASS across nine HTML pages. Unique element IDs; JavaScript syntax PASS. Original 1200 × 630 PNG preview inspected visually.
+- 56 previous files byte-identical, 8 documentation/homepage/manifest files modified, 9 new files; 73 total. All earlier lessons, numerical cores, tests, licenses and media remain unchanged.
+- Scope: normalized rational product formula with every active prime; finite rational-coordinate adeles and ideles with constant 0/1 tail; exact CRT for distinct prime powers; one explicit weak approximation construction using residues mod 8 and 9. Not an implementation of arbitrary completions or infinite adelic tuples, not a general theorem proof for arithmetic tensor geometry, and not a claim of density in the entire adele ring.
+- Owner browser acceptance: 10/10 PASS on December 25, 2026, including homepage, product formula, negative rational and zero, adele and idele, noninvertible adele, diagonal rational, Chinese remainder theorem, coprimality validation, weak approximation, resets and regression. Screenshots support the reported calculations and validation message. Actual browser rendering was tested by the owner; the local Chromium executable remains unavailable to the assistant.
+- Accepted candidate archive SHA-256: `eb2e59ac174ce7aac7253e5e08edc4a8bf8f7be3d6a805252201a66303f42f37`. Only publication labels, documentation, social draft heading and integrity manifest change during finalization. All accepted lesson pages, mathematical sources, tests and media are preserved byte-for-byte. No remote writes, commits or pushes, nor changes to the owner's local development directory.
 
-## Owner browser acceptance — simple functional checks
+## Owner browser acceptance
 
-Each laboratory has its own prime selector; resets do not affect other laboratories. Enter the expected integers directly into the number fields. Compare the visible values, not independent mathematical proofs.
+The owner completed the following checks from an isolated candidate extraction. In the final release, the homepage label is v0.7.0 without the candidate suffix. Each laboratory has its own independent controls and reset; simply match the readouts.
 
-1. Homepage displays v0.6.0 and ATG-06 opens.
-2. Laboratory A click **Reset distance**: ordinary distance 1000, valuation 3, p-adic distance 1/8.
-3. A: set Distance prime p=3; distance 1. Set Integer y=1; both distances 0, valuation ∞. Click Reset distance.
-4. B click **Reset digits**: rational −1, precision 5, final residue 31 and five 1 digits.
-5. B set Numerator=1, Denominator=3: final residue 11. Set Denominator=2: valuation −1, norm 2, Not integral. Click Reset digits.
-6. C click **Reset residue tree**: distances X,Y=1/8, X,Z=1/4, Y,Z=1/4; strong triangle inequality PASS. Mod 8: X and Y stay together, Z separates. Mod 16: all separate.
-7. D click **Reset root lifting**: initial roots 3,4; final modulus 343; final roots 108,235. Table level 2 roots 10,39.
-8. D set Lifting prime p=5 and Polynomial radicand D=5: initial root 0, final roots None, repeated-root status. Both inputs are in Laboratory D.
-9. D set Lifting prime p=2 and Polynomial radicand D=1 (precision 3): final roots 1,3,5,7. Click Reset root lifting.
-10. Verify all four named resets, narrow-window usability and that ATG-01 through ATG-05 still function.
+1. Homepage: v0.7.0 candidate; ATG-07 opens.
+2. Laboratory A: Reset product formula. Reduced rational 12, real norm 12, all prime norms product 1/12, total 1.
+3. A: numerator -12, denominator 35. Prime norms at 2,3,5,7 = 1/4,1/3,5,7; total 1. Numerator 0: product formula not applicable. Reset.
+4. B: Reset adele. Adele Yes, idele Yes, diagonal No, product 24; nonintegral places 2,3.
+5. B: Every other prime = 0. Adele Yes, idele No, product Not an idele.
+6. B: set all four controls to 1. Diagonal Yes and product 1. Optional: set first three to 12 with tail 1; product 1, diagonal No. Reset.
+7. C: Reset remainders. Canonical solution 13, combined modulus 72, PASS.
+8. C: change second prime to 2. Distinct-primes validation message (not a claim that all noncoprime systems are unsolvable). Reset.
+9. D: Reset approximation. q=373/721, error=25/1442, bound=36/721, residues 5 and 4. Set k=100: q=3613/7201, error=25/14402; same residues and PASS. Reset.
+10. Verify independent resets, narrow-window usability and previous six lessons.
 
-All ten checks were reported PASS on the candidate. Local commit and public push require separate owner authorization.
+All ten checks were reported PASS. Final release label check, separate manual commit and push, live deployment and social preview verification remain pending.
