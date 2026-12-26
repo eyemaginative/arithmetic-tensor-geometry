@@ -1,0 +1,21 @@
+ATG-08 — ARITHMETIC TENSOR GEOMETRY
+Publication draft — share only after manual publication and live preview verification.
+
+One tensor can carry different information when viewed through different arithmetic operations.
+
+Consider T = e₀⊗e₀⊗e₀ + 2 e₁⊗e₁⊗e₁.
+
+Over the rationals its three cut ranks are (2, 2, 2).
+Reduce its coefficients modulo 2: the second term vanishes, and the cut ranks become (1, 1, 1).
+Over the 2-adic field itself the rank stays the same: reduction is not an embedding!
+
+Our new experiments bring together:
+• Rational matrix rank and prime-field reduction.
+• Three-index tensors and cut ranks.
+• Classical projective height, balancing local coordinate magnitudes.
+• Simultaneous real and modular approximation.
+
+Explore after v0.8.0 is live:
+https://eyemaginative.github.io/arithmetic-tensor-geometry/lessons/ATG-08/
+
+Independent mathematical education. These finite experiments build toward the research manuscripts; they do not prove their general asymptotic theorems.

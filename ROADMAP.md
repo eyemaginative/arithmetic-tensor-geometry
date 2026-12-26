@@ -6,9 +6,9 @@
 - ATG-04: Asymptotic spectra of tensors — published in v0.4.0
 - ATG-05: Arithmetic geometry and number fields — published in v0.5.0
 - ATG-06: p-adic mathematics — published in v0.6.0
-- ATG-07: Adelic mathematics and product formulas — included in v0.7.0
-- ATG-08: Arithmetic tensor geometry — next
-- ATG-09: Modular approximation and stability — planned
+- ATG-07: Adelic mathematics and product formulas — published in v0.7.0
+- ATG-08: Arithmetic tensor geometry — included in v0.8.0
+- ATG-09: Modular approximation and stability — next
 - ATG-10: Computational complexity — planned
 - ATG-11: Extended Riemann hypothesis: reading and verification — planned
 - ATG-12: Original research and applications — planned

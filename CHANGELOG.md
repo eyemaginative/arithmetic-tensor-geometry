@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.8.0 — December 25, 2026
+
+- ATG-08: exact rational matrices, prime reduction, three-index cut ranks, projective coordinate height and dual real/modular error tests.
+- Four independent laboratories and eight mastery exercises, original social preview, publication draft and research reading bridge.
+- Prior seven lesson pages, computational sources, tests, media and licenses retained.
+- Parent v0.7.0 manually published at `5aec95b1f2fe7424a4d1dedd876359b2eac4657e`; GitHub Pages deployment 51866460932 succeeded and live ATG-07 retrieval verified.
+- Owner reported all ten browser acceptance checks passed, including nonintegral reduction, tensor cut ranks, projective scale invariance and independent error requirements. Prepared for separate manual commit and push approval.
+
 ## v0.7.0 — December 25, 2026
 
 - ATG-07: rational product formula, finite adelic tuples, coprime congruences and simultaneous real/local approximation.
