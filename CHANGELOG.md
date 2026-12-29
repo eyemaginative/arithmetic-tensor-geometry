@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.11.0 — December 29, 2026
+
+- ATG-11: finite zeta sums and Euler products with analytic tail estimates, two real Dirichlet characters and L-series, and numerical zeta evaluation in the open critical strip.
+- Four independent laboratories, eight mastery exercises, standard-library Python and dependency-free JavaScript implementations, cross-checks using high-precision reference samples, and original computed-value preview.
+- Bridge to the Gaussian quadratic field and the December 11 Dedekind zeta manuscript; no independent general proof claimed.
+- Parent v0.10.0 manually published at `2e4283173c32843edb2be49db8302076c0fb1539`; Pages run 52519714427 succeeded. ATG-10 retrieved and live v0.10.0 homepage label confirmed in the browser; Facebook preview remains unconfirmed.
+- Owner browser acceptance 10/10 PASS on December 29, 2026; separate publication authorization remains required.
+
 ## v0.10.0 — December 29, 2026
 
 - ATG-10: exact loop growth, classical and Strassen matrix multiplication, recursive arithmetic counts and rank-certified scalar bilinear complexity.

@@ -1,0 +1,19 @@
+ATG-11 — EXTENDED RIEMANN HYPOTHESIS
+Publication draft — share only after manual publication and live preview verification.
+
+How can a single mathematical function connect the integers, the prime numbers, and zeros in the complex plane?
+
+Start with the Riemann zeta function. In the region where its defining series converges absolutely, the same function is expressed by a product over all primes. Dirichlet characters introduce patterns from modular arithmetic, yielding new L-functions and a bridge to number fields.
+
+Four free interactive laboratories explore:
+• Finite zeta sums and mathematical truncation bounds.
+• Euler products over primes.
+• Dirichlet characters and L-functions.
+• Numerical zeta magnitudes in the critical strip.
+
+Our computed preview examines the magnitude of ζ(σ+it) near t=14.134725. Near σ=1/2 the magnitude becomes very small. This is numerical evidence in a finite experiment, not a proof of the Riemann hypothesis or the extended hypothesis.
+
+Explore ATG-11:
+https://eyemaginative.github.io/arithmetic-tensor-geometry/lessons/ATG-11/
+
+#Mathematics #NumberTheory #RiemannHypothesis #ArithmeticTensorGeometry
