@@ -1,0 +1,17 @@
+ATG-10 — COMPUTATIONAL COMPLEXITY
+Publication draft — share only after manual publication and live preview verification.
+
+Can two computations give exactly the same answer, but require different mathematical resources?
+
+Classical 2×2 matrix multiplication uses eight scalar products. Strassen's identity uses seven, with additional sums and differences. When recursively applied to square matrices of side 2^k, the multiplication counts are 8^k and 7^k.
+
+Our new experiments:
+• Linear, quadratic and cubic growth.
+• Classical versus Strassen multiplication.
+• Recursive arithmetic-operation counts.
+• Bilinear factorization and exact rank.
+
+Explore the laboratories after publication:
+https://eyemaginative.github.io/arithmetic-tensor-geometry/lessons/ATG-10/
+
+Independent educational experiments. These exact finite models are not wall-clock benchmarks and do not prove an optimal research exponent.

@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.10.0 — December 29, 2026
+
+- ATG-10: exact loop growth, classical and Strassen matrix multiplication, recursive arithmetic counts and rank-certified scalar bilinear complexity.
+- Four independent laboratories, eight mastery exercises, exact Python/JavaScript implementations, original computed-count social preview and publication draft.
+- Earlier lesson pages, mathematical sources, tests, media and licenses retained.
+- Parent v0.9.0 manually published at `4499aa8fbccbfd320c4fb62327f7f75a67177573`; Pages deployment 52439328156 succeeded and live homepage and ATG-09 retrieved.
+- Owner confirmed computation-driven documentary animations as the future production principle. Owner browser acceptance 10/10 PASS on December 29, 2026; separate publication authorization remains required.
+
 ## v0.9.0 — December 28, 2026
 
 - ATG-09: nearest prime-power congruence, determinant perturbation stability, scalar inverse sensitivity and repeated error bounds.
