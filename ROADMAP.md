@@ -7,13 +7,15 @@
 - ATG-05: Arithmetic geometry and number fields — published in v0.5.0
 - ATG-06: p-adic mathematics — published in v0.6.0
 - ATG-07: Adelic mathematics and product formulas — published in v0.7.0
-- ATG-08: Arithmetic tensor geometry — included in v0.8.0
-- ATG-09: Modular approximation and stability — next
-- ATG-10: Computational complexity — planned
+- ATG-08: Arithmetic tensor geometry — published in v0.8.0
+- ATG-09: Modular approximation and stability — included in v0.9.0
+- ATG-10: Computational complexity — next
 - ATG-11: Extended Riemann hypothesis: reading and verification — planned
 - ATG-12: Original research and applications — planned
 
-## Future independent project
+## Future independent projects
+
+After ATG-12, the owner proposed an intermediate documentary project before the virtual laboratory game: visualize mathematical constructions in motion using animations driven by verified computational examples. Potential scenes include tensor contractions, convex hulls and mean width, local arithmetic geometries, prime-power precision, and real versus p-adic error trajectories. Distinguish verified mathematical identities from research claims, illustrative analogies and speculative physics. Format, length and production scope remain to be decided.
 
 After the learning library is established, the project owner plans an original browser-based virtual mathematical laboratory game grounded in physical and mathematical models. Reuse verified computational modules through explicit interfaces; the game, 3D/VR implementation, and new assets are outside the current release.
 

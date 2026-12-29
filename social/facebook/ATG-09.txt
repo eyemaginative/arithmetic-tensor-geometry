@@ -1,0 +1,19 @@
+ATG-09 — MODULAR APPROXIMATION AND STABILITY
+Publication draft — share only after manual publication and live preview verification.
+
+What does it mean for an arithmetic process to remain stable?
+
+Imagine the error recurrence e₀=0, eₙ₊₁=2eₙ+4.
+The real errors grow: 0, 4, 12, 28, 60, 124.
+Yet every nonzero error in this sequence is divisible by 4 and not by 8, so its 2-adic magnitude stays 1/4.
+
+Our new interactive lesson explores:
+• Nearest integers satisfying prime-power congruences.
+• Determinant stability under modular perturbations.
+• Inverse sensitivity in real and p-adic arithmetic.
+• Exact real and local error bounds under repeated transformations.
+
+Try the laboratories after publication:
+https://eyemaginative.github.io/arithmetic-tensor-geometry/lessons/ATG-09/
+
+Independent mathematical education. The finite experiments establish elementary identities and bounds, not a general arithmetic tensor geometry theorem.

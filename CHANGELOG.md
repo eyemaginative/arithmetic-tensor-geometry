@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.9.0 — December 28, 2026
+
+- ATG-09: nearest prime-power congruence, determinant perturbation stability, scalar inverse sensitivity and repeated error bounds.
+- Four independent laboratories, eight mastery exercises, exact Python/JavaScript implementations, original social preview and publication draft.
+- Earlier lesson pages, mathematical sources, tests, media and licenses retained.
+- Parent v0.8.0 manually published at `f14ca0925a29b2ce58fe5259ed94e4a96d2f7314`; Pages deployment 51873136028 succeeded and live homepage and ATG-08 retrieved.
+- Owner reported all ten browser checks passed, including exact ties, loss of sufficient determinant guarantee, singular and undefined inverse cases, cancellation and zero steps. Prepared for separate manual commit and push approval.
+
 ## v0.8.0 — December 25, 2026
 
 - ATG-08: exact rational matrices, prime reduction, three-index cut ranks, projective coordinate height and dual real/modular error tests.
