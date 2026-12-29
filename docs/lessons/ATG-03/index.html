@@ -22,7 +22,7 @@ nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}nav a,button{display:inl
 .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:clamp(14px,3vw,27px);margin:20px 0 32px;scroll-margin-top:16px}.card>.tag{margin-bottom:10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:20px}.grid>*{min-width:0}.lab{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px}.lab>*{min-width:0}.formula{font:600 clamp(1rem,3.4vw,1.35rem)/1.5 Georgia,serif;background:var(--bg);border-left:3px solid var(--teal);padding:15px;margin:16px 0;overflow-wrap:anywhere}.control{display:block;margin:12px 0}label{display:block;font-weight:600}input[type=range]{display:block;width:100%;accent-color:var(--teal);margin:10px 0 16px}select{display:block;width:100%;background:#101b2a;color:var(--ink);border:1px solid var(--border);padding:10px;border-radius:6px;font:inherit}output{float:right;color:var(--teal);font-variant-numeric:tabular-nums}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:10px;margin:16px 0}.metric{background:var(--bg);padding:12px;border-radius:9px;min-width:0}.metric strong{display:block;font-size:clamp(1.2rem,3.2vw,1.65rem);color:var(--teal);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.metric small{display:block}
 svg{width:100%;height:auto;display:block;background:var(--bg);border:1px solid var(--border);border-radius:10px}svg text{font-family:system-ui,sans-serif;fill:#c5d5e6;font-size:12px}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin:8px 0}.swatch{display:inline-block;width:13px;height:4px;vertical-align:middle;margin-right:5px;background:var(--teal)}.gold{background:var(--gold)}.pale{background:#91a4b9}details{border-top:1px solid var(--border);padding:12px 0}summary{cursor:pointer;font-weight:650;color:var(--teal)}footer{padding:24px 0;border-top:1px solid var(--border);color:var(--muted)}code{color:#c2f5ed}li{margin-bottom:9px}.coordinates{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.status{padding:12px;border-left:3px solid var(--gold);background:#101b2a}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.check{display:flex;align-items:center;gap:9px;font-weight:400}input[type=checkbox]{accent-color:var(--teal);width:18px;height:18px}figure{margin:0}figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:8px;border:1px solid var(--border);text-align:right}td:first-child,th:first-child{text-align:left}th{color:var(--muted);font-size:.84rem}.tablewrap{overflow:auto}
 @media(max-width:700px){.lab{grid-template-columns:1fr}main,header .inner{padding:15px}nav a,button{padding:8px 10px}.card{margin-top:16px}.metrics{grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr))}}
-</style>
+</style><link rel="stylesheet" href="../../assets/course.css">
 </head>
 <body>
 <header><div class="inner"><div class="eyebrow">ATG · Module 03 · Euclidean foundations</div>
@@ -35,7 +35,7 @@ svg{width:100%;height:auto;display:block;background:var(--bg);border:1px solid v
 <h2>From tensor algebra to geometry</h2>
 <p>In ATG-01 we considered three planar sites A, B, C. A diagonal tensor can encode the same index at all three sites. ATG-02 introduced local maps and quantities that cannot increase under restrictions. Now we study the geometric coefficient that appears when such a shared index is priced.</p>
 <p>A site is a point in the plane. Its coordinates are not tensor coefficients. We distinguish the <strong>geometry of the sites</strong> from the <strong>dimension of the shared index</strong>.</p>
-<div class="formula">u(θ) = (cos θ, sin θ) &nbsp; · &nbsp; p · u(θ) = x cos θ + y sin θ</div>
+<div class="formula">u(θ) = (cos θ, sin θ)<br>p = (x, y)<br>p · u(θ) = x cos θ + y sin θ</div>
 <p>The dot product above is the signed coordinate of a point's orthogonal projection onto the oriented line through the origin. A change of origin changes these coordinates, but not their range.</p>
 </section>
 
@@ -72,7 +72,7 @@ svg{width:100%;height:auto;display:block;background:var(--bg);border:1px solid v
 <div class="tag">Laboratory B · convex hull and mean width</div>
 <h2>Average the width over all directions</h2>
 <p>The convex hull conv(S) consists of all convex combinations of sites. A linear function has the same maximum over S and over its hull. Interior sites therefore do not change support functions or widths.</p>
-<div class="formula">w̄ = (1/π) ∫₀<sup>π</sup> w(θ) dθ &nbsp; · &nbsp; Δ = (π/2) w̄</div>
+<div class="formula">w̄ = (1/π) ∫₀<sup>π</sup> w(θ) dθ<br>Δ = (π/2) w̄</div>
 <p>Here w̄ is the ordinary directional average. Δ is <strong>normalized mean width</strong>, scaled so a segment of length L has Δ = L. These conventions are different; the factor π/2 is essential.</p>
 <div class="lab">
 <figure><svg id="widthChart" viewBox="0 0 600 300" role="img" aria-labelledby="chartTitle"><title id="chartTitle">Width versus angle, midpoint samples and exact mean</title></svg><div class="legend"><span><i class="swatch"></i> Width curve</span><span><i class="swatch gold"></i> Mean width</span><span><i class="swatch pale"></i> Numerical samples</span></div><figcaption>Samples are equally spaced midpoint angles between 0° and 180°. The continuous curve is itself drawn using finite samples.</figcaption></figure>
@@ -117,7 +117,7 @@ svg{width:100%;height:auto;display:block;background:var(--bg);border:1px solid v
 <div class="metrics"><div class="metric"><small>Bits log₂ d per copy</small><strong id="bits"></strong></div><div class="metric"><small>Original price</small><strong id="originalPrice"></strong></div><div class="metric"><small>Transformed price</small><strong id="changedPrice"></strong></div></div>
 <p id="priceExpression" class="formula"></p>
 <button id="resetPrice">Reset dimension and copies</button>
-<p>A dimension-one shared index has zero price. Coincident sites also have zero planar geometric coefficient. This calculator describes the specified shared-index construction and independent copies; it is not a solver for arbitrary tensor prices or a proof of the asymptotic spectrum theorem.</p>
+<p>A dimension-one shared index has zero price. If all sites coincide, the planar geometric coefficient is zero. Repeating just one site leaves the hull unchanged. This calculator describes the specified shared-index construction and independent copies; it is not a solver for arbitrary tensor prices or a proof of the asymptotic spectrum theorem.</p>
 </section>
 
 <section class="card" id="exercises">
@@ -135,13 +135,13 @@ svg{width:100%;height:auto;display:block;background:var(--bg);border:1px solid v
 
 <section class="card">
 <h2>Research connection and reading</h2>
-<p>The geometric normalization used here matches the planar shared-index coefficient described in the arithmetic tensor geometry research. The research on Euclidean geometry in the asymptotic spectrum of tensors establishes much more about families of tensor invariants; our derivation is only the geometric part. ATG-04 will introduce the algebraic properties required of spectral points.</p>
-<ul><li><a href="https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026">Euclidean geometry in the asymptotic spectrum of tensors</a> (research manuscript, November 24, 2026).</li>
-<li><a href="https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026">Arithmetic tensor geometry</a> (research manuscript, December 11, 2026).</li>
+<p>The research convention assigns a shared bit between two sites a cost equal to their distance. In the plane a segment has generalized perimeter twice that distance, fixing the normalization. This matches the planar shared-index coefficient described in the arithmetic tensor geometry research. The research on Euclidean geometry in the asymptotic spectrum of tensors establishes much more about families of tensor invariants; our derivation is only the geometric part. ATG-04 introduces the algebraic properties required of spectral points.</p>
+<ul><li><a href="https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026">Euclidean geometry in the asymptotic spectrum of tensors</a> (research manuscript, November 24, 2026).</li>
+<li><a href="https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026">Arithmetic tensor geometry</a> (research manuscript, December 11, 2026).</li>
 <li><a href="https://mathworld.wolfram.com/CauchysPerimeterFormula.html">Cauchy's perimeter formula</a>, MathWorld.</li></ul>
 <p>Computations use bounded floating-point coordinates, approximate trigonometric evaluations and numerical quadrature; the displayed analytical identities are exact in real arithmetic.</p>
 </section>
-<footer>Independent educational project · <a href="../../index.html">Library</a> · <a href="../../licenses.html">Licenses and attribution</a></footer>
+<nav class="course-nav" aria-label="Course navigation"><a href="../ATG-02/index.html">← ATG-02</a><a href="../../index.html#curriculum">03 / 12</a><a href="../ATG-04/index.html">ATG-04 →</a></nav><footer><a href="../../review.html#m03">Review and sources</a> · Independent educational project · <a href="../../index.html">Library</a> · <a href="../../licenses.html">Licenses and attribution</a></footer>
 </main>
 <script src="../../assets/js/atg03.js"></script>
 <script src="../../assets/js/atg03-ui.js"></script>

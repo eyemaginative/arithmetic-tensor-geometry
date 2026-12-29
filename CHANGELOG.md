@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.12.0 — December 29, 2026
+
+- Complete the core curriculum with ATG-12, four interactive labs, an independent investigation, eight worked exercises and a computed 1200 × 630 preview.
+- Follow a two-label tensor through rational equivalence, rank loss modulo primes, perturbations, counterexamples and two measurement designs. Export original pair data for independent reproduction.
+- Review and revise ATG-01 through ATG-11. Correct projection and field-extension ambiguities, distinguish the two errors in the research theorem and clarify the arithmetic model behind the cited exponent.
+- Add near-zero coordinate presets, rounding notices and a low-depth caution to ATG-11. Improve contraction input handling in ATG-01 and support single-use right iterators in Python outer products.
+- Add consistent course navigation, 96 worked exercises in total, a dated source review, offline package checks, cross-language numerical comparisons and simulated event tests for all twelve lessons.
+- Preserve earlier URLs, original media and licensing. The owner reported 10/10 browser checks passed on December 29, 2026. The release preserves the tested lessons, scripts and assets byte for byte.
+
 ## v0.11.0 — December 29, 2026
 
 - ATG-11: finite zeta sums and Euler products with analytic tail estimates, two real Dirichlet characters and L-series, and numerical zeta evaluation in the open critical strip.

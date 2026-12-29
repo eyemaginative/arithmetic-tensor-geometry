@@ -29,4 +29,11 @@ for(let p=2;p<=200;p++){change('bp',p);assert.equal(els.bPanel.hidden,false);}
 for(const depth of [24,32,48,64]){change('dd',depth);assert.equal(els.dPanel.hidden,false);assert.ok(els.dPlot.children.length>10);}
 for(const a of ['as','bs','cs','ds']){change(a,'');assert.equal(els[a[0]+'Panel'].hidden,true);}
 click('resetA');click('resetB');click('resetC');click('resetD');check('aSum','1.634983900');check('bCount','8');check('cSum','0.782898226');assert.ok(Number(els.dAbs.textContent)<2e-7);
+click('roundT');check('dAbs','2.508387e-2');change('dd',24);
+assert.equal(els.depthWarning.hidden,false);click('secondT');assert.equal(els.depthWarning.hidden,true);assert.equal(els.dt.value,'21.02204');assert.equal(els.dd.value,'64');
+assert.ok(Math.abs(Number(els.dAbs.textContent)-4.11e-7)<1e-9);
+click('firstT');check('dAbs','1.124184e-7');
+change('an',1000);change('as',6);assert.equal(els.aRounding.hidden,false);
+change('cb',200);change('cs',6);assert.equal(els.cRounding.hidden,false);
+click('resetA');click('resetC');assert.ok(els.aRounding.hidden&&els.cRounding.hidden);
 console.log('PASS: four resets, numeric validation, reference changes, near-zero and off-line probes, 199 prime cutoff choices, four Euler depths (simulated DOM).');

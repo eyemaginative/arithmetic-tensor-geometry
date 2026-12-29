@@ -3,6 +3,8 @@ from math import hypot, log2, isfinite
 from itertools import product
 
 def outer(u, v):
+    """Materialize the right factor once so iterators work on every row."""
+    v = tuple(v)
     return [[a*b for b in v] for a in u]
 
 def diagonal_coefficients(d, order=3):

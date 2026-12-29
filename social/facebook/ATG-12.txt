@@ -1,0 +1,19 @@
+ATG-12 — ORIGINAL RESEARCH AND APPLICATIONS
+Publication draft — share after manual publication and live preview verification.
+
+Can two measurements back each other up?
+
+Choose two numbers between 1 and 30. Test them at the primes 2, 3 and 5. If a prime divides both numbers, the two instruments in our model lose the same information.
+
+There are 900 ordered pairs. Exactly 576 pass every test.
+
+Change one plus sign to a minus sign in the second instrument. Now 675 pairs work. What happens at the prime 2?
+
+Why 576? The answer connects a tensor with three indices, a two-by-two matrix, the Chinese remainder theorem and an Euler product. Change the grid size to 5 and see why the fraction changes.
+
+Our twelfth lesson brings all eleven earlier modules together. Build a counterexample, test a prediction, inspect the grid and download the data to check your own result.
+
+Explore the free interactive capstone
+https://eyemaginative.github.io/arithmetic-tensor-geometry/lessons/ATG-12/
+
+#Mathematics #TensorGeometry #NumberTheory #ArithmeticTensorGeometry

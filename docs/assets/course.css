@@ -1,0 +1,29 @@
+/* Shared reading and keyboard navigation across all twelve lessons. */
+html { scroll-padding-top: 1rem; }
+:focus-visible { outline: 3px solid #f4c675; outline-offset: 3px; }
+:where(p,li,summary,h1,h2,h3,td,th,.formula,code) { overflow-wrap: anywhere; }
+:where(input,select,button) { max-width: 100%; min-width: 0; }
+:where(main,header,.grid,.hero,.inputs,.metrics,.tensor-blocks,.lab,.controls) > * { min-width: 0; }
+:where(img,video) { max-width: 100%; height: auto; }
+#vectorError { color: #ffb6bc; }
+#vectorError:empty,.error:empty { display: none; }
+[hidden] { display: none !important; }
+main .metrics { grid-template-columns: repeat(auto-fit,minmax(min(175px,100%),1fr)); }
+main .metric strong { font-size: clamp(1.02rem,2.5vw,1.38rem); line-height: 1.35; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+main .course-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding-block: 12px 24px; gap: 6px; }
+main .course-nav a { display: inline-flex; min-height: 44px; align-items: center; padding: 8px 12px; color: #edf4fa; background: #203348; border: 1px solid #34465c; border-radius: 8px; text-decoration: none; font-size: .97rem; }
+main .course-nav a:hover { border-color: #62e2d1; }
+main .course-nav a:nth-child(2) { color:#62e2d1; font-variant-numeric:tabular-nums; }
+@media (max-width: 520px) {
+ main .course-nav a { padding: 7px; font-size:.86rem; }
+ main .metrics { grid-template-columns: repeat(auto-fit,minmax(min(148px,100%),1fr)); }
+ main .metric { padding: 10px; }
+ main .metric strong { font-size: 1.08rem; }
+ main .formula { padding: 12px; overflow-wrap:anywhere; }
+ main .card :where(table) { font-size:.93rem; }
+ main .card :where(td,th) { padding:6px; }
+ #vectors input { font-size:1rem; width:100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+ html { scroll-behavior: auto; }
+}

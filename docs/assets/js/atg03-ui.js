@@ -80,7 +80,7 @@ function update(){
   const drift=Math.abs(qd-s*delta),ok=drift<=1e-9*Math.max(1,Math.abs(s*delta));
   set('invariantStatus',(ok?'Verified within floating-point tolerance':'Numerical mismatch')+' · |Δ′ − sΔ| = '+drift.toExponential(3));
   set('bits',fmt(Math.log2(d)));set('originalPrice',fmt(G.price(p,d,n)));set('changedPrice',fmt(G.price(q,d,n)));
-  set('priceExpression',n+' × '+fmt(qd)+' × log₂('+d+') = '+fmt(G.price(q,d,n))+' (transformed sites)');
+  set('priceExpression',n+' × '+fmt(qd)+' × log₂('+d+') ≈ '+fmt(G.price(q,d,n))+' (transformed sites)');
   projectionPlot(p,theta);chart(p,N,theta);transformPlot(p,q);
 }
 function reset(ids){for(const [k,v] of Object.entries(ids)){if($(k).type==='checkbox')$(k).checked=v;else $(k).value=v;}update();}

@@ -1,26 +1,51 @@
-# ATG v0.11.0 — release verification
+# ATG v0.12.0 · Release verification
 
-- Parent archive SHA-256: `9478c9740714ababb5ca1e7ccc9c5bb321455aec2eefa4b7be6a549b2781f5b6`; manifest SHA-256: `a18ec19e9707e60bb93e3a96c508159b46353b8adf8bd1572e8557236bcfe7af`. All 99 parent manifest entries verified; published manifest Git blob `7cfdcbb6c8e393dbf1fce8195bcf69efa37644ab` retrieved from commit `2e4283173c32843edb2be49db8302076c0fb1539` matches byte for byte. Remote main matches this commit. The local parent Git tree is `d00311db59518c3a9dd34eafabd73b15f34c0cf5`, matching the owner's successful staged and committed tree transcript. Pages run 52519714427 (dynamic) reports success for the queried commit; ATG-10 page accessible. Search retrieval initially showed v0.9.0; direct live browser inspection subsequently confirmed v0.10.0 in the homepage header and footer and ATG-10 marked available. Facebook preview remains unconfirmed.
-- Python unittest discovery: 125/125 PASS (116 previous, 9 new); all 19 JavaScript test scripts PASS (17 previous, 2 new). New checks in each language: 50 finite sums, 199 prime cutoffs, 40 finite products, 1,250 character multiplicativity pairs (and periodicity checks), 96 partial L-sums, 35 high-precision complex reference comparisons and 140 depth/plot probes. Python compares exact rational finite sums and products; JavaScript uses independent direct summation and multiplication. Both use independently generated mpmath 1.3.0 references at 60 decimal digits, embedded as double-precision constants; mpmath is not needed to run the library or tests. At Euler depth 64, maximum complex absolute deviation from reference on these 35 samples: Python 4.124e-11, JS 4.124e-11; observed Python–JS max difference 2.747e-15. These are sampled deviations, not rigorous global error guarantees.
-- Simulated UI tests: defaults and altered parameters; four independent resets; invalid and blank inputs; both character moduli and correct reference applicability; near-zero probes, off-line probe and depth changes; 199 prime cutoff choices and four Euler depth choices; finite SVG attributes. Simulated DOM is not browser rendering.
-- Internal links/assets/anchors 194/194 across 13 HTML pages; unique element IDs; all JavaScript syntax checks PASS. Original 1200×630 preview generated from computed complex-zeta magnitudes and visually inspected.
-- 92 previous files byte-identical, eight previous documentation/homepage/manifest files modified, nine new files, 109 total. All previous ten lessons, mathematical sources, test files, media and licenses remain byte-identical.
-- Scope: analytic real truncation inequalities for s=2..6, N=1..1000 or prime cutoff P=2..200; two real nonprincipal characters modulo 3 and 4, s=1..6, one to 200 complete periods. Displayed results use floating-point rounding, not outward-rounded interval certification. Numerical eta continuation restricted to 0.1≤σ≤0.9, 0≤t≤25; depths 24/32/48/64. Depth differences are diagnostics only. No arbitrary-precision engine, general Dedekind zeta implementation, zero isolation or proof of RH/GRH/ERH is supplied. The December 11 manuscript's broader result is attributed, not independently verified.
-- Owner browser acceptance: 10/10 PASS, reported December 29, 2026, with accompanying screenshots, for candidate archive SHA-256 `fab1bd5476b0b8a73db5e4adfa0c85412707342afe8f377ebd649e321a27eb07`. Screenshots corroborate finite sums, prime products, character modes, first near-zero and off-line probes, depth selection, validation and resets. The supplied second-probe screenshots show t=21 rather than t=21.02204; acceptance of the latter exact coordinate is based on the owner’s reported PASS and automated numerical checks, not independent screenshot confirmation. Local Chromium wrapper lacks its executable; no independent assistant browser rendering of the candidate was performed. All lesson pages, mathematical sources, tests and media remain byte-identical to the accepted candidate. No remote writes, commits, pushes or user development-directory modifications.
+## Browser acceptance and release scope
 
-## Owner browser acceptance — 10/10 PASS
+On December 29, 2026 the owner reported **10/10 PASS** for the ten candidate checks below. The supplied screenshots agree with the expected values. The owner's report covers the hands-on keyboard, narrow-window and regression checks. The independent interface tests used a simulated DOM. This record does not claim a second graphical browser run or public deployment.
 
-The owner reported that all ten checks passed in the separately extracted candidate. All laboratories have independent reset controls. Numeric quantities are approximate and may differ slightly in the last displayed digits between browsers.
+- Accepted candidate ZIP SHA-256 was `b396d46d614469f4bd2e4216d1f249d2e1fd0448ea947312014036352a37a759`.
+- The supplied ATG-12 CSV matched both implementations byte for byte. Its 900 ordered pairs were also checked individually against the smallest prime from 2, 3 and 5 dividing both coordinates, or zero if none did. A total of 576 passed, with 225, 75 and 24 first failures respectively. The revised design recovers 99 more pairs. The original CSV has one header and 900 data rows. Spreadsheet row 161 reads `6,10,2`.
+- Independent calculations confirmed that (3,3) is recovered and (6,6) still fails at 2. The ATG-11 preset at t = 21.02204 gives a magnitude near 4.106586 × 10⁻⁷ at depth 64. These checks supplement the screenshots.
+- The release changes only `CHANGELOG.md`, `PUBLISHING.md`, `README.md`, `ROADMAP.md`, `VERIFICATION.md`, the two version labels in `docs/index.html` and `SHA256SUMS.txt`. The other 116 files, including all twelve lesson pages, are identical to the accepted candidate.
 
-1. Homepage: v0.11.0 candidate; open ATG-11.
-2. A: Reset zeta sum. s=2, N=100: partial 1.634983900; lower 1.644884890; upper 1.644983900. Compare known ζ(2)=1.644934067.
-3. A: set N=1000: partial 1.643934567 and tighter interval. Set N=0: validation message. Reset.
-4. B: Reset Euler product. P=20, s=2: eight primes, product 1.628045252. P=2: one prime, product 1.333333333.
-5. B: set P=200: 46 primes. Set P=201: validation message. Reset.
-6. C: Reset character. q=4, s=1, B=50: sum 0.782898226, tail bound 0.004975124, known L(1,χ)=0.785398163; residue list 0,1,0,-1.
-7. C: change q to 3: known L(1,χ)=0.604599788; residues 0,1,-1. Change s to 2: special s=1 reference not applicable. Reset.
-8. D: Reset critical probe. σ=0.5, t=14.134725, D=64: |ζ|≈1.12e-7. Set σ=0.6: |ζ|≈0.07619, gold marker moves right. Return σ=0.5; set t=14: |ζ|≈0.10563.
-9. D: set t=21.02204 and D=64: |ζ|≈4.11e-7. Set D=24: lower-depth change not available. Set t=26: validation message. Reset.
-10. Verify all four resets, plotted curve, narrow-window usability and previous ten lessons.
+## Ten owner browser checks
 
-Release finalization complete; separate manual commit and push authorization are required.
+The following steps record the accepted behavior. To repeat them on the release, extract into a fresh directory and open `docs/index.html`. The laboratories run offline.
+
+1. **Homepage and navigation.** Confirm the version label (“v0.12.0” on the release), all twelve curriculum links, the review page and the direct ATG-12 link. Navigate from ATG-11 to ATG-12 and back.
+2. **A · Rational and reduced cuts.** Reset A. Expect m = 6, p = 2, rational (2, 2, 2), reduced (1, 2, 2), height 6 and minor gcd 6. Switch to p = 5 and both profiles agree.
+3. **A · Norms and zero.** Select N(1 + √2) for m = −1 and height 1. Select Merge for m = 0. Both profiles are (1, 2, 2), height 1 and minor gcd 0. N(3 + √3) restores m = 6. Enter 1000 to see validation. Reset.
+4. **B · Stability.** Reset B. Expect new coefficient 8, valuation 1 → 3 and an inconclusive guarantee. Change k to 2 for 10, 1 → 1 and a guarantee. Set k = 1 and h = −3 for 0 and valuation ∞. Both first cuts still have rank 1 modulo 2. Reset.
+5. **C · Counterexamples.** Reset C. With B = 12 and p = 3, expect four drops, first witness (1, 3) and 32 unequal unordered pairs. B = 2 yields no witness. B = 121 triggers validation. Reset.
+6. **D · Full period.** Reset D. With N = 30 and P = 5, expect 576/900, observed and full-period fractions 16/25, gap 0. The first-failure counts for 2, 3 and 5 are 225, 75 and 24. Inspect (6,10) and (2,3) using the grid or number fields.
+7. **D · Design change and export.** With N = 30 and P = 5, scroll below “Period length 30 on each axis” and select “Design experiment · Can changing one sign rescue a pair?”. Expect 675/900, fraction 3/4 and 99 additional recoveries. Set Row m and Column r beside the original grid and read the revised result below. The pair (3,3) now succeeds and (6,6) still fails. Save the original CSV, which contains a header and 900 data rows. The third column for (6,10) is 2.
+8. **D · Window and validation.** Use the 5 × 5 preset. Expect 19/25 versus 16/25 and gap 3/25. “Test through 7” gives 565/900 with period 210 and gap 37/44100. Enter N = 0 to see validation. Reset. Confirm B and C controls are independent of D.
+9. **Earlier lessons.** In ATG-01 blank a contraction coordinate and confirm a warning replaces the old result. Reset to 63. In ATG-02 use P then Q at the first site, with the other maps set to identity. Expect (1,1,1) then (1,2,2). In ATG-11 compare the buttons for t = 21 and 21.02204. Expect about 0.02508 and 4.11 × 10⁻⁷. Depth 24 displays a caution. Reset to about 1.12 × 10⁻⁷.
+10. **Layout and regression.** Open ATG-03 through ATG-10, change a control and reset it in each lesson. Try a narrow window and keyboard navigation. Confirm the capstone map, scrollable flattening table, eight solutions, four resets and local links remain usable. Check that no numerical results survive invalid inputs in the affected lab.
+
+## Baseline and changes
+
+- The GitHub main commit checked during preparation was [04c5423](https://github.com/eyemaginative/arithmetic-tensor-geometry/commit/04c542396bccc9d11a1e1772ef347fa767638ff2). The [Pages run](https://github.com/eyemaginative/arithmetic-tensor-geometry/actions/runs/52524724158) succeeded. Live inspection confirmed v0.11.0 on the homepage and the ATG-11 default probe. The owner supplied a Facebook preview update. The platform’s cached card was not independently inspected.
+- The v0.11.0 release archive had SHA-256 `0cae07df2dcc5e886fb3fa50ea9b5c090a7d54b391fdd0f04d8ee4a71056706e`. Its integrity manifest matched the file fetched from the parent commit, blob `b7ab2fd3fb0e63efb2071db3704202301659e13a`. All 108 listed hashes and 109 ZIP entries passed.
+- The release contains 123 files, including the manifest. Compared with the 109-file parent there are 84 identical files, 25 changed files including the manifest and 14 additions. No parent file was removed. All eleven earlier lesson pages were intentionally revised. Earlier images, animation and license files are unchanged.
+- No public changes or social posts were made. The review is dated December 29, 2026. Read [the lesson-by-lesson review](docs/review.html) for mathematical changes and the source snapshot.
+
+## Automated checks
+
+- Python 3.12.16, 137 unit tests. Node.js 24.24.0, 21 test scripts. JavaScript syntax checks include external scripts and the two inline lesson programs. Interface tests fire simulated DOM events for all twelve modules. The owner performed the real-browser checks and supplied the original CSV for independent verification.
+- All 15 HTML pages parsed. 340 local or project URL references including navigation targets, 20 social links, 13 canonical and Open Graph sets and eight worked exercises in each of 12 lessons. All twelve PNGs have 1200 × 630 dimensions. The original ATG-12 art uses the same first-failure classification as the grid. It can be regenerated as SVG via `node tools/preview.js`.
+- Both implementations cover every N or B from 1 through 120 at all six prime cutoffs or search primes. Across 720 surveys, the Node tests check 3,499,320 cells. Cross-language checks compare counts, exact fractions, gaps, redesign counts and witness totals. The five original CSV comparisons cover (1,2), (5,5), (30,5), (30,7), (120,13). The data agree after newline normalization.
+- The original design is checked by direct enumeration, gcd and inclusion–exclusion. The new sign is checked by a rank test on the four measurement rows, explicit small-field input/output enumeration and an independent parity count. In the default square, 99 additional pairs pass. The argument assumes noiseless readings over prime fields.
+- Additional high-precision tests use mpmath 1.3.0 at 60 decimal digits for 187 complex inputs per depth. The sample grid is specified on the [review page](docs/review.html#numbers). Largest observed complex absolute deviations follow. These are sample statistics only.
+
+| Depth | Python | JavaScript | Python versus JavaScript |
+| --- | ---: | ---: | ---: |
+| 24 | 0.0725761 | 0.0725761 | 1.06 × 10⁻¹⁴ |
+| 32 | 0.00264979 | 0.00264979 | 1.02 × 10⁻¹⁴ |
+| 48 | 5.92426 × 10⁻⁷ | 5.92426 × 10⁻⁷ | 1.04 × 10⁻¹⁴ |
+| 64 | 4.12361 × 10⁻¹¹ | 4.12378 × 10⁻¹¹ | 1.04 × 10⁻¹⁴ |
+
+## Reproduction
+
+Run `python -B tools/verify.py` from the clean extracted folder. Store any CSV or other extra output outside that folder to preserve the inventory. Run `python -B -m unittest discover -s tests -v` and each `tests/test_*.js` script with Node. For the optional high-precision checks run `python -B tools/compare.py` with mpmath and Node available. No additional Python dependency is required for the ordinary test suite or any lesson.

@@ -7,7 +7,7 @@ Consider T = e₀⊗e₀⊗e₀ + 2 e₁⊗e₁⊗e₁.
 
 Over the rationals its three cut ranks are (2, 2, 2).
 Reduce its coefficients modulo 2: the second term vanishes, and the cut ranks become (1, 1, 1).
-Over the 2-adic field itself the rank stays the same: reduction is not an embedding!
+Over the 2-adic field the three cut ranks remain (2, 2, 2). Reduction modulo 2 can erase a nonzero entry.
 
 Our new experiments bring together:
 • Rational matrix rank and prime-field reduction.

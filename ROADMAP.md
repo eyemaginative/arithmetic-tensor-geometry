@@ -10,8 +10,10 @@
 - ATG-08: Arithmetic tensor geometry — published in v0.8.0
 - ATG-09: Modular approximation and stability — published in v0.9.0
 - ATG-10: Computational complexity — published in v0.10.0
-- ATG-11: Extended Riemann hypothesis: reading and verification — v0.11.0 release prepared; publication pending
-- ATG-12: Original research and applications — next
+- ATG-11 · Extended Riemann hypothesis and numerical exploration — published in v0.11.0
+- ATG-12 · Original research and applications — v0.12.0 release prepared
+
+All twelve lessons are implemented. Release v0.12.0 revises lessons 01–11 and adds a capstone investigation. See [the review](docs/review.html) and [the acceptance checklist](VERIFICATION.md). The owner reported 10/10 browser checks passed on December 29, 2026. Manual publication and the subsequent deployment and social preview checks are separate steps.
 
 ## Future independent projects
 

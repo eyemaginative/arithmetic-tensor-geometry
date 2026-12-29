@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATG-12 | Original Research and Applications</title><meta name="description" content="When does a tensor lose information modulo a prime? Build a counterexample, prove a criterion and explore an Euler product on a grid of pairs.">
+<link rel="canonical" href="https://eyemaginative.github.io/arithmetic-tensor-geometry/lessons/ATG-12/">
+<meta property="og:title" content="ATG-12 | Original Research and Applications"><meta property="og:type" content="website">
+<meta property="og:description" content="When does a tensor lose information modulo a prime? Build a counterexample, prove a criterion and explore an Euler product on a grid of pairs."><meta property="og:url" content="https://eyemaginative.github.io/arithmetic-tensor-geometry/lessons/ATG-12/">
+<meta property="og:image" content="https://eyemaginative.github.io/arithmetic-tensor-geometry/assets/images/atg12-preview.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A 30 by 30 grid with 576 passing pairs and 324 pairs sharing a tested prime.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:dark;--bg:#101b2a;--panel:#182638;--border:#34465c;--ink:#edf4fa;--muted:#aebfd2;--teal:#62e2d1;--gold:#f4c675}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,sans-serif}header{border-bottom:1px solid var(--border);background:linear-gradient(120deg,#14263b,#11202d)}main,header .inner{max-width:1000px;margin:auto;padding:24px}h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.1;margin:14px 0}h2{font-size:1.6rem;line-height:1.25;margin-top:0}h3{font-size:1.13rem;margin-top:18px}p{margin:9px 0 15px}a{color:var(--teal)}.eyebrow,.tag{font-size:.78rem;font-weight:700;letter-spacing:.12em;color:var(--teal);text-transform:uppercase}.tag{color:var(--gold)}.muted,small{color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}nav a,button{display:inline-block;padding:9px 14px;border:1px solid var(--border);border-radius:8px;background:#203348;text-decoration:none;color:var(--ink);font:inherit;cursor:pointer;touch-action:manipulation}nav a:hover,button:hover{border-color:var(--teal)}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:clamp(14px,3vw,27px);margin:20px 0 32px;scroll-margin-top:16px}.card>.tag{margin-bottom:10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:20px}.grid>*{min-width:0}.lab{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px}.lab>*{min-width:0}.formula{font:600 clamp(1rem,3.4vw,1.35rem)/1.5 Georgia,serif;background:var(--bg);border-left:3px solid var(--teal);padding:15px;margin:16px 0;overflow-wrap:anywhere}.control{display:block;margin:12px 0}label{display:block;font-weight:600}input[type=range]{display:block;width:100%;accent-color:var(--teal);margin:10px 0 16px}select{display:block;width:100%;background:#101b2a;color:var(--ink);border:1px solid var(--border);padding:10px;border-radius:6px;font:inherit}output{float:right;color:var(--teal);font-variant-numeric:tabular-nums}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:10px;margin:16px 0}.metric{background:var(--bg);padding:12px;border-radius:9px;min-width:0}.metric strong{display:block;font-size:clamp(1.2rem,3.2vw,1.65rem);color:var(--teal);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.metric small{display:block}
+svg{width:100%;height:auto;display:block;background:var(--bg);border:1px solid var(--border);border-radius:10px}svg text{font-family:system-ui,sans-serif;fill:#c5d5e6;font-size:12px}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin:8px 0}.swatch{display:inline-block;width:13px;height:4px;vertical-align:middle;margin-right:5px;background:var(--teal)}.gold{background:var(--gold)}.pale{background:#91a4b9}details{border-top:1px solid var(--border);padding:12px 0}summary{cursor:pointer;font-weight:650;color:var(--teal)}footer{padding:24px 0;border-top:1px solid var(--border);color:var(--muted)}code{color:#c2f5ed}li{margin-bottom:9px}.coordinates{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.status{padding:12px;border-left:3px solid var(--gold);background:#101b2a}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.check{display:flex;align-items:center;gap:9px;font-weight:400}input[type=checkbox]{accent-color:var(--teal);width:18px;height:18px}figure{margin:0}figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:8px;border:1px solid var(--border);text-align:right}td:first-child,th:first-child{text-align:left}th{color:var(--muted);font-size:.84rem}.tablewrap{overflow:auto}
+@media(max-width:700px){.lab{grid-template-columns:1fr}main,header .inner{padding:15px}nav a,button{padding:8px 10px}.card{margin-top:16px}.metrics{grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr))}}
+
+.diagram{max-height:300px}.wire-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px}.wire-controls label{font-size:.88rem}.wire-controls input{margin-bottom:8px}.profile{display:flex;justify-content:space-around;align-items:center;gap:6px;font-variant-numeric:tabular-nums}.profile>div{flex:1;text-align:center;padding:10px 5px;background:var(--bg);border-radius:8px;min-width:0}.profile strong{display:block;color:var(--teal);font-size:1.55rem;overflow-wrap:anywhere}.ok{color:var(--teal)}.blocked{color:#ffb0b0}.status.obstructed{border-color:#ffb0b0}.steps{padding-left:1.4em}.tile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:5px;margin:10px 0}.tile{padding:5px 1px;text-align:center;background:#203e4d;border:1px solid #477b81;border-radius:6px;font-size:.82rem;overflow-wrap:anywhere}.tile.alt{background:#403b30;border-color:#a38349;color:#f4c675}.compact{font-size:.9rem}.number{overflow-wrap:anywhere}.tablewrap td{overflow-wrap:anywhere}.tablewrap table{table-layout:fixed}.tablewrap th{white-space:normal}
+ .equations td{font-family:Georgia,serif;font-size:1.1rem}.field-goal{padding:14px;background:#102c36;border-radius:8px}.numberline{max-height:160px}.plot{max-height:420px}.control output{margin-left:12px}.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:8px}.result-grid .metric{margin:0}.smalltable{max-width:430px} .readout{overflow-wrap:anywhere} input[type=number]{display:block;width:100%;background:#101b2a;color:var(--ink);border:1px solid var(--border);padding:10px;border-radius:6px;font:inherit} .inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:12px}.inputs>*{min-width:0}.output-panel{min-width:0}.digit-list{display:flex;gap:7px;flex-wrap:wrap}.digit-list>span{background:#203e4d;border:1px solid #477b81;border-radius:6px;padding:8px 12px;text-align:center}.digit-list small{display:block}.error{color:#ffb0b0;min-height:1.2em}.branch{max-height:450px}.branch text{font-size:13px}.branch rect{fill:#203348;stroke:#477b81}.branch line{stroke:#74889b;stroke-width:1.5}.branch text.name{fill:#62e2d1;font-weight:bold}.large{font-size:1.2rem}.compact-table th,.compact-table td{padding:6px}.note{color:var(--muted);font-size:.91rem}input[type=text]{display:block;width:100%;background:#101b2a;color:var(--ink);border:1px solid var(--border);padding:10px;border-radius:6px;font:inherit}.place-diagram{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}.place-diagram>div{background:#101b2a;border:1px solid var(--border);padding:12px;border-radius:8px;text-align:center}.place-diagram strong{display:block;color:var(--teal);font-size:1.3rem}.error:empty{display:none}[hidden]{display:none!important}.coeffs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.coeffs label{font-size:.9rem}.tensor-blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:12px}.tensor-blocks>div{min-width:0}.matrix{width:100%;table-layout:fixed}.matrix td{text-align:center}.metric strong{overflow-wrap:anywhere}.mini{font-size:.9rem}.error:empty{display:none}[hidden]{display:none!important}.tablewrap td{overflow-wrap:anywhere}.wide-table{overflow-x:auto}.wide-table table{min-width:590px} .formula{overflow-wrap:anywhere}.metrics{grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr))}.metric strong{font-size:clamp(1.05rem,2.8vw,1.45rem);overflow-wrap:normal;word-break:normal}.wide-table{overflow-x:auto}.wide-table table{min-width:510px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px}.controls label{min-width:0}.controls input,.controls select{display:block;width:100%;margin-top:6px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;padding:10px}.metric strong{font-size:clamp(1rem,2.5vw,1.4rem)}.metrics{grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr))}.notice{background:#112b34;padding:12px 16px;border-radius:6px}.error{color:#ffb6bc}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{border:1px solid var(--border);padding:8px 10px;text-align:left}th{color:var(--muted);font-size:.85rem}.prime-list{overflow-wrap:anywhere}svg text{font-size:14px} [hidden]{display:none!important}
+
+.lead{display:grid;grid-template-columns:1fr minmax(135px,24%);align-items:center;gap:40px}
+#motif{border:0;border-radius:0;background:transparent}
+.actions{margin:16px 0}.actions button:last-child{margin-left:auto}
+h2{margin-bottom:12px}.tag,.eyebrow{letter-spacing:.12em;text-transform:uppercase}
+.notice{border-left:3px solid var(--teal)}.formula{line-height:1.55}
+#strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;font-weight:650}
+#strip span{text-align:center;padding:6px;border-radius:5px;font-variant-numeric:tabular-nums}
+.kept{background:#12393e;color:var(--teal)}.drop{background:var(--gold);color:var(--bg)}
+.maplayout{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(230px,1fr);gap:24px;align-items:start}
+.canvas{position:relative;aspect-ratio:1;background:#0d1826}
+.canvas svg{border:0;border-radius:0;background:transparent;width:100%;height:100%}
+#marker{position:absolute;inset:0;pointer-events:none}
+#pairMap{cursor:crosshair}
+#legend{list-style:none;padding:0;margin:0 0 16px;font-variant-numeric:tabular-nums}
+#legend li{display:flex;align-items:center;gap:10px;margin:3px 0}
+#legend li span:first-child{width:14px;height:14px;border-radius:2px}
+#csv{display:inline-block;background:var(--teal);color:var(--bg);padding:9px 15px;border-radius:6px;font-weight:700;text-decoration:none}
+#csv:hover{text-decoration:underline}
+#pairDetail{min-height:3.4em}
+.probe{grid-template-columns:1fr 1fr}.experiment{line-height:1.6}td{white-space:pre}
+.formula sub,.formula sup{font-size:.76em}.scroll:focus{outline-offset:-3px}
+@media(max-width:720px){.maplayout,.lead{grid-template-columns:1fr}#motif{display:none}.actions button:last-child{margin-left:0}}
+</style><link rel="stylesheet" href="../../assets/course.css"></head><body>
+<header><div class="inner"><div class="lead"><div>
+<div class="eyebrow">ATG · Module 12 of 12 · Capstone</div>
+<h1>Original research and applications</h1>
+<p>Two tensors look alike over the rationals. Can a prime tell them apart? Start with a prediction, try to break it, then prove what survives.</p>
+</div><svg id="motif" aria-hidden="true"></svg></div>
+<nav aria-label="Capstone"><a href="../../index.html">Library</a><a href="#family">A · Build</a><a href="#change">B · Perturb</a><a href="#search">C · Search</a><a href="#pairs">D · Count</a><a href="#project">Your project</a><a href="#exercises">Solutions</a></nav></div></header>
+<main><noscript>Enable JavaScript to run the labs. The proofs and exercises remain readable offline.</noscript>
+<section class="card"><div class="tag">Research question</div>
+<h2>1 · What can three ranks miss?</h2>
+<p>At sites A, B and C, start with D₂ = e₀₀₀ + e₁₁₁, where eᵢⱼₖ is short for eᵢ ⊗ eⱼ ⊗ eₖ. The two terms carry two shared labels. At A alone, send e₀ to e₀ and e₁ to e₀ + m e₁. Here m is any integer.</p>
+<div class="formula">M<sub>m</sub> = [[1, 1], [0, m]]<br>T<sub>m</sub> = (M<sub>m</sub> ⊗ I ⊗ I)D₂ = e₀₀₀ + e₀₁₁ + m e₁₁₁</div>
+<p>Here I is the identity map on two coordinates. The determinant of M<sub>m</sub> is m. For m ≠ 0 we can undo this change over ℚ. Thus every nonzero parameter gives the same three rational cut ranks as D₂. A cut rank measures how many independent rows remain when one site indexes rows and the other two index columns.</p>
+<p class="notice"><strong>Predict first.</strong> If two members have the same rational cut ranks, must their reductions agree in cut ranks at every prime? Write down a prediction for m = 1 and m = 6 at p = 2.</p>
+<p>Your research task is to state a prediction, test it against data and prove a corrected claim. This teaching example uses elementary results. We make no claim of mathematical priority.</p></section>
+
+<section class="card" id="family"><div class="tag">Laboratory A</div>
+<h2>2 · Build the tensor and change the field</h2>
+<p>Each flattening uses columns 00, 01, 10, 11 in the order of the two remaining sites. The two norm buttons compute exact integers with the formulas from <a href="../ATG-05/index.html">ATG-05</a>. Here N(a + b√D) = a² − Db².</p>
+<div class="controls"><label>Coefficient m · −999 to 999<input type="number" step="1" min="-999" max="999" id="am" value="6"></label><label>Prime p<select id="ap"><option value="2" selected>2</option><option value="3">3</option><option value="5">5</option><option value="7">7</option><option value="11">11</option><option value="13">13</option></select></label></div><div class="bar actions"><button id="norm6">N(3 + √3)</button><button id="normMinus">N(1 + √2)</button><button id="merge">Merge at m = 0</button><button id="resetA">Reset A</button></div><div class="error" id="AError" role="alert"></div><div id="APanel"><div class="metrics" aria-live="polite"><div class="metric"><small>Cuts over ℚ</small><strong id="aQ"></strong></div><div class="metric"><small>Cuts modulo p</small><strong id="aF"></strong></div><div class="metric"><small>Height H</small><strong id="aH"></strong></div><div class="metric"><small>GCD of A minors</small><strong id="aG"></strong></div></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Flattenings over the integers and cut ranks">
+<table><thead><tr><th>Cut</th><th>Row 0</th><th>Row 1</th><th>ℚ</th><th>𝔽ₚ</th></tr></thead><tbody id="aRows"></tbody></table></div>
+<p>Eight coefficients modulo p, in order from 000 to 111<br><code id="aResidue"></code></p><p class="notice" id="aResult"></p></div>
+<details><summary>Proof · Which cut changes?</summary>
+<p>The first flattening has rows (1,0,0,1) and (0,0,0,m). Its minor in columns 00 and 11 equals m. Every other two-column minor vanishes. The first row always survives, so the first rank is 1 precisely when m vanishes in the field. The greatest common divisor of the minors is |m|, taking gcd(0,…,0) = 0.</p>
+<p>Both remaining cuts contain the identity in columns 00 and 01. They have rank 2 over every field. Grouping the last two terms as (e₀ + m e₁) ⊗ e₁ ⊗ e₁ bounds tensor rank above by 2, and either of these cuts bounds it below by 2. Thus even when A loses a dimension, <strong>tensor rank stays 2</strong>.</p>
+<p>The coefficient of e₀₀₀ is always 1. This makes the integer vector primitive, so its coordinate height from <a href="../ATG-08/index.html">ATG-08</a> is max(1, |m|). If m = 0, A already has rank 1 over ℚ. Calling this a drop would miscount the example.</p></details></section>
+<section class="card" id="change"><div class="tag">Laboratory B</div>
+<h2>3 · How much precision protects a determinant?</h2>
+<div class="formula">m′ = m + p<sup>k</sup>h &nbsp; · &nbsp; k ≥ 1</div>
+<p>The residue modulo p cannot change. A finer question asks whether the number of factors of p in the determinant stays the same. Use vₚ(0) = ∞.</p>
+<div class="controls"><label>Coefficient m · ±999<input type="number" step="1" min="-999" max="999" id="bm" value="6"></label><label>Prime p<select id="bp"><option value="2" selected>2</option><option value="3">3</option><option value="5">5</option><option value="7">7</option><option value="11">11</option><option value="13">13</option></select></label><label>Precision k · 1 to 6<input type="number" step="1" min="1" max="6" id="bk" value="1"></label><label>Shift h · ±99<input type="number" step="1" min="-99" max="99" id="bh" value="1"></label></div><div class="bar actions"><button id="resetB">Reset B</button></div><div class="error" id="BError" role="alert"></div><div id="BPanel"><div class="metrics" aria-live="polite"><div class="metric"><small>New coefficient</small><strong id="bNew"></strong></div><div class="metric"><small>Valuation before → after</small><strong id="bV"></strong></div><div class="metric"><small>Guaranteed by k?</small><strong id="bTest"></strong></div><div class="metric"><small>Actually unchanged?</small><strong id="bStable"></strong></div></div>
+<p class="notice" id="bResult"></p></div>
+<p>With m = 6, p = 2 and h = 1, compare k = 1 and k = 2. Try h = −3 at k = 1. How can the rational rank change while the reduced rank stays fixed?</p>
+<details><summary>Proof · A sharp threshold for all shifts</summary>
+<p>For nonzero m = p<sup>v</sup>u with p not dividing u, k &gt; v leaves a unit u + p<sup>k−v</sup>h after division by p<sup>v</sup>. If k ≤ v, the integer h = −m/p<sup>k</sup> gives m′ = 0. This proves necessity for a guarantee over <em>all</em> integral shifts, including shifts outside the controls. Individual smaller shifts may still preserve the valuation. For m = 0 choose h = 1 to change it.</p></details></section>
+
+<section class="card" id="search"><div class="tag">Laboratory C</div>
+<h2>4 · Find the first counterexample</h2>
+<p>Scan positive m from 1 through B. All of these maps are invertible over ℚ. The program computes the three cut ranks modulo the selected prime from minors. It compares every result with m = 1, then counts unordered pairs of distinct parameters whose reduced cut ranks differ.</p>
+<div class="controls"><label>Upper bound B · 1 to 120<input type="number" step="1" min="1" max="120" id="cb" value="12"></label><label>Prime p<select id="cp"><option value="2">2</option><option value="3" selected>3</option><option value="5">5</option><option value="7">7</option><option value="11">11</option><option value="13">13</option></select></label></div><div class="bar actions"><button id="resetC">Reset C</button></div><div class="error" id="CError" role="alert"></div><div id="CPanel"><div class="metrics" aria-live="polite"><div class="metric"><small>First cuts that drop</small><strong id="cDrops"></strong></div><div class="metric"><small>First witness</small><strong id="cFirst"></strong></div><div class="metric"><small>Unequal unordered pairs</small><strong id="cPairs"></strong></div></div>
+<p class="notice" id="cResult"></p>
+<div id="strip" aria-label="Rank survey"></div>
+<p>Teal cells keep rank 2. Gold cells have rank 1 at A. The complete list of parameters that drop is <strong id="cList"></strong>.</p></div>
+<details><summary>From a witness to a general count</summary>
+<p>For any prime p, 1 and p refute the prediction. A drops exactly at the multiples of p in this range. There are f = ⌊B/p⌋ such integers. Each can pair with any one of B − f survivors. This counts f(B − f) unordered witnesses exactly once. For B = 12 and p = 3 there are 4 × 8 = 32.</p>
+<p>Each binary cut has only six two-column minors. Scanning the B tensors and counting the two groups takes O(B) arithmetic operations at fixed dimension. Writing every witness can take Θ(B²) entries for fixed p. See <a href="../ATG-10/index.html">ATG-10</a> for the distinction between counts and runtime.</p></details></section>
+<section class="card" id="pairs"><div class="tag">Laboratory D · Application</div>
+<h2>5 · Can two measurements back each other up?</h2>
+<p>Suppose a pair of field values (x, y) produces readings (x + y, m y). A second instrument uses r in place of m. In a field of prime order p, either instrument with nonzero coefficient recovers y by division and then x by subtraction. If both coefficients vanish, the two devices together reveal only x + y.</p>
+<p><strong>Design rule.</strong> At each tested prime, at least one instrument must work. The working instrument can differ across primes. The reading map has matrix M<sub>m</sub> from the opening example. For example, (2, 3) passes through 3. This model assumes exact arithmetic and noiseless readings.</p>
+<div class="formula">Pass ⇔ no prime p ≤ P divides both m and r</div>
+<p>Choose an ordered pair uniformly from 1 through N on each axis, allowing repeats. Each cell represents one pair. Select a cell or use the coordinate boxes to inspect it.</p>
+<div class="controls"><label>Grid side N · 1 to 120<input type="number" step="1" min="1" max="120" id="dn" value="30"></label><label>Prime cutoff P<select id="dp"><option value="2">2</option><option value="3">3</option><option value="5" selected>5</option><option value="7">7</option><option value="11">11</option><option value="13">13</option></select></label></div><div class="bar actions"><button id="short">5 × 5 window</button><button id="addSeven">Test through 7</button><button id="resetD">Reset D</button></div><div class="error" id="DError" role="alert"></div><div id="DPanel"><div class="metrics" aria-live="polite"><div class="metric"><small>Passing pairs</small><strong id="dCount"></strong></div><div class="metric"><small>Observed fraction</small><strong id="dObs"></strong></div><div class="metric"><small>Full-period fraction</small><strong id="dModel"></strong></div><div class="metric"><small>Observed minus full period</small><strong id="dGap"></strong></div></div>
+<div class="maplayout">
+<figure><div class="canvas"><svg id="pairMap" role="img" aria-label="Pair survey"></svg><svg id="marker" aria-hidden="true"></svg></div>
+<figcaption>Rows m increase from top to bottom. Columns r increase from left to right. The top-left cell is (1, 1). A white outline marks the selected pair.</figcaption></figure>
+<div><ul id="legend"></ul>
+<div class="controls probe"><label>Row m<input type="number" id="rowM" min="1" max="30" value="6"></label><label>Column r<input type="number" id="columnR" min="1" max="30" value="10"></label></div>
+<p id="pairDetail" aria-live="polite" class="status"></p>
+<a id="csv" download="ATG12.csv">Save pairs as CSV</a>
+<p class="muted">The last column records 0 for a pass or the smallest shared tested prime. Each pair counts once.</p>
+</div></div>
+<h3>Period length <span id="dPeriod"></span> on each axis</h3>
+<p class="formula" id="dFactors"></p><p class="notice" id="dCheck"></p>
+<details id="redesign"><summary>Design experiment · Can changing one sign rescue a pair?</summary>
+<p>Keep the same N and P. Give the second instrument the readings <strong>(x − y, r y)</strong>. The first still returns (x + y, m y). Predict what happens at (3,3), then try (6,6) on the original map. The revised count below uses the four readings together.</p>
+<div class="metrics" aria-live="polite">
+<div class="metric"><small>Revised passes</small><strong id="altCount"></strong></div>
+<div class="metric"><small>Revised fraction</small><strong id="altRatio"></strong></div>
+<div class="metric"><small>Additional pairs recovered</small><strong id="altRescue"></strong></div></div>
+<p class="status" id="altPair" aria-live="polite"></p>
+<div class="grid"><figure><svg id="altMap" role="img" aria-label="Revised pair map"></svg><figcaption>Same coordinate order. Teal passes. Gold marks failure at 2. The CSV above always describes the original design.</figcaption></figure>
+<div><h3>Why the pattern changes</h3>
+<p>At odd primes, adding and subtracting the two first readings gives 2x and 2y. Division by 2 recovers both inputs, even if m and r vanish. At 2, addition and subtraction coincide. Recovery still fails when both m and r are even.</p>
+<p>Exactly ⌊N/2⌋ choices on each axis are even. Since the menu always includes 2, the revised count is <strong>N² − ⌊N/2⌋²</strong>. At N = 30 and P = 5, it rises from 576 to 675, a gain of 99 pairs.</p>
+<p>Both individual determinants are unchanged. What matters is whether the four rows together span the two-dimensional space. The lab checks lost pairs by computing the rank of those stacked rows.</p></div></div>
+</details></div>
+<details><summary>Why does the reciprocal Euler product appear?</summary>
+<p>At p, exactly one of the p² residue pairs fails, namely (0,0). Let W be the product of all tested primes. The Chinese remainder theorem from <a href="../ATG-07/index.html">ATG-07</a> gives a bijection between pairs modulo W and independent residue pairs at the primes. Hence the passing fraction over full periods is</p>
+<div class="formula">∏<sub>p ≤ P</sub> (1 − 1/p²) = 1 / E<sub>P</sub>(2).</div>
+<p>Here E is the finite Euler product from <a href="../ATG-11/index.html#euler">ATG-11</a>. If W divides N, each residue pair occurs equally often. With P = 5 and N = 30, there are 3 × 8 × 24 = 576 successes out of 900. With N = 5 there are 19 of 25. The latter window samples residues unequally.</p>
+<p>For fixed P and increasing N the edge strips occupy a vanishing fraction of the square, so the observed fraction tends to the finite product. Then taking P to infinity gives 1/ζ(2) = 6/π². A finite cutoff can miss common primes. At P = 5 the pair (7, 7) passes.</p></details>
+<details><summary>Check any window without drawing the grid</summary>
+<p>For every subset S of the tested primes, let d be its product, including d = 1 for the empty subset. Both coordinates are divisible by d in exactly ⌊N/d⌋² cells. Inclusion–exclusion adds these counts for even-sized subsets and subtracts them for odd-sized subsets.</p>
+<p>With N = 5 and P = 5, start with 25 and subtract 4, 1 and 1. No overlaps remain. With N = 30 and P = 5 the computation is 900 − 225 − 100 − 36 + 25 + 9 + 4 − 1 = 576.</p>
+<p>With q tested primes, the map checks at most qN² combinations of a pair and a prime. The count alone uses one term per subset. The faster method depends on N and the number of primes. The lab checks that both counts agree before displaying them.</p></details></section>
+
+<section class="card" id="project"><div class="tag">Independent investigation</div>
+<h2>6 · Make a claim someone else can test</h2>
+<p>Return to the original design with two sum readings. For N = 30, what is the smallest cutoff among the six menu choices that rejects every pair with a common factor? Predict the answer before collecting results. Then compare with the unrestricted choice of primes.</p>
+<ol class="experiment">
+<li><strong>Define the claim.</strong> Specify the domain, whether pairs are ordered, and what counts as a failure.</li>
+<li><strong>Keep a control.</strong> Begin with (2,3), (6,10) and (7,7). Change P alone. Save both the passing count and a counterexample when one exists.</li>
+<li><strong>Reproduce the data.</strong> Save the CSV and record N, P and the version. From the project root run <code>python -B -m atg.capstone 30 5</code>. Add <code>--csv</code> for the same rows.</li>
+<li><strong>Argue beyond the sample.</strong> Look at the largest prime at most N. Explain why a pair on the diagonal forces a cutoff. State what would change with three instruments.</li>
+</ol>
+<details><summary>Check your conclusion after testing</summary>
+<p>None of the six choices suffice for N = 30. The pair (29,29) passes every listed cutoff. The smallest unrestricted cutoff is 29. Every common divisor greater than 1 has a prime divisor no larger than 30, and 29 is the largest such prime. For N ≥ 2 the same argument gives the largest prime ≤ N. For N = 1 no prime is needed.</p></details>
+<h3>How the course fits together</h3>
+<p><a href="../ATG-01/index.html">01</a> and <a href="../ATG-02/index.html">02</a> supply D₂ and its local map. Place D₂ at the vertices of a unit equilateral triangle. Its normalized shared-bit price is 3/2 by <a href="../ATG-03/index.html">03</a>. That geometric input stays fixed throughout the experiment. The cuts from <a href="../ATG-04/index.html">04</a> measure a different property. Two copies square each cut rank.</p>
+<p><a href="../ATG-05/index.html">05</a> supplies the norm presets. <a href="../ATG-06/index.html">06</a> and <a href="../ATG-07/index.html">07</a> explain valuation and simultaneous residues. <a href="../ATG-08/index.html">08</a> and <a href="../ATG-09/index.html">09</a> distinguish reduction, height and stability. <a href="../ATG-10/index.html">10</a> compares costs, and <a href="../ATG-11/index.html">11</a> explains the product.</p>
+<p>These arguments use ordinary linear algebra, divisibility, and finite counting. The frequency in a square of pairs is a different quantity from the asymptotic wire costs and adelic spectral measurements in <a href="https://github.com/openai/math">OpenAI’s research collection</a>.</p>
+</section>
+<section class="card" id="exercises"><div class="tag">Mastery</div><h2>7 · Eight checks with worked solutions</h2>
+<details><summary>1 · Why is T₆ equivalent to D₂ over ℚ?</summary><p>Use M₆⁻¹ = [[1, −1/6], [0, 1/6]] at the first site. Multiplication with M₆ gives the identity. The denominator prevents this inverse from reducing at 2 or 3.</p></details>
+<details><summary>2 · Compute the profiles of T₆ modulo 2 and 5.</summary><p>Modulo 2 the last entry disappears, giving (1,2,2). Modulo 5 the determinant is 1, giving (2,2,2).</p></details>
+<details><summary>3 · Is T₀ a simple tensor?</summary><p>No. It equals e₀ ⊗ (e₀ ⊗ e₀ + e₁ ⊗ e₁). The B cut has two independent rows, so two simple terms are necessary. The expression supplies both.</p></details>
+<details><summary>4 · Compare m = 6 and m = 12 at every prime.</summary><p>Both drop exactly at 2 and 3. The reductions in cut rank cannot see multiplicity. Their 2-adic determinant valuations are 1 and 2, and their heights are 6 and 12.</p></details>
+<details><summary>5 · What precision fixes the 3-adic valuation of 18?</summary><p>v₃(18) = 2, so k ≥ 3 works for every shift. At k = 2, h = 1 gives 27 with valuation 3.</p></details>
+<details><summary>6 · Count witnesses for B = 20, p = 5.</summary><p>There are four multiples of 5 and sixteen other parameters. Pair one of each to get 64 unordered witnesses.</p></details>
+<details><summary>7 · Why does (6,10) fail through 5 only at 2?</summary><p>Their gcd is 2. At 3, the second instrument recovers the inputs. At 5, the first does. At 2 both lose the second reading.</p></details>
+<details><summary>8 · What changes with three independently chosen instruments using the original sum reading?</summary><p>At p only (0,0,0) fails among p³ residue triples. The full-period fraction is ∏(1 − 1/p³) over the tested primes. With primes 2 and 3 there are 7 × 26 = 182 successes among 6³ = 216 triples.</p></details>
+</section>
+<nav class="course-nav" aria-label="Course navigation"><a href="../ATG-11/index.html">← ATG-11</a><a href="../../index.html#curriculum">12 / 12</a><a href="../../index.html#curriculum">All lessons →</a></nav><footer><a href="../../review.html#m12">Review and sources</a> · <a href="../../index.html">Return to learning library</a> · <a href="../../licenses.html">Licenses and attribution</a></footer></main>
+<script src="../../assets/js/atg05.js"></script>
+<script src="../../assets/js/atg07.js"></script>
+<script src="../../assets/js/atg08.js"></script>
+<script src="../../assets/js/atg12.js"></script>
+<script src="../../assets/js/atg12-ui.js"></script>
+</body></html>

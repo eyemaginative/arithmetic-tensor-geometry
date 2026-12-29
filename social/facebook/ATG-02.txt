@@ -18,7 +18,7 @@ Explore: https://eyemaginative.github.io/arithmetic-tensor-geometry/lessons/ATG-
 
 ATG-02.03 — What local transformations cannot do
 
-A local linear map cannot increase the matrix rank of any tensor flattening. Project a binary shared-index tensor onto one simple summand. The cut ranks drop from (2,2,2) to (1,1,1). Local maps acting on that simple tensor alone cannot reconstruct the original shared-index tensor.
+A local linear map cannot increase the matrix rank of any tensor flattening. Use the coordinate projection that preserves e₀ and kills e₁ at the first site. The cut ranks drop from (2,2,2) to (1,1,1). Local maps acting on that simple tensor alone cannot reconstruct the original shared-index tensor.
 
 Explore: https://eyemaginative.github.io/arithmetic-tensor-geometry/lessons/ATG-02/#restriction
 

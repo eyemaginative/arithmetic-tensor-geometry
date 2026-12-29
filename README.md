@@ -1,8 +1,18 @@
 # Arithmetic Tensor Geometry — Mathematical Learning Library
 
-An independent educational project for learning tensors, geometry and arithmetic through derivations, interactive laboratories and reproducible computation.
+**Release v0.12.0 · 12 lessons · 96 worked exercises**
 
-**Release v0.11.0** — ATG-01 through ATG-10 preserved; ATG-11 added; one further module planned. All ten owner browser checks passed. Manual publication authorization remains required.
+An independent, offline learning library about tensors, geometry, arithmetic and computation. This release completes the twelve-lesson curriculum and revises all eleven earlier lessons. The owner reported all ten browser checks passed on December 29, 2026. See the [verification record](VERIFICATION.md) for the tested examples and the [publication procedure](PUBLISHING.md) for the separate commit and push steps.
+
+Open [the learning library](docs/index.html) after extracting the full archive. Start with ATG-01 or [jump to the capstone](docs/lessons/ATG-12/index.html). A modern browser with JavaScript and BigInt is sufficient. The labs use local assets, without tracking or external requests. Research links open external sources when selected.
+
+## The capstone
+
+Do equal cut ranks over the rationals guarantee equal cut ranks after reduction? Construct one integral tensor family, find a counterexample, and prove the exact criterion. Apply it to a pair of noiseless measurement devices. The default grid tests all 900 ordered pairs. A change of one sign increases the number of recoverable pairs from 576 to 675. The lesson explains why.
+
+The [review by lesson](docs/review.html) documents the revisions, links to specific research editions and shows sampled numerical errors. Classroom proofs and computations have narrower scope than the cited research. No independent verification of those general theorems is claimed.
+
+## Course and project files
 
 - [Public website](https://eyemaginative.github.io/arithmetic-tensor-geometry/)
 - [ATG-01 source](docs/lessons/ATG-01/index.html)
@@ -16,11 +26,23 @@ An independent educational project for learning tensors, geometry and arithmetic
 - [ATG-09 source](docs/lessons/ATG-09/index.html)
 - [ATG-10 source](docs/lessons/ATG-10/index.html)
 - [ATG-11 source](docs/lessons/ATG-11/index.html)
-- [Curriculum](ROADMAP.md)
+- [ATG-12 source](docs/lessons/ATG-12/index.html)
+- [Curriculum and future projects](ROADMAP.md)
 - [Research notes](research/README.md)
+- [Verification and ten browser checks](VERIFICATION.md)
+- [Manual publication procedure](PUBLISHING.md)
 
-Open `docs/index.html` locally, or serve `docs/` using `python -m http.server --directory docs 8080`. No dependencies or credentials are required. Run `python -B -m unittest discover -s tests -v` from the project root (Python 3.10+); optionally run `node tests/test_networks.js`, `node tests/test_geometry.js`, `node tests/test_spectrum.js`, `node tests/test_numberfields.js`, `node tests/test_padics.js`, `node tests/test_adeles.js`, `node tests/test_arithmetic_tensors.js`, `node tests/test_stability.js`, `node tests/test_complexity.js`, and `node tests/test_zeta.js` for the browser mathematics.
+## Reproduce the work
 
-The original three browser labs cover tensor products, shared indices, contraction and planar shared-index geometric price. ATG-02 adds matrix contraction, internal basis change and local maps with exact flattening ranks. ATG-03 adds projections, support functions, convex hulls, ordinary and normalized mean width, numerical integration, geometric invariance, and planar shared-index prices. ATG-04 adds diagonal operations, wire-product cut profiles, exact integer copy comparisons and simple rank/subrank bounds. ATG-05 adds exact quadratic field arithmetic, conjugation, norm, trace, minimal polynomials, rational norm-one conics and finite-field enumeration. ATG-06 adds exact p-adic valuations and distances, finite compatible residues, nested residue classes, ultrametric tests and finite root lifting. ATG-07 adds the rational product formula, restricted-product examples of adeles and ideles, the Chinese remainder theorem and a finite-place weak approximation construction. ATG-08 adds matrix reduction over prime fields, three-index cut ranks, classical coordinate projective height and exact simultaneous real/modular error tests. ATG-09 adds nearest integer congruence, determinant valuation stability, scalar inverse sensitivity and exact repeated error bounds. ATG-10 adds exact operation growth, Strassen matrix multiplication, recursive counts and scalar bilinear rank. ATG-11 adds finite zeta sums and Euler products with analytic tail estimates, two real Dirichlet characters and L-series, and bounded numerical complex zeta probes with an Euler-transformed eta series. Its numerical values are floating-point approximations, not certified intervals or zero proofs. These are educational demonstrations, not general tensor optimization solvers or proofs of advanced research claims.
+Run from this directory with Python 3.10 or later. The first command checks the full extracted package. The third compares two exact counts. The last writes the original grid to standard output.
 
-Licensing: original software under [MIT](LICENSE-MIT); original educational material under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [license scope and attribution](LICENSE.md). Third-party works retain their respective terms; no third-party manuscript PDFs are redistributed.
+```text
+python -B tools/verify.py
+python -B -m unittest discover -s tests -v
+python -B -m atg.capstone 30 5
+python -B -m atg.capstone 30 5 --csv
+```
+
+The browser math and simulated interface tests use Node.js. Run each file matching `tests/test_*.js`. The optional `python -B tools/compare.py` compares both implementations and regenerates reference samples with mpmath. The course and ordinary tests need no third-party Python packages. The preview generator `node tools/preview.js` writes a self-contained SVG to standard output.
+
+Original software is available under [MIT](LICENSE-MIT). Original educational materials use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [scope and attribution](LICENSE.md). No third-party manuscript is redistributed.
