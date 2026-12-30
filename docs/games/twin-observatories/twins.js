@@ -1067,7 +1067,7 @@ function Twins(paint,mixer,speak,reduced=false){
        if(count){pick.y=y;pick.x=x;}
        return 'ns-resize';
      }
-     cam.yaw=wrap(cam.yaw-(x-pick.x)*.0035);cam.pitch=sat(cam.pitch+(y-pick.y)*.0021,-.13,1.03);
+     cam.yaw=wrap(cam.yaw+(x-pick.x)*.0035);cam.pitch=sat(cam.pitch+(y-pick.y)*.0021,-.13,1.03);
      pick.x=x;pick.y=y;return 'grabbing';
    }
    return hit?'ns-resize':'grab';

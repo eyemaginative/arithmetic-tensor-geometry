@@ -1008,7 +1008,7 @@ function ThreeReceivers(paint,mixer,speak,reduced=false){
    over=hit?.id??-1;
    if(pick){
      if(pick.hit)return 'pointer';
-     cam.yaw=wrap(cam.yaw-(x-pick.x)*.0035);cam.pitch=sat(cam.pitch+(y-pick.y)*.0021,-.13,1.03);
+     cam.yaw=wrap(cam.yaw+(x-pick.x)*.0035);cam.pitch=sat(cam.pitch+(y-pick.y)*.0021,-.13,1.03);
      pick.x=x;pick.y=y;return 'grabbing';
    }
    return hit?'pointer':'grab';

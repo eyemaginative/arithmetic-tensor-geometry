@@ -1211,7 +1211,7 @@ function Foundry(paint,mixer,speak,reduced=false){
    }
    if(pick&&pick.drag){
      if(!pick.hit){
-       cam.yaw=wrap(cam.yaw-(x-pick.x)*.0035);cam.pitch=sat(cam.pitch+(y-pick.y)*.0021,-.13,1.03);
+       cam.yaw=wrap(cam.yaw+(x-pick.x)*.0035);cam.pitch=sat(cam.pitch+(y-pick.y)*.0021,-.13,1.03);
      }else state.drag={x,y,from:pick.hit.kind==='tower'?pick.hit.id:-1};
      pick.x=x;pick.y=y;
    }

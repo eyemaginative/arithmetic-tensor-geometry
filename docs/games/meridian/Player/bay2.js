@@ -1113,7 +1113,7 @@ function Eclipse(paint,fx,speak,reduced=false){
        state.drag=true;const q=at?.map(Math.round);
        state.ghost=q&&q.every(a=>abs(a)<=2)?q:null;
      }else{
-       cam.yaw=wrap(cam.yaw-(x-pick.x)*.0037);
+       cam.yaw=wrap(cam.yaw+(x-pick.x)*.0037);
        cam.pitch=sat(cam.pitch+(y-pick.y)*.0022,-.13,1.03);
        state.ghost=null;
      }

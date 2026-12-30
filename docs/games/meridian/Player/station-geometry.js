@@ -158,7 +158,7 @@
  glass.onpointerdown=e=>{if(!active())return;walking=false;startRadio();drag=[e.clientX,e.clientY];glass.setPointerCapture(e.pointerId);};
  glass.onpointermove=e=>{
    if(!drag)return;
-   p.yaw-=(e.clientX-drag[0])*.0038;p.pitch=Math.min(.33,Math.max(-.33,p.pitch+(e.clientY-drag[1])*.0021));drag=[e.clientX,e.clientY];arrowLock=false;sync();
+   p.yaw+=(e.clientX-drag[0])*.0038;p.pitch=Math.min(.33,Math.max(-.33,p.pitch-(e.clientY-drag[1])*.0021));drag=[e.clientX,e.clientY];arrowLock=false;sync();
  };
  glass.onlostpointercapture=glass.onpointerup=glass.onpointercancel=()=>{drag=null;};
  function resize(){
