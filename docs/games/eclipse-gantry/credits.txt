@@ -20,7 +20,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-ATG The Laboratory | Eclipse Gantry | Browser R2.2
+ATG The Laboratory | Eclipse Gantry | Browser R2.3
 Course software, including atg03.js distributed unchanged, remains MIT.
 Teaching material adapted from the ATG Mathematical Learning Library contributors, ATG-01 and ATG-03 v0.12.0, under CC BY 4.0.
 https://github.com/eyemaginative/arithmetic-tensor-geometry/tree/bacd67330e9baacbcafaee05d64b322bde5df701

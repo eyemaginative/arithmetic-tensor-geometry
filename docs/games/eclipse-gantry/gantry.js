@@ -936,6 +936,7 @@ function Eclipse(paint,fx,speak,reduced=false){
    model=Gantry.create(i);state.selected=2;snap();recenter();show();stageHint=0;
  }
  function changed(which='span'){
+   stageHint=0;
    let d=Gantry.rad(model.s.k)-dest;dest+=d-pi*Math.round(d/pi);
    if(reduced)snap();else ease=.18;
    ttl=0;state.ghost=null;if(model.reading.ready)play('align');else play('meter',{kind:'span',value:which==='price'?model.reading.price:model.reading.w});tell(status());
@@ -950,7 +951,7 @@ function Eclipse(paint,fx,speak,reduced=false){
  }
  function clue(){
    if(model.reading.ready)return toast('The eclipse is aligned. Fire the beam.');
-   if((!stageHint&&model.moves===0)||model.index===6){stageHint=1;toast(model.m.hint,8);}
+   if(!stageHint||model.index===6){stageHint=1;toast(model.m.hint,8);}
    else toast(Gantry.nearest(model.index,model.s).hint,7);
  }
  function fire(){
@@ -973,7 +974,7 @@ function Eclipse(paint,fx,speak,reduced=false){
    if(id==='guide'||id==='reset'||id==='map'){show(id);return;}
    if(id==='again'){model.reset();stageHint=0;state.selected=2;recenter();snap();show();return;}
    if(id==='next'){enter(model.index+1);return;}
-   if(id==='back'){if(last){model=last;last=null;state.selected=2;snap();recenter();show();}else enter(0);return;}
+   if(id==='back'){if(last){stageHint=0;model=last;last=null;state.selected=2;snap();recenter();show();}else enter(0);return;}
    if(id.startsWith('level')){const n=Number(id.slice(5));if(n===6||n===0||state.done[n-1]!=null){if(n===model.index)show();else enter(n);}return;}
    if(id==='tabLab'){show('guide');page=1;return;}
    if(id.startsWith('tab')){page=Number(id.slice(-1));tell(['Controls','Measurement lab','Credits'][page]);return;}
@@ -1158,7 +1159,7 @@ function Eclipse(paint,fx,speak,reduced=false){
    txt(m.title,x,ty,small?29:33,snow,'Title');
    para(m.line,x,ty+43,side-42,small?17:19,C);
    if(!free){
-     btn('hint','Hint   T',x,top+ht-62,85,41,{help:'Hint. Press T again for a specific move.',size:16});
+     btn('hint',stageHint&&model.index!==6?'Move   T':'Hint   T',x,top+ht-62,85,41,{help:stageHint&&model.index!==6?'Hint. Request a specific next move.':'Hint. Press T again for a specific move.',size:16});
      btn('map','Transits',x+96,top+ht-62,side-140,41,{help:'Transit chart and free play (M)',quiet:true,size:16});
    }else{
      btn('d','d = '+s.d,x,top+182,78,39,{size:17,help:'Change index dimension'});
@@ -1279,7 +1280,7 @@ function Eclipse(paint,fx,speak,reduced=false){
       const l=x+60;
       let y=344;
       for(const p of [
-        'Eclipse Gantry  ·  Browser R2.2  ·  An original orbital puzzle based on the Arithmetic Tensor Geometry Mathematical Learning Library, lessons 01 and 03, v0.12.0.',
+        'Eclipse Gantry  ·  Browser R2.3  ·  An original orbital puzzle based on the Arithmetic Tensor Geometry Mathematical Learning Library, lessons 01 and 03, v0.12.0.',
         'The ATG Mathematical Learning Library contributors provide the original course code under MIT and teaching material under CC BY 4.0. This game adapts those ideas into a fictional six-transit instrument. Its price models a shared index. It is not a physical energy law.',
         'The eclipse and deep sky are generated artwork. Cormorant Garamond, DM Mono and Space Grotesk retain their SIL Open Font Licenses. Full notices accompany this file. No additional reuse license is granted for new game material.',
         'O opens Audio. U mutes. Reloading starts a fresh journey.'
