@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' blob:; font-src 'self'; media-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ATG · The Laboratory | Three Receivers &amp; the Pulse collection</title>
+<style>
+@font-face{font-family:Title;src:url(../shared-index-workshop/Title.ttf)}
+@font-face{font-family:Sans;src:url(../shared-index-workshop/Sans.ttf)}
+@font-face{font-family:Mono;src:url(../shared-index-workshop/Mono.ttf)}
+*{box-sizing:border-box} :root{color-scheme:dark;--gold:#ffdc97;--mint:#89fbe2;--line:#856949;--deep:#061323}
+body{margin:0;background:linear-gradient(177deg,#051224c2,#030d1be8 52%,#040c18f0),url('../shared-index-workshop/DeepField.png') center/cover fixed #051022;color:#eff6ff;font:16px Sans,Arial,sans-serif;min-height:100vh}
+main{margin:auto;width:min(1360px,94%);padding:clamp(20px,4vh,56px) 0 32px}
+h1,h2,h3{font:normal 36px/1.05 Title,Georgia,serif;color:#fff1c9;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,5vw,70px);margin:5px 0}h2{font-size:clamp(26px,2.45vw,34px);margin:9px 0}
+h3{font-size:30px}header,.top,footer,.keys,.badge{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin:0 0 23px}.badge{justify-content:flex-start;gap:21px}.badge svg{color:var(--gold);width:76px;height:76px}
+small,.keys,footer,.aside,output{font:14px/1.45 Mono,monospace;color:var(--mint)}.eyebrow{letter-spacing:.13em;color:var(--gold)}.keys{gap:7px;color:#cfdae6;font-size:13px}
+kbd{background:var(--deep);border:1px solid #857459;color:var(--gold);font:inherit;border-radius:5px;padding:3px 8px;margin-left:7px}
+nav,.list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}nav a,.deck{border:1px solid #876f51;border-radius:15px;background:linear-gradient(134deg,#102840e8,#061323f5 72%);box-shadow:0 13px 36px #0005;overflow:hidden}
+nav a{color:inherit;text-decoration:none;display:flex;flex-direction:column}nav a:first-child{border-color:var(--gold)}
+a img{width:100%;height:auto;aspect-ratio:1.93;object-fit:cover;border-bottom:1px solid #9e7f4a}
+section{display:flex;flex-direction:column;flex:1;padding:20px}section small{font-size:13px;letter-spacing:.075em}
+p{margin:0 0 17px;color:#d1dfed;font:16px/1.46 Arial,sans-serif}
+footer{margin-top:auto;border-top:1px solid #3a4a5e;padding-top:10px;color:var(--gold);font-size:13px;gap:3px}
+footer span{font:23px Arial,sans-serif}a:hover,button:hover{border-color:var(--mint);box-shadow:inset 0 0 0 1px var(--mint)}:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.deck{padding:19px 23px 22px;margin-top:22px}.top{margin-bottom:17px}
+.top>div{min-width:190px}audio{width:min(100%,370px);height:43px}output{color:var(--gold)}.list{gap:9px}hr{display:none}
+button{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #465f74;border-radius:8px;padding:12px 14px;background:#071421;color:#ebf2ff;text-align:left;font:16px Sans,Arial,sans-serif;flex-wrap:wrap}
+button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:linear-gradient(125deg,#45311c,#152335)}b{font-weight:normal}
+button small{font-size:12px}button:nth-child(n+7) small{color:#b6cbed}.aside{margin:17px 0 0;font-size:13px;text-align:center;color:#bfcfde}
+
+nav a:first-child{background:linear-gradient(150deg,#25415a,#0d2232 66%,#132c35);box-shadow:0 0 38px #efac4517}
+nav a:first-child footer{color:#8effe2}
+nav a{transition:transform .21s ease}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){nav a:hover{transform:translateY(-4px)}}
+@media(max-width:1110px){nav,.list{grid-template-columns:repeat(2,1fr)}nav a{display:grid;grid-template-columns:1fr 1.6fr}a img{height:100%;border:none}section{padding:14px}}
+@media(max-width:840px){nav,.list{grid-template-columns:1fr}nav a{display:grid;grid-template-columns:35% 1fr}a img{height:100%;border:none}h2{font-size:30px}section{padding:15px}.badge svg{width:52px;height:52px}hr{display:block;width:100%;border:none;border-top:1px solid #56677c}.deck{padding:16px}}
+@media(max-width:520px){nav a{display:flex}a img{height:auto}.badge svg{display:none}.keys{font-size:12px}.deck{padding:14px}.badge{gap:0}main{width:92%}button{padding:10px}}
+nav a:first-child{grid-column:1/-1;background:linear-gradient(133deg,#271e43,#0a1e33 82%)}nav a:first-child footer{gap:12px}
+@media(min-width:841px){nav a:first-child{display:grid;grid-template-columns:36% 1fr}nav a:first-child img{aspect-ratio:16/9;object-fit:cover;height:100%;width:100%;border:none}nav a:first-child section{padding:clamp(15px,2vw,36px)}nav a:first-child p{font-size:clamp(16px,1.25vw,19px);max-width:62ch}nav a:first-child h2{font-size:clamp(36px,3.1vw,52px)}}
+@media(min-width:1111px){.list{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(min-width:841px) and (max-width:1110px){.list hr{display:block;grid-column:1/-1;border:0;height:0;margin:1px}}
+@media(min-width:1111px){nav{grid-template-columns:repeat(5,minmax(0,1fr))}section{padding:16px}nav a:not(:first-child) h2{font-size:27px}button{padding:12px 9px}}
+</style></head><body><main>
+<header><div class="badge"><svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" fill="none"><circle cx="50" cy="50" r="47" opacity=".4"/><ellipse cx="50" cy="50" rx="46" ry="17"/><ellipse cx="50" cy="50" rx="46" ry="17" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="46" ry="17" transform="rotate(-60 50 50)"/></g><path fill="currentColor" d="M50 36Q51 49 64 50Q51 51 50 64Q49 51 36 50Q49 49 50 36"/></svg>
+<div><small class="eyebrow">ARITHMETIC TENSOR GEOMETRY</small><h1>The Laboratory</h1></div></div>
+<div class="keys"><kbd>WASD</kbd> Walk <kbd>O</kbd> Audio <kbd>U</kbd> Mute</div></header>
+<p><a style="color:var(--mint)" href="./">← Walk the orbital observatory</a> &nbsp; · &nbsp; <a style="color:var(--mint)" href="../">All games</a> &nbsp; · &nbsp; Open practice. Progress here stays separate from your station journey.</p>
+<nav aria-label="Open a chamber">
+<a data-chamber="signal" href="../three-receivers/"><img width="1600" height="900" alt="" src="../three-receivers/preview.jpg"><section>
+ <small>R6 &nbsp; / &nbsp; PULSE</small>
+ <h2>Three Receivers</h2><p>A pilot is calling for help. Assemble a signal that reaches three receivers at once, then guide two ships to opposite sides of a narrow band.</p>
+ <footer>ATG-07 &nbsp; / &nbsp; 7 rescue calls &nbsp; · &nbsp; 8 Night Watch missions &nbsp; · &nbsp; Signal Lab &amp; Drift Patrol <span aria-hidden="true">→</span></footer></section></a>
+<a data-chamber="lift" href="../branching-lift/"><img width="1600" height="900" alt="" src="../branching-lift/preview.jpg"><section>
+ <small>R5.1 &nbsp; / &nbsp; PULSE</small>
+ <h2>Branching Lift</h2><p>Tune a receiver, plot a flight and rescue the two lost crystals. Pin your stops before the lift checks your route.</p>
+ <footer>ATG-06 &nbsp; / &nbsp; 7 descents &nbsp; · &nbsp; 8 Night Shift challenges &nbsp; · &nbsp; 3 open instruments <span aria-hidden="true">→</span></footer></section></a>
+<a data-chamber="twins" href="../twin-observatories/"><img width="540" height="280" alt="" src="../twin-observatories/preview.jpg"><section>
+ <small>R4 &nbsp; / &nbsp; TWIN SUNS</small>
+ <h2>Twin Observatories</h2><p>Move a single source and watch two skies answer. Can you make their stars trade places?</p><footer>ATG-05 &nbsp;/&nbsp; 13 signals <span aria-hidden="true">→</span></footer></section></a>
+<a data-chamber="workshop" href="../shared-index-workshop/"><img width="540" height="280" alt="" src="../shared-index-workshop/preview.jpg"><section>
+ <small>R1.2 &nbsp; / &nbsp; PULSE</small>
+ <h2>Shared Index Workshop</h2><p>Tune the crystals until two bright paths cancel each other out.</p><footer>ATG-01 + 02 &nbsp;/&nbsp; 4 missions <span aria-hidden="true">→</span></footer></section></a>
+<a data-chamber="gantry" href="../eclipse-gantry/"><img width="540" height="280" alt="" src="../eclipse-gantry/preview.jpg"><section>
+ <small>R2.3 &nbsp; / &nbsp; PULSE</small>
+ <h2>Eclipse Gantry</h2><p>Turn the measuring arms to slip a constellation through a narrow gap.</p><footer>ATG-03 &nbsp;/&nbsp; 6 transits <span aria-hidden="true">→</span></footer></section></a>
+<a data-chamber="foundry" href="../relay-foundry/"><img width="540" height="280" alt="" src="../relay-foundry/preview.jpg"><section>
+ <small>R3.3 &nbsp; / &nbsp; PULSE</small>
+ <h2>Relay Foundry</h2><p>Route a signal between three towers to bring a stranded convoy home.</p><footer>ATG-04 &nbsp;/&nbsp; 20 orders <span aria-hidden="true">→</span></footer></section></a>
+</nav>
+<div class="deck" id="listening"><div class="top"><div><small class="eyebrow">PULSE &nbsp; / &nbsp; DRIFT</small><h3>Listening room</h3></div>
+<output id="playing" aria-live="polite">Choose a track</output><audio id="music" preload="none" controls aria-label="Soundtrack player"></audio></div>
+<div class="list"><button data-track="0" aria-pressed="false"><b>Parallax</b><small>Techno &nbsp; 1:27</small></button><button data-track="1" aria-pressed="false"><b>Switchback</b><small>Dubstep &nbsp; 1:22</small></button><button data-track="2" aria-pressed="false"><b>Heliac</b><small>Techno &nbsp; 1:29</small></button><button data-track="3" aria-pressed="false"><b>Cross Current</b><small>Techno &nbsp; 1:44</small></button><button data-track="4" aria-pressed="false"><b>Umbra</b><small>Dubstep &nbsp; 1:42</small></button><button data-track="5" aria-pressed="false"><b>Relay Drive</b><small>Techno &nbsp; 1:44</small></button><hr><button data-track="6" aria-pressed="false"><b>Stillwater</b><small>Ambient &nbsp; 1:30</small></button><button data-track="7" aria-pressed="false"><b>Undercurrent</b><small>Ambient &nbsp; 1:25</small></button><button data-track="8" aria-pressed="false"><b>Afterglow</b><small>Ambient &nbsp; 1:31</small></button><button data-track="9" aria-pressed="false"><b>Paired Light</b><small>Ambient &nbsp; 1:28</small></button><button data-track="10" aria-pressed="false"><b>Arc of Daylight</b><small>Ambient &nbsp; 1:30</small></button><button data-track="11" aria-pressed="false"><b>Aurelia in Transit</b><small>Ambient &nbsp; 1:40</small></button></div>
+<div class="aside">Choose a track to loop its six-song mix. Each chamber starts with Pulse. Press O then N in the game to switch to Drift.</div></div>
+</main><script src="Player/music.js"></script><script src="../launch.js?v=10909286aa7c"></script></body></html>
