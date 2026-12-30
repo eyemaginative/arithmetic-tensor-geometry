@@ -733,13 +733,15 @@ function FoundryAudio(host){
   function gainNode(value,parent){
     const n=ctx.createGain();n.gain.value=value;n.connect(parent);return n;
   }
-  function arm(onLoad=false){
+  function arm(){
     if(muted||hidden||engineFailed||(!music&&!effects))return;
     try{
       if(!ctx){
         const AC=host.AudioContext||host.webkitAudioContext;
         if(!AC){engineFailed=true;return;}
-        ctx=new AC({latencyHint:'interactive'});
+        const entry=host.atgEntryAudio;
+        ctx=entry && entry.state!=='closed' ? entry : new AC({latencyHint:'interactive'});
+        if(entry)delete host.atgEntryAudio;
         compressor=ctx.createDynamicsCompressor();
         compressor.threshold.value=-6;compressor.knee.value=5;compressor.ratio.value=9;
         compressor.attack.value=.003;compressor.release.value=.20;
@@ -748,7 +750,7 @@ function FoundryAudio(host){
         expression=gainNode(1,volume);bed=gainNode(1,expression);
         mix();
       }
-      if(!onLoad&&(ctx.state==='suspended'||ctx.state==='interrupted'))ctx.resume().catch(()=>{});
+      if(ctx.state==='suspended'||ctx.state==='interrupted')ctx.resume().catch(()=>{});
       if(!decodeStarted){decodeStarted=true;loadFx();loadMusic();}
     }catch(err){if(!ctx&&err&&err.name==='NotAllowedError')return;engineFailed=true;}
   }
@@ -841,7 +843,14 @@ function FoundryAudio(host){
     hidden=!!isHidden;
     // The browser decides whether this context can run before a gesture.
     // A suspended graph is reused on input. Never synthesize a gesture.
-    if(!hidden)arm(true);
+    if(!hidden)arm();
+    // A direct link can start suspended. Listen even while the room images load.
+    const wake=e=>{
+      if(e.isTrusted===false||e.metaKey||e.altKey||e.ctrlKey||e.code==='KeyU'||e.repeat)return;
+      if(!hidden&&!muted&&(!ctx||ctx.state!=='running'))arm();
+    };
+    for(const type of ['pointerdown','pointerup','click','keydown'])
+      host.addEventListener?.(type,wake,{capture:true,passive:true});
   }
   return {start,arm,cue,choose,adjust,setHidden,state,
     scene(ok,panel){if(ok===ready&&panel===inMenu)return;ready=ok;inMenu=panel;mix();}};
@@ -932,6 +941,7 @@ function drawLabAudio(g,width,mixer,info,hot,focus,row,heard){
 }
 
 'use strict';
+const navigationKeys=new Set(['KeyW','KeyS','KeyA','KeyD','KeyJ','KeyL','ShiftLeft','ShiftRight']);
 function Foundry(paint,mixer,speak,reduced=false){
  const {sun,ink,snow,teal,blue,rose,violet,colors,rgba,grad,line,path,oval,glow,star,brass,label,wrap,sat}=Room;
  const {sin,cos,PI:pi,min,max,hypot,abs}=Math,F=Forge,{names,labels}=F;
@@ -1139,7 +1149,7 @@ function Foundry(paint,mixer,speak,reduced=false){
      else if(modal==='map'&&['ArrowLeft','ArrowRight'].includes(code))action(tab?'story':'night');
      return;
    }
-   if(['KeyW','KeyS','KeyA','KeyD','KeyJ','KeyL','ShiftLeft','ShiftRight'].includes(code)){held.add(code);return;}
+   if(navigationKeys.has(code)){if(!repeat)held.add(code);return;}
    if(repeat)return;
    if(code.startsWith('Digit'))return choose(Number(code.slice(-1))-1);
    if(code==='ArrowLeft'||code==='ArrowRight'||code==='KeyQ'||code==='KeyE'){
@@ -1394,7 +1404,7 @@ function Foundry(paint,mixer,speak,reduced=false){
    const str=o.breaker?'Trip breaker':r.ready?'Send pulse':'Test circuit';
    button('fire',str+'  Enter',send,220,{tint:r.ready?teal:sun,bright:true,size:17,help:str});
    const sy=y+155;
-   fit(o.lab?'Q/E  Route    X  Reverse    P  Order    V/C  Copies':'WASD  Walk     Drag sky  Look     1–4  Select coil',z,sy,505,15,cold,'Mono');
+   fit(o.lab?'Q/E  Route    X  Reverse    P  Order    V/C  Copies':'WASD  Walk    Drag sky or J/L  Turn    1–4  Coil',z,sy,505,15,cold,'Mono');
    const audio=mixer.state();
    const rowBtns=[['home','F   Center',94],['reset','R   Reset',93],['mute',audio.muted?'U   Unmute':'U   Mute',102],['mixer','O   Audio',98],['calm',reduced?'Motion low':'Motion full',109]];
    if(o.lab)rowBtns.unshift(['back','Resume run',144]);
@@ -1491,7 +1501,7 @@ function Foundry(paint,mixer,speak,reduced=false){
       note('Drag a coil onto a rail, or connect two towers by dragging between them. Choose a coil with 1–4 and press Q or E to cycle rails. Gold marks show the shipment. Multiple coils on a rail multiply its capacity.',354);
       head('READ THE SIGNAL',442);
       note('Click a tower or use the up and down arrows to inspect its cut. A shortage stops the launch. If every port passes, the machine still has to build three local maps. Enter tests the result. T gives a clue. Press T again to see one move.',480);
-      const rows=[['WASD  ·  Shift','Walk or run'],['Drag sky  ·  J / L','Look around'],['F  ·  Z  ·  R','Recenter, undo, restart'],['G  ·  M  ·  Esc','Guide, routes, close'],['X  ·  B','Reverse, change furnace'],['V / C  ·  P','Copies, free-play order']];
+      const rows=[['WASD  ·  Shift','Walk or run'],['Drag sky  ·  J / L','Turn as you walk'],['F  ·  Z  ·  R','Recenter, undo, restart'],['G  ·  M  ·  Esc','Guide, routes, close'],['X  ·  B','Reverse, change furnace'],['V / C  ·  P','Copies, free-play order']];
       rows.forEach(([a,b],k)=>{
          const u=l+k%2*445,y=588+(k>>1)*45;
          txt(a,u,y,15,sun,'Mono');txt(b,u+191,y,17,C);
@@ -1570,7 +1580,8 @@ function Foundry(paint,mixer,speak,reduced=false){
    return areas;
  }
  return {draw,key,stop,action,pointer,update,status,hover:id=>{hot=id;if(id)lastHit=null;},focus:id=>focus=id,
-  get model(){return m;},get cam(){return cam;},get modal(){return modal;},get paused(){return !!modal||mixing;},get reduced(){return reduced;}};
+  // A drag that starts over open space owns the camera even across the HUD.
+  get looking(){return !!pick&&!pick.hit;},get model(){return m;},get cam(){return cam;},get modal(){return modal;},get paused(){return !!modal||mixing;},get reduced(){return reduced;}};
 }
 if(typeof module!=='undefined'&&module.exports)module.exports=Foundry;
 
@@ -1581,6 +1592,12 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Foundry;
   const ctx=screen.getContext('2d',{alpha:false});
   const fail=e=>{loading.hidden=false;loading.textContent='The observatory could not start. Open the complete downloaded HTML in a desktop browser. '+(e.message||e);};
   try{
+    const mixer=FoundryAudio(window);
+    mixer.start(document.hidden);
+    let halt=()=>{};
+    document.addEventListener('visibilitychange',()=>{halt();mixer.setHidden(document.hidden);});
+    addEventListener('pagehide',()=>{halt();mixer.setHidden(true);});
+    addEventListener('pageshow',()=>mixer.setHidden(document.hidden));
     const img=async id=>{
       const image=document.getElementById(id);
       await image.decode();return image;
@@ -1590,8 +1607,6 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Foundry;
     const paint=Room.renderer((w,h)=>{
       const c=document.createElement('canvas');c.width=w;c.height=h;return c;
     },{deep,sky});
-    const mixer=FoundryAudio(window);
-    mixer.start(document.hidden);
     const game=Foundry(paint,mixer,msg=>{status.textContent=msg;},matchMedia('(prefers-reduced-motion: reduce)').matches);
     const controls=document.getElementById('controls'),buttons=new Map();
     let w,h=900,regions=[],held=null,last=0,tabbing=false;
@@ -1650,7 +1665,10 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Foundry;
       held=null;game.hover('');stage.style.cursor='grab';
     };
     stage.onpointerleave=()=>{game.hover('');if(!held)game.pointer('cancel',0,0);};
-    stage.onlostpointercapture=stage.onpointercancel=()=>{held=null;game.pointer('cancel',0,0);};
+    stage.onlostpointercapture=stage.onpointercancel=e=>{
+      if(held&&e.pointerId!==held.id)return;
+      held=null;game.pointer('cancel',0,0);
+    };
     const codes=/^(Key[NOUWASDEFGJLMQRTZXBCPVUO]|Enter|Space|Escape|Shift(Left|Right)|Digit[1234]|Arrow(Up|Down|Left|Right))$/;
     addEventListener('keydown',e=>{
       if(e.metaKey||e.altKey||e.ctrlKey)return;
@@ -1658,15 +1676,18 @@ if(typeof module!=='undefined'&&module.exports)module.exports=Foundry;
       if(tabbing&&document.activeElement?.tagName==='BUTTON'&&['Enter','Space'].includes(e.code))return;
       if(!codes.test(e.code))return;
       if(e.code!=='KeyU'&&!e.repeat)mixer.arm();
-      if(held){game.pointer('cancel',0,0);if(stage.hasPointerCapture(held.id))stage.releasePointerCapture(held.id);held=null;}
+      // Preserve camera capture for both key orderings and hardware key repeat.
+      // Instrument edits, panel buttons and non-navigation commands still cancel.
+      if(held && !(navigationKeys.has(e.code) && game.looking)){
+        const id=held.id;held=null;game.pointer('cancel',0,0);
+        if(stage.hasPointerCapture(id))stage.releasePointerCapture(id);
+      }
       if(tabbing){document.activeElement?.blur();tabbing=false;}
       e.preventDefault();game.key(e.code,true,e.repeat);
     });
     addEventListener('keyup',e=>game.key(e.code,false));
     function stop(){game.stop();game.hover('');held=null;last=0;}
-    addEventListener('blur',stop);document.addEventListener('visibilitychange',()=>{stop();mixer.setHidden(document.hidden);});
-    addEventListener('pagehide',()=>{stop();mixer.setHidden(true);});
-    addEventListener('pageshow',()=>mixer.setHidden(document.hidden));
+    halt=stop;addEventListener('blur',stop);
     addEventListener('resize',resize);resize();status.textContent=game.status();
     function frame(now){
       try{

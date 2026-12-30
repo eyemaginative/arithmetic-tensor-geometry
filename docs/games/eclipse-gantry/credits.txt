@@ -20,7 +20,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-ATG The Laboratory | Eclipse Gantry | Browser R2
+ATG The Laboratory | Eclipse Gantry | Browser R2.2
 Course software, including atg03.js distributed unchanged, remains MIT.
 Teaching material adapted from the ATG Mathematical Learning Library contributors, ATG-01 and ATG-03 v0.12.0, under CC BY 4.0.
 https://github.com/eyemaginative/arithmetic-tensor-geometry/tree/bacd67330e9baacbcafaee05d64b322bde5df701
@@ -29,6 +29,9 @@ The game adds a fictional setting, bounded sockets, six alignment problems and a
 Eclipse.png and DeepField.png are generated artwork for this project.
 Cormorant Garamond Bold, Space Grotesk Bold and DM Mono Regular are bundled unmodified with their SIL Open Font License notices.
 The original course and font permissions remain in place. No additional reuse license is granted for the new game-specific material.
+
+Music and effects
+Umbra (Pulse) and Arc of Daylight (Drift) are original instrumental recordings created for the ATG project with OpenAI Sound. The music was balanced and edited into loops. Effects were created for this project and mixed into a shared bank. Pitch comparisons use a recorded crystal sound. No external audio service is used during play. The original course and font terms are unchanged.
 
 Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
 

@@ -1,14 +1,3 @@
-Shared Index Workshop | Browser game R1
-Adapted from ATG Mathematical Learning Library contributors, lessons ATG-01 and ATG-02, v0.12.0.
-https://github.com/eyemaginative/arithmetic-tensor-geometry/tree/bacd67330e9baacbcafaee05d64b322bde5df701
-Original course software retains its MIT license. Original course teaching material is CC BY 4.0.
-https://creativecommons.org/licenses/by/4.0/
-The adaptation uses narrower integer ranges, in-game instructions, new puzzles and an original fictional setting.
-The new game-specific material has no additional reuse license at this time.
-These notices do not limit permissions already granted for existing material or the fonts.
-The two space vistas are original generated game art. The preview was rendered from the game.
-The font files are unmodified. Title.ttf is Cormorant Garamond Bold, Mono.ttf is DM Mono Regular, and Sans.ttf is Space Grotesk Bold.
-
 MIT License
 
 Copyright (c) 2026 ATG Mathematical Learning Library contributors
@@ -31,6 +20,15 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+ATG • The Laboratory | Shared Index Workshop | Browser R1.2
+Adapted from ATG Mathematical Learning Library contributors, ATG-01 and ATG-02, v0.12.0.
+https://github.com/eyemaginative/arithmetic-tensor-geometry/tree/bacd67330e9baacbcafaee05d64b322bde5df701
+Educational content CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Adaptations include in-world lessons, hints, integer dial limits, cancellation tasks, cut lights and new route constraints. The ATG source software and tests are MIT. Their notice follows.
+The chamber is a fictional model. The arithmetic is exact inside the bounded controls. The sky plates are original generated game art. Geometry, animation and control code are newly authored. Font notices follow. Distribution and licensing of new project material remain with the owner.
+
+Music and effects
+Cross Current (Pulse) and Paired Light (Drift) are original instrumental recordings created for the ATG project with OpenAI Sound. The music was balanced and edited into loops. Effects were created for this project and mixed into a shared bank. Pitch comparisons use a recorded crystal sound. No external audio service is used during play. The original course and font terms are unchanged.
 
 Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
 
@@ -126,7 +124,6 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
-
 Copyright 2020 The DM Mono Project Authors (https://www.github.com/googlefonts/dm-mono)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -220,7 +217,6 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
-
 
 Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
 

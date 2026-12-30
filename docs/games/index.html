@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' blob:; font-src 'self'; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Games | Arithmetic Tensor Geometry</title>
 <meta name="description" content="Play Shared Index Workshop, Eclipse Gantry and Relay Foundry, three orbital puzzle games based on the first four ATG lessons.">
 <link rel="canonical" href="https://eyemaginative.github.io/arithmetic-tensor-geometry/games/">
@@ -47,16 +47,17 @@ footer{border-top:1px solid var(--frame);padding:20px 0 40px;font-size:.93rem}su
 <header><a href="../"><svg viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><ellipse cx="25" cy="25" rx="23" ry="10"/><ellipse cx="25" cy="25" rx="23" ry="10" transform="rotate(60 25 25)"/><ellipse cx="25" cy="25" rx="23" ry="10" transform="rotate(-60 25 25)"/><path d="M25 17L27 23L33 25L27 27L25 33L23 27L17 25L23 23Z" fill="currentColor"/></svg>Arithmetic Tensor Geometry</a><a href="../#curriculum">All 12 lessons →</a></header>
 <main>
 <h1>Games</h1>
+<p>Choose a chamber to play with music and sound effects. Press <kbd>O</kbd> for Audio, then <kbd>N</kbd> to switch between the electronic Pulse mix and the quieter Drift mix. <kbd>U</kbd> mutes both music and effects. If the browser waits for input, click or use a game key.</p>
 <article aria-labelledby="workshop">
 <div class="hero">
-<a class="shot" href="shared-index-workshop/"><img src="shared-index-workshop/preview.jpg" width="1600" height="900" alt="Play Shared Index Workshop. Three glowing crystals hover above brass instruments in an orbital observatory."></a>
-<div class="copy"><div class="eyebrow">ATG · The Laboratory</div>
+<a class="shot" href="shared-index-workshop/" data-chamber="workshop"><img src="shared-index-workshop/preview.jpg" width="1600" height="900" alt="Play Shared Index Workshop. Three glowing crystals hover above brass instruments in an orbital observatory."></a>
+<div class="copy"><div class="eyebrow">ATG · The Laboratory · R1.2</div>
 <h2 id="workshop">Shared Index Workshop</h2>
 <p>Two signals power a gate in an orbital observatory. Can you reach 63 while keeping both paths alive? On the next route, you’ll need them to cancel.</p>
-<a class="play" href="shared-index-workshop/">Play in your browser →</a>
+<a class="play" href="shared-index-workshop/" data-chamber="workshop">Play in your browser →</a>
 </div></div>
 <div class="details"><div><strong>Four routes · Desktop browser</strong>
-<p>Use <kbd>WASD</kbd> to walk, drag to look and press <kbd>E</kbd> near a crystal. You can also click a crystal to go straight to it. Press <kbd>G</kbd> for the guide.</p>
+<p>Use <kbd>WASD</kbd> to walk, drag or use the arrow keys to look and press <kbd>E</kbd> near a crystal. You can also click a crystal to go straight to it. Press <kbd>G</kbd> for the guide.</p>
 <p>Progress lasts until you reload or close the game.</p></div>
 <div><strong>Explore the mathematics</strong>
 <p><a href="../lessons/ATG-01/index.html#shared">ATG-01 · Shared indices and contraction</a></p>
@@ -65,14 +66,14 @@ footer{border-top:1px solid var(--frame);padding:20px 0 40px;font-size:.93rem}su
 </article>
 <article aria-labelledby="eclipse" style="margin-top:30px">
 <div class="hero">
-<a class="shot" href="eclipse-gantry/"><img src="eclipse-gantry/preview.jpg" width="1600" height="900" alt="Play Eclipse Gantry. Three stars send light into an eclipse above a rotating brass instrument."></a>
-<div class="copy"><div class="eyebrow">ATG · The Laboratory</div>
+<a class="shot" href="eclipse-gantry/" data-chamber="gantry"><img src="eclipse-gantry/preview.jpg" width="1600" height="900" alt="Play Eclipse Gantry. Three stars send light into an eclipse above a rotating brass instrument."></a>
+<div class="copy"><div class="eyebrow">ATG · The Laboratory · R2.2</div>
 <h2 id="eclipse">Eclipse Gantry</h2>
 <p>Three stars cast one shadow. Can you make that shadow disappear while keeping the stars far apart? Turn the brass arms and find out.</p>
-<a class="play" href="eclipse-gantry/">Play Eclipse Gantry →</a>
+<a class="play" href="eclipse-gantry/" data-chamber="gantry">Play Eclipse Gantry →</a>
 </div></div>
 <div class="details"><div><strong>Six transits and free play · Desktop browser</strong>
-<p>Turn the frame with <kbd>Q</kbd> and <kbd>E</kbd>. Press <kbd>Enter</kbd> to test the beam. From the second transit on, drag stars to new sockets. Press <kbd>M</kbd> for free play.</p>
+<p>Walk with <kbd>WASD</kbd> while dragging the sky to look. Turn the frame with <kbd>Q</kbd> and <kbd>E</kbd>. Press <kbd>Enter</kbd> to test the beam. From the second transit on, drag stars to new sockets. Press <kbd>M</kbd> for free play.</p>
 <p>Best scores last until you reload or close the game.</p></div>
 <div><strong>Explore the mathematics</strong>
 <p><a href="../lessons/ATG-03/index.html#projection">ATG-03 · Directional width</a></p>
@@ -81,15 +82,15 @@ footer{border-top:1px solid var(--frame);padding:20px 0 40px;font-size:.93rem}su
 </article>
 <article aria-labelledby="foundry" style="margin-top:30px">
 <div class="hero">
-<a class="shot" href="relay-foundry/"><img src="relay-foundry/preview.jpg" width="1600" height="900" alt="A ship rises between three brass signal towers with a ringed planet overhead."></a>
-<div class="copy"><div class="eyebrow">ATG · The Laboratory</div>
+<a class="shot" href="relay-foundry/" data-chamber="foundry"><img src="relay-foundry/preview.jpg" width="1600" height="900" alt="A ship rises between three brass signal towers with a ringed planet overhead."></a>
+<div class="copy"><div class="eyebrow">ATG · The Laboratory · R3.3</div>
 <h2 id="foundry">Relay Foundry</h2>
 <p>Three towers. One stranded convoy. Drag a wire between towers to send the first ship home. When every meter lights up, can you still be missing a connection?</p>
-<a class="play" href="relay-foundry/">Play Relay Foundry →</a>
+<a class="play" href="relay-foundry/" data-chamber="foundry">Play Relay Foundry →</a>
 </div></div>
 <div class="details"><div><strong>Eight story orders, twelve Night Shift puzzles and free play</strong>
 <p>On desktop, drag between towers or select a coil with <kbd>1</kbd>–<kbd>4</kbd> and move it with <kbd>Q</kbd> or <kbd>E</kbd>. <kbd>Enter</kbd> tests the circuit. <kbd>T</kbd> offers a hint. <kbd>M</kbd> opens the route chart.</p>
-<p>Music and effects start automatically where allowed. Otherwise click the deck or use a game key. Press <kbd>O</kbd> to listen to the towers or adjust levels and <kbd>U</kbd> to mute. In Audio, <kbd>N</kbd> switches between Pulse and Drift. Progress lasts until you close or reload the tab.</p></div>
+<p>Walk with <kbd>WASD</kbd> and drag the sky or use <kbd>J</kbd> and <kbd>L</kbd> to turn. In Audio, press <kbd>1</kbd>, <kbd>2</kbd> or <kbd>3</kbd> to hear each tower’s available and required capacities. Progress lasts until you close or reload the tab.</p></div>
 <div><strong>Explore the mathematics</strong>
 <p><a href="../lessons/ATG-04/index.html#spectral">ATG-04 · Shared wires and cut ranks</a></p>
 <p><a href="../lessons/ATG-04/index.html#conversion">ATG-04 · When is a conversion blocked?</a></p>
@@ -102,4 +103,5 @@ footer{border-top:1px solid var(--frame);padding:20px 0 40px;font-size:.93rem}su
 <p>Eclipse Gantry adapts ATG-01 and ATG-03 from the same course. Its measurements use the original ATG-03 software, floating-point geometry and fictional transit goals. <a href="eclipse-gantry/credits.txt">R2 notices and credits</a></p>
 <p>Relay Foundry draws on ATG-02 and ATG-04. Its cut tests use the original course code. Construction is limited to the local maps in the game. <a href="relay-foundry/credits.txt">R3 notices and credits</a></p>
 </details></footer>
+<script src="launch.js"></script>
 </body></html>
