@@ -2,13 +2,14 @@
 (async()=>{
  const $=v=>document.getElementById(v),glass=$('glass'),g=glass.getContext('2d'),bay=$('bay'),radio=$('radio');
  let store;try{store=window.localStorage}catch{}
- const world=Journey.create(Wings,store),p=world.pose,keys=new Set();
- let target=world.bookmark,inside=null,native=null,paused=false,ready=false,walking=false,quiet=false,menu=false,drag=null,justWon=false;
+ const book=Archive.open(store,Journey,Wings);
+ const world=Journey.create(Wings,book.adapter),p=world.pose,keys=new Set();
+ let target=world.bookmark,inside=null,native=null,paused=false,ready=false,walking=false,quiet=false,menu=false,drag=null,bonusWon=false,justWon=false;
  const pins={};let incoming=null;let ticket=0,last=0,art=[],t=0,arrowLock=false,playing='',startTime=0;
  let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const tracks=['04_Cross_Current','05_Umbra','06_Relay_Drive','Heliac','Switchback','Parallax','Parallax','Flywheel'];
+ const tracks=['04_Cross_Current','05_Umbra','06_Relay_Drive','Heliac','Switchback','Parallax','Parallax','Flywheel','Counterflow'];
  const pad=n=>String(n).padStart(2,'0'),set=(id,msg)=>{$(id).textContent=msg;};
- const active=()=>!inside&&!menu&&!document.hidden&&!paused;
+ const active=()=>!inside&&!books&&!menu&&!document.hidden&&!paused;
  const startRadio=()=>{
    if(!ready||!active()||quiet){radio.pause();return;}
    const name=tracks[target.wing-1];
@@ -18,7 +19,7 @@
  const quietUI=()=>{$('mute').innerHTML=(quiet?'Muted':'Audio on')+' <kbd>U</kbd>';};
  const send=(name,value)=>{if(native)native.SendMessage('Meridian',name,value);};
  const sync=()=>send('Place',[p.x,p.z,p.yaw,p.pitch].join(','));
- const clear=()=>{keys.clear();drag=null;walking=false;send('Steer','0,0,0,0');};
+ const clear=()=>{keys.clear();$('sight').hidden=true;press=drag=null;walking=false;send('Steer','0,0,0,0');};
  const photo=()=>send('Lights',world.rooms.map(r=>world.wins[r.key]?'2':world.allowed(r)?'1':'0').join(''));
  const gateText=r=>{const need=world.by.get(r.need);
    return !world.allowed(r)?'Sealed. Recover the '+need.part+' in '+need.name+'.':
@@ -43,7 +44,7 @@
  function enter(r){
    if(!active()||!ready)return;
    if(!world.allowed(r)){clear();p.x=2.4;sync();point(r);return;}
-   clear();inside=r;justWon=false;world.save(r);radio.pause();ticket++;
+   clear();inside=r;bonusWon=justWon=false;world.save(r);radio.pause();ticket++;
    $('walk').hidden=true;$('inside').hidden=false;
    set('current','R'+r.wing+'   /   '+r.name);
    const last=world.previous(r);
@@ -54,7 +55,7 @@
    $('out').innerHTML='Gallery <kbd>Y</kbd>';
    $('badge').hidden=false;set('badge','Entering '+r.name+'…');
    const slug=r.key==='7-3'?'Loft':'Bay'+r.wing;
-   const cargo=r.wing===8&&r.need?'~'+encodeURIComponent(world.wins[r.need]||''):r.wing===7&&r.id>0?'~'+encodeURIComponent(world.wins['7-0']||''):'';
+   const cargo=(r.wing===8||r.wing===9)&&r.need?'~'+encodeURIComponent(world.wins[r.need]||''):r.wing===7&&r.id>0?'~'+encodeURIComponent(world.wins['7-0']||''):'';
    bay.src=slug+'.html#bay-'+r.id+'-'+ticket+'-'+Number(quiet)+cargo;startTime=performance.now();
  }
  function reading(msg){
@@ -113,7 +114,7 @@
    clear();menu=true;radio.pause();$('chart').hidden=false;
    if(inside)bay.contentWindow.postMessage({atg:'station-pause',pause:true},location.origin);
    set('count',Object.keys(world.wins).length+' / '+world.rooms.filter(r=>r.list!=='Studio').length+' RESTORED   ·   '+world.rooms.length+' ROOMS');
-   set('save',world.persistent?'Unlocks saved in this browser. Practice scores stay separate.':'Browser storage unavailable. Unlocks last for this visit.');
+   set('save',book.persistent?'Progress and cards autosave here. Press P in the gallery to export.':'Browser storage unavailable. Unlocks last for this visit.');
    $('wings').replaceChildren();
    for(const w of Wings){const b=document.createElement('button');b.textContent='R'+w.n+'   '+w.title;b.onclick=()=>selectWing(w.n);$('wings').appendChild(b);}
    selectWing((inside||target).wing);$('close').focus();
@@ -129,10 +130,16 @@
    if(d.kind==='ready'){$('badge').hidden=true;if(!menu)bay.contentWindow.focus();}
    if(d.kind==='read')reading(d.charge);
    if(d.kind==='mute'){quiet=d.charge==='1';quietUI();}
+   if(d.kind==='bonus'&&!bonusWon&&Array.isArray(d.proof)&&d.proof.length===2){
+     const [a,b]=d.proof;
+     const ok=inside.key==='9-6'?!!Forge.receipt(6,d.proof):inside.key==='7-3'&&Number.isInteger(a)&&Number.isInteger(b)&&a>=105&&a<=175&&a%5===0&&b>=6&&b<=14&&Gate.balance(a,b).balanced;
+     if(ok){bonusWon=true;cab.award(inside,book.list().includes(inside.key))}
+   }
    if(d.kind==='cleared'&&!justWon){
-     const payload=inside.wing===8?Repair.receipt(inside.id,d.proof):inside.wing===7?Gate.receipt(inside.id,d.proof,world.wins['7-0']):d.charge;
+     const replay=!!world.wins[inside.key];
+     const payload=inside.wing===9?Forge.receipt(inside.id,d.proof):inside.wing===8?Repair.receipt(inside.id,d.proof):inside.wing===7?Gate.receipt(inside.id,d.proof,world.wins['7-0']):d.charge;
      if(!payload||!world.award(inside,payload))return;
-     justWon=true;photo();set('chip','Recovered '+inside.part+'    /    '+world.wins[inside.key]);
+     justWon=true;cab.award(inside,replay);photo();set('chip','Recovered '+inside.part+'    /    '+world.wins[inside.key]);
      $('out').innerHTML='Walk onward <kbd>Y</kbd>';
    }
    if(d.kind==='leave')leave();if(d.kind==='chart')openMap();
@@ -162,15 +169,72 @@
  addEventListener('blur',clear);addEventListener('pagehide',()=>{paused=true;clear();startRadio();});
  addEventListener('pageshow',()=>{paused=false;startRadio();});
  document.addEventListener('visibilitychange',()=>{clear();startRadio();});
- glass.onpointerdown=e=>{if(!active())return;walking=false;startRadio();drag=[e.clientX,e.clientY];glass.setPointerCapture(e.pointerId);};
- glass.onpointermove=e=>{
-   if(!drag)return;
-   p.yaw+=(e.clientX-drag[0])*.0038;p.pitch=Math.min(.33,Math.max(-.33,p.pitch-(e.clientY-drag[1])*.0021));drag=[e.clientX,e.clientY];arrowLock=false;sync();
+ let lens=1,studyLens=1,press=null,books=false;
+ const choose=(x,y)=>Optics.target(world,x,y,innerWidth,innerHeight,lens,!!native);
+ const zoomText=()=>{set('mag',Math.round(lens*100)+'%');send('Zoom',String(studyMode?studyLens:lens));if(studyMode&&!native)updateStudy()};
+ function showBook(which){
+   if(!active()||studyMode||!ready||books)return;
+   clear();books=true;$('sight').hidden=true;$('walk').inert=true;cab.open(which)
+ }
+ function exitBook(){
+   books=false;$('walk').inert=false;$('vault').hidden=true;glass.focus();startRadio()
+ }
+ const cab=Cabinet(book,world,exitBook);
+ $('cards').onclick=()=>showBook('cards');$('profile').onclick=()=>showBook('profile');
+ addEventListener('keydown',e=>{
+  if(books){
+    if(e.code==='Escape'){e.preventDefault();exitBook()}
+    cab.key(e);
+    if(e.code==='Tab'){
+     let nodes=[...$('vault').querySelectorAll('button:not(:disabled),select:not(:disabled),input:not([hidden]),summary')],last=nodes.at(-1);
+     if(e.shiftKey&&document.activeElement===nodes[0]){e.preventDefault();last.focus()}
+     else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();nodes[0].focus()}
+    }
+    e.stopImmediatePropagation();return
+  }
+  if(e.ctrlKey||e.metaKey||e.altKey||!active()||!ready)return;
+  if((e.code==='Digit0'||e.code==='Numpad0')){
+    if(studyMode)studyLens=1;else lens=1;zoomText();e.preventDefault();e.stopImmediatePropagation()
+  }
+  if(!studyMode&&(e.code==='KeyC'||e.code==='KeyP')){
+    e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)showBook(e.code==='KeyC'?'cards':'profile')
+  }
+ },true);
+ addEventListener('wheel',e=>{
+  if(!active()||!ready||e.ctrlKey||e.metaKey||!e.deltaY)return;
+  hint.hidden=true;
+  e.preventDefault();
+  if(studyMode)studyLens=Optics.zoom(studyLens,e,1.74);else lens=Optics.zoom(lens,e);
+  zoomText()
+ },{passive:false});
+ glass.onpointerdown=e=>{
+  if(!active()||!ready||studyMode||e.button!==0)return;
+  walking=false;startRadio();press=[e.clientX,e.clientY];drag=press;glass.setPointerCapture(e.pointerId);
  };
- glass.onlostpointercapture=glass.onpointerup=glass.onpointercancel=()=>{drag=null;};
+ const hint=$('sight');
+ glass.onpointermove=e=>{
+   if(!active()||studyMode)return;
+   if(!drag){
+      let hit=choose(e.clientX,e.clientY);glass.style.cursor=hit?'pointer':'grab';
+      hint.hidden=!hit;
+      if(hit){hint.textContent=hit.machine?'ATG Terminal  ·  Card art  ·  C':'Inspect  ·  '+hit.r.name;hint.style.left=Math.max(12,Math.min(innerWidth-270,e.clientX+17))+'px';hint.style.top=Math.min(innerHeight-54,e.clientY+19)+'px'}return
+   }
+   hint.hidden=true;
+   if(press&&Math.hypot(e.clientX-press[0],e.clientY-press[1])<4)return;
+   press=null;p.yaw+=(e.clientX-drag[0])*.0038;p.pitch=Math.min(.33,Math.max(-.33,p.pitch-(e.clientY-drag[1])*.0021));drag=[e.clientX,e.clientY];arrowLock=false;sync();
+ };
+ glass.onpointerleave=()=>hint.hidden=true;
+ glass.onpointerup=e=>{
+  if(press&&e&&Math.hypot(e.clientX-press[0],e.clientY-press[1])<5){
+    let hit=choose(e.clientX,e.clientY);hint.hidden=true;
+    if(hit){if(hit.machine)showBook('cards');else examine(hit.r)}
+  }
+  drag=press=null
+ };
+ glass.onlostpointercapture=glass.onpointercancel=()=>{press=drag=null;hint.hidden=true;};
  function resize(){
    const scale=Math.min(devicePixelRatio||1,1920/innerWidth,1350/innerHeight);
-   glass.width=Math.round(innerWidth*scale);glass.height=Math.round(innerHeight*scale);
+   glass.width=Math.round(innerWidth*scale);glass.height=Math.round(innerHeight*scale);if(ready&&studyMode&&!native)updateStudy();
  }
  addEventListener('resize',resize);resize();
  // Gallery only. Pause walking and retain the precise return position.
@@ -184,7 +248,8 @@
    ['Nine branches','Follow one of three branches to its three tips. Each residue modulo 3 has three lifts modulo 9. An extra equation can rule some of them out.'],
    ['The three receivers','Find the ring with eight marks and the one with nine. They measure remainders. The third ring represents the ordinary real value of the same signal.'],
    ['The suspended prism','Find three brass struts. None touches another. Two triangles and three crossing ties connect their six tips. Rotate it until the upper triangle seems to float.'],
-   ['The index wheel','Follow the eighteen teeth. Nine are set with blue jewels. When does a single broken tooth return to its seat?']
+   ['The index wheel','Follow the eighteen teeth. Nine are set with blue jewels. When does a single broken tooth return to its seat?'],
+   ['The product lattice','Trace four feeds to seven jewels. One product can supply several output ports. Can you spot two paths that share a source?']
  ];
  const overlay=$('study'),inspect=$('observe'),spinButton=$('study-spin');
  let studyTarget=null,spin=false,angle=0,tilt=0,dragStudy=null,priorFocus=null;
@@ -195,16 +260,22 @@
  }
  function updateStudy(){
     angle%=360;tilt%=360;
+    if(!native){
+      const w=glass.width,h=glass.height,x=w/2,y=h*.445;
+      const bg=g.createRadialGradient(x,y,2,x,y,h*.77);bg.addColorStop(0,'#143d56');bg.addColorStop(.56,'#081525');bg.addColorStop(1,'#020619');
+      g.fillStyle=bg;g.fillRect(0,0,w,h);Prints.solid(g,studyTarget,x,y,Math.min(w*.33,h*.30)*studyLens,.43+angle*.01745,-.33+tilt*.01745);
+      return
+    }
     send('Inspect',[studyTarget.at,angle.toFixed(2),tilt.toFixed(2),0].join(','));
  }
  function resetView(){
-   angle=tilt=0;setSpin(false);updateStudy();
+   angle=tilt=0;studyLens=1;zoomText();setSpin(false);updateStudy();
  }
- function examine(){
-   if(!native||!ready||!active()||studyMode)return;
-   clear();studyTarget=target;studyMode=true;priorFocus=document.activeElement;
+ function examine(r=target){
+   if(!ready||!active()||studyMode)return;
+   clear();studyTarget=r;studyMode=true;priorFocus=document.activeElement;
    const form=forms[studyTarget.wing],state=world.wins[studyTarget.key]?'RESTORED':world.allowed(studyTarget)?'ONLINE':'SEALED';
-   set('study-where','R'+studyTarget.wing+'   /   BAY '+pad(studyTarget.at+1)+'   /   '+state);
+   set('study-where','R'+studyTarget.wing+'   /   BAY '+pad(studyTarget.at+1)+'   /   '+studyTarget.name+'   /   '+state);
    set('study-name',form[0]);set('study-text',form[1]);
    $('walk').classList.add('study');$('walk').inert=true;overlay.hidden=false;
    resetView();$('study-exit').focus();startRadio();
@@ -218,11 +289,11 @@
    endDrag();setSpin(false);clear();
    send('Inspect','-1,0,0,0');sync();
    $('walk').inert=false;$('walk').classList.remove('study');
-   overlay.hidden=true;studyMode=false;
+   overlay.hidden=true;studyMode=false;zoomText();
    if(priorFocus?.tagName==='BUTTON')priorFocus.focus();
    else glass.focus();
  }
- inspect.onclick=examine;
+ inspect.onclick=()=>examine();
  $('study-exit').onclick=exitStudy;
  $('study-reset').onclick=resetView;
  spinButton.onclick=()=>setSpin(!spin);
@@ -241,7 +312,7 @@
  addEventListener('blur',()=>endDrag());
  addEventListener('keydown',e=>{
    if(e.altKey||e.metaKey||e.ctrlKey)return;
-   if(e.code==='KeyG'&&ready&&native&&active()&&!studyMode){
+   if(e.code==='KeyG'&&ready&&active()&&!studyMode){
      e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)examine();return;
    }
    if(!studyMode)return;
@@ -274,6 +345,7 @@
    if(!active()){if(inside&&!$('badge').hidden&&now-startTime>12000)set('badge','Still loading. Press Y to leave or try the individual game in Practice.');return;}
    const k=name=>Number(keys.has(name)),speed=k('ShiftLeft')||k('ShiftRight');
    const forward=walking?1:k('KeyW')-k('KeyS'),side=k('KeyD')-k('KeyA'),rot=k('KeyL')-k('KeyJ');
+   if(rot||side||forward||walking)hint.hidden=true;
    if(rot||side||forward<0)arrowLock=false;
    if(walking){world.face(target);if(native)sync();}
    if(native)send('Steer',[forward,side,rot,speed].join(','));else world.move(forward,side,rot,dt,speed);
@@ -285,32 +357,32 @@
      set('info','Bridge retracted. Face the third arch with F and restore the Tensegrity seal.');
    if(!reduced)t+=dt;
    if(!native&&(now-tick>29||forward||rot||side||drag)){
-     tick=now;drawMeridian(g,glass.width,glass.height,world,target,art,t);
+     tick=now;drawMeridian(g,glass.width,glass.height,world,target,art,t,lens);
    }
  }
  try{
-   const initial=location.hash.match(/^#([1-8])$/);
+   const initial=location.hash.match(/^#([1-9])$/);
    // A shared wing selects its first door. Keep every earned item in the same save.
-   const entry=Number(initial?.[1] || document.documentElement?.dataset?.wing || 0);
-   const slug=({7:'tensegrity',8:'repair-bay'})[entry];
+   const entry=Number(initial?.[1] || location.hash!=='#resume' && document.documentElement?.dataset?.wing || 0);
+   const slug=({7:'tensegrity',8:'repair-bay',9:'circuit-forge'})[entry];
    const fallback=$('lighter')?.querySelector?.('a');
    if(entry && world.groups[entry-1]){
-     if(fallback)fallback.href=$('observe').hidden ? (slug ? slug+'/' : './#'+entry) : 'gallery.html#'+entry;
-     if(initial && slug && !$('observe').hidden && document.baseURI && window.history?.replaceState){
+     if(fallback)fallback.href=document.getElementById('unity').dataset?.edition==='2d' ? (slug ? slug+'/' : './#'+entry) : 'gallery.html#'+entry;
+     if(initial && slug && document.getElementById('unity').dataset?.edition==='3d' && document.baseURI && window.history?.replaceState){
        // Keep the Unity shell in place. The explicit base keeps all asset URLs stable.
        try{window.history.replaceState(window.history.state,'',new URL(slug+'/'+location.search,document.baseURI).href)}catch{}
      }
      point(world.groups[entry-1][0],true);
    }
-   if(!window.startMeridianUnity&&!$('observe').hidden)throw Error('Missing Unity startup script');
+   if(!window.startMeridianUnity&&document.getElementById('unity').dataset?.edition==='3d')throw Error('Missing Unity startup script');
    if(window.startMeridianUnity){
      $('unity').hidden=false;
      window.meridianPose=(x,z,yaw,pitch)=>{if(active()&&ready&&!studyMode)Object.assign(p,{x,z,yaw,pitch});};
      native=await window.startMeridianUnity($('unity'),s=>set('badge',s));
      send('Layout',world.rooms.map(r=>r.wing).join(''));sync();photo();send('Motion',reduced?'0':'1');
    }else{
-     art=await Promise.all(['FirstLight','Eclipse','Aurelia','Binary','Orbit','Meridian','DeepField','Helix'].map(async (a,i)=>{
-      const pic=new Image();pic.src=["../shared-index-workshop/FirstLight.png", "../eclipse-gantry/Eclipse.png", "../relay-foundry/Aurelia.png", "../twin-observatories/Binary.png", "../branching-lift/Orbit.png", "../three-receivers/Meridian.png", "../shared-index-workshop/DeepField.png", "Helix.png"][i];
+     art=await Promise.all(['FirstLight','Eclipse','Aurelia','Binary','Orbit','Meridian','DeepField','Helix','Corona'].map(async (a,i)=>{
+      const pic=new Image();pic.src=["../shared-index-workshop/FirstLight.png", "../eclipse-gantry/Eclipse.png", "../relay-foundry/Aurelia.png", "../twin-observatories/Binary.png", "../branching-lift/Orbit.png", "../three-receivers/Meridian.png", "../shared-index-workshop/DeepField.png", "Helix.png", "Corona.png"][i];
       await pic.decode();return pic;
      }));
      await document.fonts.ready;

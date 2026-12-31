@@ -56,16 +56,16 @@ article{background:linear-gradient(135deg,#13243b,#05111e 75%);width:min(1070px,
 #caption{color:var(--dim);font-size:.87em;line-height:1.38}
 @media(max-height:660px){header,footer{font-size:13px;padding:12px 17px}h2{font-size:1.9em}.mono{font-size:11px}footer{background:linear-gradient(transparent,#030d1bf7 22%);padding-top:1.6em}}
 @media(max-width:880px){h1{font-size:1.22em}#chip{font-size:11px}.tools{gap:5px}button,a{padding:.54em}.mono{font-size:11px}header,footer{padding:12px}.tools kbd{display:none}#wings{grid-template-columns:repeat(2,1fr)}#rooms{grid-template-columns:1fr}#gps{max-width:63vw}h2{font-size:1.8em}}
-</style><style>
+</style><style>#wings button:last-child{background:linear-gradient(90deg,#0c2534,#15424b,#0c2534);grid-column:auto;color:#86fce4;border-color:#4c9e92}#wings button.selected:last-child{border-color:#ffd581;color:#ffe2b6}</style><link rel="stylesheet" href="Player/cabinet.css?v=r9"><style>
 #lighter {position:fixed;bottom:16%;left:50%;transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:.85em;font-size:clamp(13px,1.1vw,18px)}
 #lighter a:first-child {color:#85ffe3}
 @media(max-width:620px){#lighter{font-size:12px;gap:.3em}}
 </style></head>
 <body>
 <main id="walk">
-<canvas id="unity" hidden tabindex="-1"></canvas><canvas tabindex="-1" id="glass" aria-label="First person observation gallery. W walks toward a chamber. Drag to turn."></canvas>
-<header><div><small>ATG &nbsp; / &nbsp; THE LABORATORY</small><h1>Meridian Orbital Observatory</h1></div><div class="tools"><button id="observe">Inspect <kbd>G</kbd></button><button id="map">Station map <kbd>M</kbd></button><button id="mute">Audio on <kbd>U</kbd></button><a id="practice" href="practice.html">Practice &amp; music</a></div></header>
-<footer><div id="gps"><small id="position"></small><h2 id="title"></h2><p id="info" role="status">Hold W to walk through the arch.</p><p class="mono">WASD walk &nbsp; Shift run &nbsp; Drag or J / L turn &nbsp; F face door &nbsp; ← / → choose</p></div>
+<canvas id="unity" data-edition="3d" hidden tabindex="-1"></canvas><canvas tabindex="-1" id="glass" aria-label="First person observation gallery. W walks toward a chamber. Drag to turn."></canvas>
+<header><div><small>ATG &nbsp; / &nbsp; THE LABORATORY</small><h1>Meridian Orbital Observatory</h1></div><div class="tools"><button id="observe">Inspect <kbd>G</kbd></button><button id="cards">ATG Terminal <kbd>C</kbd></button><button id="profile">Profile <kbd>P</kbd></button><button id="map">Map <kbd>M</kbd></button><button id="mute">Audio on <kbd>U</kbd></button><a id="practice" href="practice.html">Practice &amp; music</a></div></header>
+<footer><div id="gps"><small id="position"></small><h2 id="title"></h2><p id="info" role="status">Hold W to walk through the arch.</p><p class="mono">WASD walk &nbsp; Shift run &nbsp; Drag or J / L turn &nbsp; F face door &nbsp; Wheel zoom · 0 reset · <span id="mag">100%</span></p></div>
 <div class="tools"><button id="prev" aria-label="Aim at previous room">←</button><button id="next" aria-label="Aim at next room">→</button><button class="primary" id="go">Walk in <kbd>Enter</kbd></button></div></footer>
 </main>
 <section id="inside" hidden><div id="bar"><strong id="current"></strong><span id="chip" role="status"></span><div class="tools"><button id="pin" hidden>Pin <kbd>I</kbd></button><button id="chartOpen">Map <kbd>M</kbd></button><button id="out">Gallery <kbd>Y</kbd></button></div></div>
@@ -125,14 +125,23 @@ article{background:linear-gradient(135deg,#13243b,#05111e 75%);width:min(1070px,
 
 <nav id="lighter" aria-label="Other ways to play"><a href="gallery.html#7">Use the 2D gallery</a><a href="../three-receivers/">Three Receivers</a></nav>
 <audio id="radio" preload="none" loop></audio>
-<script src="Player/rules7.js?v=r8"></script>
-<script src="../../assets/js/atg07.js?v=r8"></script>
-<script src="../../assets/js/atg09.js?v=r8"></script>
-<script src="Player/rules8.js?v=r8"></script>
-<script src="Player/registry.js?v=r8"></script>
-<script src="Player/route.js?v=r8"></script>
-<script src="Player/gallery.js?v=r8"></script>
-<script src="Build/Web.loader.js?v=r8"></script>
-<script src="Player/unity.js?v=r8"></script>
-<script src="Player/station-geometry.js?v=r8"></script>
+<div id="sight" hidden></div><div id="claim" hidden role="status"><canvas id="earnedArt"></canvas><div><small id="cardLabel"></small><b id="cardName"></b><span>Gallery · C for cards</span></div></div>
+<section id="vault" hidden role="dialog" aria-modal="true" aria-labelledby="cabTitle"><article><div class="row"><div><small id="cabSub"></small><h2 id="cabTitle"></h2></div><button id="cabClose">Gallery <kbd>Esc</kbd></button></div><div id="cabBody"></div></article></section>
+<script src="Player/rules7.js?v=r9"></script>
+<script src="../../assets/js/atg07.js?v=r9"></script>
+<script src="../../assets/js/atg09.js?v=r9"></script>
+<script src="Player/rules8.js?v=r9"></script>
+<script src="../../assets/js/atg10.js?v=r9"></script>
+<script src="Player/forge-rules.js?v=r9"></script>
+<script src="Player/profiles.js?v=r9"></script>
+<script src="Player/prints.js?v=r9"></script>
+<script src="Player/album.js?v=r9"></script>
+<script src="Player/cabinet.js?v=r9"></script>
+<script src="Player/optics.js?v=r9"></script>
+<script src="Player/registry.js?v=r9"></script>
+<script src="Player/route.js?v=r9"></script>
+<script src="Player/gallery.js?v=r9"></script>
+<script src="Build/Web.loader.js?v=r9"></script>
+<script src="Player/unity.js?v=r9"></script>
+<script src="Player/station-geometry.js?v=r9"></script>
 </body></html>

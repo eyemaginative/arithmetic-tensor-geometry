@@ -11,7 +11,7 @@ const Journey=(()=>{
      const lab=w.n===3&&j===8,rank=w.n===3&&j>8?j-1:j;
      const list=lab||rank>=main+extra&&w.n!==1?'Studio':rank<w.main?'Voyage':'Night';
      const room={wing:w.n,id:j,key:w.n+'-'+j,name,hue:w.hue,title:w.title,list,
-      part:w.n===8?['Nine-tooth rack','Depth gauge','Return gear','Phase memory','Flight recorder','Open bench'][j]:w.n===7?['Signal lens','Pulse splitter','Tensegrity seal','Basis bench'][j]:w.n===6?pack[j]:(w.role+' '+String(j+1).padStart(2,'0')),need:null};
+      part:w.n===9?['Split bus','Polarity fork','Twin coupler','Cancellation ring','Recursion lens','Transport compass','Octant print'][j]:w.n===8?['Nine-tooth rack','Depth gauge','Return gear','Phase memory','Flight recorder','Open bench'][j]:w.n===7?['Signal lens','Pulse splitter','Tensegrity seal','Basis bench'][j]:w.n===6?pack[j]:(w.role+' '+String(j+1).padStart(2,'0')),need:null};
      by.set(room.key,room);return room;
    });
   });
@@ -21,13 +21,14 @@ const Journey=(()=>{
       if(section==='Night'&&!last)last=wing.filter(a=>a.list==='Voyage').at(-1);
       r.need=section==='Studio'?null:last?.key||null;
       if(r.wing===6&&r.id===16)r.need='6-14';
+      if(r.wing===9&&r.id===6)r.need='9-5';
       if(r.wing===8&&r.id===5)r.need='8-4';
       if(r.wing===7&&r.id===3)r.need='7-2';
       r.at=rooms.length;r.z=gap*r.at;rooms.push(r);last=r;
     }
   }
   const next=r=>rooms[(r.at+1)%rooms.length];
-  let bookmark=by.has('8-0')?'8-0':by.has('7-0')?'7-0':'6-0',persistent=false;
+  let bookmark=by.has('9-0')?'9-0':by.has('8-0')?'8-0':by.has('7-0')?'7-0':'6-0',persistent=false;
   try{
     const old=JSON.parse(storage.getItem(key)||'{}');
     for(const r of rooms){
@@ -50,7 +51,7 @@ const Journey=(()=>{
   }
   function award(r,charge){
    if(!r||!allowed(r)||r.list==='Studio'||typeof charge!=='string'||!charge.trim())return false;
-   wins[r.key]=charge.slice(0,64);save(next(r));return true;
+   wins[r.key]=charge.slice(0,64);save(allowed(next(r))?next(r):r);return true;
   }
   const previous=r=>rooms[(r.at+rooms.length-1)%rooms.length];
   const pose={x:0,z:0,yaw:0,pitch:.015};

@@ -142,5 +142,8 @@ const Wings=[
 },{
  n:8,title:'Repair Bay',names:['The Missing Tooth','Hairline Fracture','The Inverter','Echo Brake','Black Start','Spin Lab'],
  main:5,extra:0,role:'Repair kit',hue:'#85daff'
+},{
+ n:9,title:'Circuit Forge',names:['Shared Spark','Countercurrent','Twin Fires','Dark Port','Sevenfold','Change of Scale','Loop Observatory'],
+ main:6,extra:0,role:'Forge tool',hue:'#ffba71'
 }];
 if(typeof module!=='undefined')module.exports=Wings;

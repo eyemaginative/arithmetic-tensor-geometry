@@ -1,9 +1,9 @@
 'use strict';
 // Project the gallery, steps, glass, rings and faceted charge crystals in metres.
-function drawMeridian(g,W,H,world,focus,art,t){
+function drawMeridian(g,W,H,world,focus,art,t,lens=1){
  const {sin,cos,abs,PI,min,max,hypot}=Math,TAU=2*PI;
  const gold='#ffc471',snow='#fff1c8',sea='#68f4e3',dark='#071429';
- const c=world.pose,si=sin(c.yaw),co=cos(c.yaw),f=min(W*.71,H*1.07),cx=W/2,cy=H*(.493+c.pitch),eye=2.36;
+ const c=world.pose,si=sin(c.yaw),co=cos(c.yaw),f=min(W*.71,H*1.07)*lens,cx=W/2,cy=H*(.493+c.pitch),eye=2.36;
  const P=(x,z,y)=>{let a=x-c.x,b=z-c.z,d=a*si+b*co;return [(a*co-b*si),eye-y,d];};
  const proj=([x,y,d])=>[cx+f*x/d,cy+f*y/d,f/d];
  const p=(...v)=>{const a=P(...v);return a[2]>.08?proj(a):null;};
@@ -45,6 +45,7 @@ function drawMeridian(g,W,H,world,focus,art,t){
    g.drawImage(img,start-.4,cy-H*.5,sw+.8,H*1.04);g.restore()
  }
  g.fillStyle=linear(0,H,'#020a1d99','#101e392f','#04112283');g.fillRect(0,0,W,H);
+ if(typeof Optics!=='undefined')Optics.drift(g,W,H,t,c.yaw*W*.42);
  const l=max(0,cur.at-5),r=min(world.rooms.length-1,cur.at+5),lo=world.rooms[l].z-4,hi=world.rooms[r].z+4;
  g.fillStyle=linear(cy,H,'#10243a','#19334b','#0a172a','#040f21');poly([[-4.65,lo,0],[4.65,lo,0],[4.65,hi,0],[-4.65,hi,0]],g.fillStyle);
  for(const a of [-4,-3.72,-3.56,-2.86,-1.67,-1.5,-1.46,0,1.46,1.5,1.67,2.86,3.56,3.72,4]){
@@ -119,6 +120,23 @@ function drawMeridian(g,W,H,world,focus,art,t){
  for(const room of all){
    const z=room.z,open=world.allowed(room),lit=world.wins[room.key],selected=focus===room;
    const color=lit?sea:open?room.hue:'#ac9aba',v=p(4.15,z,2.32);
+ // A physical press sits between the doorway trim and the next rib.
+ if(room.key!=='7-2'){
+  const at=z+3.13,Q=p(3.79,at,1.86);
+  if(Q&&Q[2]<1180){
+   const inset=(x,width,a,b,fill,line,thick=1)=>poly([[x,at-width,a],[x,at+width,a],[x,at+width,b],[x,at-width,b]],fill,line,thick);
+   inset(3.94,.28,.03,1.44,'#111c30',gold,1.2);
+   inset(3.87,.45,1.03,2.66,'#30253c',gold,2.4);
+   inset(3.84,.394,1.13,2.56,'#071629','#8be8ed',1);
+   inset(3.795,.23,1.55,2.23,'#113351',gold,1.2);
+   const v=1.88+.065*sin(t*1.51);
+   crystal(room,3.77,at,v,.24,'#7ef6f1',true);
+   for(const y of [1.27,2.42])beam([3.76,at-.3,y],[3.76,at+.3,y],sea,1.4);
+   stamp('ATG',p(3.75,at,2.34),.11,gold,'Mono',.72);
+   stamp('ART',p(3.75,at,1.42),.112,sea,'Mono',.72);
+   glow(...Q.slice(0,2),Q[2]*.65,'#63eaff',.23);
+  }
+ }
    // Curved structural ribs between the observation windows.
    for(const dz of [-4,4]){
     const zz=z+dz;
@@ -173,7 +191,13 @@ function drawMeridian(g,W,H,world,focus,art,t){
      }
      poly(ring,null,j===0?snow:color,1.1);
    }
-   if(room.wing===7){
+   if((room.wing<=6||room.wing===9)&&typeof Prints!=='undefined'){
+     const q=p(4.02,z,centerY);
+     if(q&&q[2]<1300){
+       g.save();if(!open)g.globalAlpha=.58;
+       Prints.solid(g,room,q[0],q[1],q[2]*.74,(open?t*.16:0)+.15,-.33);g.restore()
+     }
+   }else if(room.wing===7){
      const spin=open?t*.37:.48;
      const node=(i,j)=>{const u=spin+TAU*i/3+j*PI*5/6;return [3.99+.49*cos(u),z+.49*sin(u),centerY+(j?1:-1)*.39]};
      const size=Math.max(.65,Math.min(3,v[2]/143));

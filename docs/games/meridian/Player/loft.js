@@ -48,7 +48,7 @@
  function sealAction(code){
    if(code==='Escape'||code==='KeyB'){seal=false;return}
    if(code==='Space'){spin=!spin;return}
-   if(code==='Enter'){test=Gate.balance(twist,tension);ping(test.balanced?12:-4);el('say').textContent=test.balanced?'All six joints balance.':'Largest residual '+test.peak.toFixed(3);return}
+   if(code==='Enter'){test=Gate.balance(twist,tension);if(test.balanced)Link7.send('bonus','',[twist,tension]);ping(test.balanced?12:-4);el('say').textContent=test.balanced?'All six joints balance.':'Largest residual '+test.peak.toFixed(3);return}
    if(!['KeyR','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(code))return;
    if(code==='KeyR'){twist=120;tension=13;angle=.5}
    twist=Math.max(105,Math.min(175,twist+(code==='ArrowRight'?5:code==='ArrowLeft'?-5:0)));
