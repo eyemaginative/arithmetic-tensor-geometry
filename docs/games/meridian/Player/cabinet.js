@@ -2,7 +2,7 @@
 function Cabinet(book,world,close){
  const $=id=>document.getElementById(id),all=Prints.catalog(world),lookup=new Map(all.map(r=>[r.key,r]));
  const panel=$('vault'),body=$('cabBody'),p=book.current();
- let pick=book.list().at(-1)||'9-0',model=false,notice='',timer,filter='earned';
+ let pick=book.list().at(-1)||'10-0',model=false,notice='',timer,filter='earned';
  const make=(el,tag,text,cls)=>{let a=document.createElement(tag);if(text)a.textContent=text;if(cls)a.className=cls;el.appendChild(a);return a};
  const row=el=>make(el,'div','','cab-buttons');
  const note=(el,t)=>make(el,'p',t,'caption');
@@ -92,7 +92,8 @@ function Cabinet(book,world,close){
   'Three perpendicular rings measure the same signal. Each ring carries its own scale.',
   'Three independent struts span a pair of triangles. Look for the nine ties that keep the structure together.',
   'The wheel has eighteen seats and nine jewel positions. Watch how often two patterns meet on a full turn.',
-  'Trace the outer orbit into the inner one. Several output paths can draw on one product.'
+  'Trace the outer orbit into the inner one. Several output paths can draw on one product.',
+  'Try the different orientations of the probe. The rings preserve a record of your observation.'
  ];
  let browse=null;
  function cards(){
@@ -104,11 +105,11 @@ function Cabinet(book,world,close){
    const cur=lookup.get(pick),own=owns.includes(pick);
    const grid=make(body,'div','','cab-rows'),left=make(grid,'div','','card-preview');
    const pane=make(left,'div','','art-clip'),canvas=make(pane,'canvas');
-   draw(canvas,cur,900);canvas.tabIndex=0;canvas.title='Scroll to zoom. Drag to pan or turn the model.';
+   draw(canvas,own?cur:Prints.seal(cur),900);canvas.tabIndex=0;canvas.title='Scroll to zoom. Drag to pan or turn the model.';
    const right=make(grid,'div'),rare=cur.rare;
    make(right,'small','R'+cur.wing+'   /   '+cur.title.toUpperCase()+'    ·    '+(rare?'RARE':'COMMON')).style.color=rare?'#ffd996':'#74ffe7';
    make(right,'h3',cur.name);
-   note(right,cur.key==='9-6'?'Three quarter circles bound a spherical triangle. The highlighted arc at each corner takes you to the next axis.':captions[cur.wing]);
+   note(right,!own&&cur.wing===10?'The prime rings mark an unrecorded observation. Complete the experiment to reveal its geometric print.':cur.key==='9-6'?'Three quarter circles bound a spherical triangle. The highlighted arc at each corner takes you to the next axis.':cur.wing===10?['The 2, 5 and 11 rings carry powers of the primes that your lenses admitted.','The twin rails enclose the tail of the inverse-square series. Their separation shrinks with exposure.','A comb of eight pulses runs in two groups of four. Find the tooth displaced by the interference.','The curved trace connects neighboring samples in the complex plane.','Two depths report different grid minima. Compare where the two lines dip.','Two color paths combine. The triangles and squares record the two powers that survived.','The seventeen meridians mark the real coordinates of your survey.'][cur.id]:captions[cur.wing]);
    let yaw=.42,pitch=-.36,view=1,drag=null,panX=0,panY=0;
    const controls=row(left);
    function paint(){
@@ -169,5 +170,5 @@ function Cabinet(book,world,close){
  }
  function update(){$('cards').innerHTML='ATG Terminal <kbd>C</kbd>';$('cards').title='View card art · '+book.list().length+' earned';$('profile').textContent=book.persistent?'Profile':'Export save'}
  update();$('cabClose').onclick=close;
- return {award,key:e=>browse?.(e),open(which){model=false;notice='';if(which==='cards'){if(!book.list().includes(pick))pick=book.list().at(-1)||'9-0';filter=book.list().length?'earned':'9';cards()}else profile()}}
+ return {award,key:e=>browse?.(e),open(which){model=false;notice='';if(which==='cards'){if(!book.list().includes(pick))pick=book.list().at(-1)||'10-0';filter=book.list().length?'earned':'10';cards()}else profile()}}
 }

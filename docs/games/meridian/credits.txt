@@ -1,8 +1,8 @@
-ATG — The Laboratory | Meridian Orbital Observatory | R9 · Circuit Forge
+ATG — The Laboratory | Meridian Orbital Observatory | R10 · Deep Sky Probe
 
-The Unity Web player renders the 3D gallery, its walkable architecture, camera and nine geometric instruments. The browser handles the puzzle rooms, music and local route progress. A separate 2D gallery uses the same station map and room code. Unity is a product of Unity Technologies. The Unity runtime and third-party components remain subject to their respective terms.
+The Unity Web player renders the 3D gallery, its walkable architecture, camera and ten geometric instruments. The browser handles the puzzle rooms, music and local route progress. A separate 2D gallery uses the same station map and room code. Unity is a product of Unity Technologies. The Unity runtime and third-party components remain subject to their respective terms.
 
-The first ten lessons of the ATG Mathematical Learning Library inspired the room mechanics. Each wing retains its course notices. The gallery adds linked rooms, movement, equipment, geometric instruments, inspection and musical transitions. The six-seal preview is an offscreen render of the 3D geometry. The sky paintings were generated for ATG. The twelve recordings are original ATG music. Each wing's credits give details.
+The first eleven lessons of the ATG Mathematical Learning Library inspired the room mechanics. Each wing retains its course notices. The gallery adds linked rooms, movement, equipment, geometric instruments, inspection and musical transitions. The six-seal preview is an offscreen render of the 3D geometry. The sky paintings were generated for ATG. The twelve recordings are original ATG music. Each wing's credits give details.
 
 https://eyemaginative.github.io/arithmetic-tensor-geometry/games/shared-index-workshop/credits.txt
 https://eyemaginative.github.io/arithmetic-tensor-geometry/games/eclipse-gantry/credits.txt
@@ -333,3 +333,5 @@ Wing 7 adds the suspended prism, a walking bridge and four rooms. Its column tes
 Wing 8 adds five repairs and Spin Lab. Its original course calculations come from ATG-07 and ATG-09. The index wheel and repair-bay.jpg show The Missing Tooth. Flywheel is the Pulse soundtrack. Math.ttf is DejaVu Sans. See DejaVu-copyright.txt for the font notice.
 
 Wing 9 adds six Circuit Forge puzzles and Loop Observatory. ATG-10 provides the operation counts. Shared Spark appears on circuit-forge.jpg. The Pulse track is Counterflow. The ATG Terminal displays collectible geometric artwork. Progress and artwork are local to the browser. Use Profile to export a copy.
+
+Wing 10 · Deep Sky Probe. Six investigations and Echo Atlas use the ATG-11 finite and numerical library. The final survey uses a local model. No conclusion about unsampled zeros is implied. Additional sky artwork Nadir and original music Night Parallax created for this release.

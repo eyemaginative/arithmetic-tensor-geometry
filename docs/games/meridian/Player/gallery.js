@@ -191,11 +191,11 @@ function drawMeridian(g,W,H,world,focus,art,t,lens=1){
      }
      poly(ring,null,j===0?snow:color,1.1);
    }
-   if((room.wing<=6||room.wing===9)&&typeof Prints!=='undefined'){
+   if((room.wing<=6||room.wing>=9)&&typeof Prints!=='undefined'){
      const q=p(4.02,z,centerY);
      if(q&&q[2]<1300){
        g.save();if(!open)g.globalAlpha=.58;
-       Prints.solid(g,room,q[0],q[1],q[2]*.74,(open?t*.16:0)+.15,-.33);g.restore()
+       Prints.solid(g,room.wing===10&&!lit?Prints.seal(room):room,q[0],q[1],q[2]*.74,(open?t*.16:0)+.15,-.33);g.restore()
      }
    }else if(room.wing===7){
      const spin=open?t*.37:.48;

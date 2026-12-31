@@ -145,5 +145,8 @@ const Wings=[
 },{
  n:9,title:'Circuit Forge',names:['Shared Spark','Countercurrent','Twin Fires','Dark Port','Sevenfold','Change of Scale','Loop Observatory'],
  main:6,extra:0,role:'Forge tool',hue:'#ffba71'
+},{
+ n:10,title:'Deep Sky Probe',names:['Missing Lines','Faint Return','Phase Thief','Quiet Meridian','False Minimum','Order of Silence','Echo Atlas'],
+ main:6,extra:0,role:'Survey tool',hue:'#a9b6ff'
 }];
 if(typeof module!=='undefined')module.exports=Wings;

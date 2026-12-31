@@ -2,11 +2,11 @@
 'use strict';
 const Prints=(()=>{
  const tau=2*Math.PI,{sin,cos}=Math;
- const ramps=[null,['#5cfff0','#79b9ff'],['#ffbb5e','#ffe0a4'],['#ff816c','#a2eafa'],['#66e6ff','#ffad4d'],['#db92ff','#65effd'],['#6ffdd1','#cf9afe'],['#67e7f7','#ffa951'],['#6cbfff','#ffb65a'],['#fc9855','#77fbea']];
- const family=['','Shared diagonals','Shadow prism','Relay lattice','Conjugate orbits','Branch fan','Triple measure','Tension prism','Index wheel','Product circuit'];
- const rareSet=new Set('1-3 2-5 3-3 3-7 3-14 3-20 4-2 4-4 4-9 4-12 5-6 5-11 5-14 6-6 6-10 6-14 7-2 7-3 8-1 8-4 9-3 9-5 9-6'.split(' '));
+ const ramps=[null,['#5cfff0','#79b9ff'],['#ffbb5e','#ffe0a4'],['#ff816c','#a2eafa'],['#66e6ff','#ffad4d'],['#db92ff','#65effd'],['#6ffdd1','#cf9afe'],['#67e7f7','#ffa951'],['#6cbfff','#ffb65a'],['#fc9855','#77fbea'],['#83eaff','#ffa06b']];
+ const family=['','Shared diagonals','Shadow prism','Relay lattice','Conjugate orbits','Branch fan','Triple measure','Tension prism','Index wheel','Product circuit','Deep sky survey'];
+ const rareSet=new Set('1-3 2-5 3-3 3-7 3-14 3-20 4-2 4-4 4-9 4-12 5-6 5-11 5-14 6-6 6-10 6-14 7-2 7-3 8-1 8-4 9-3 9-5 9-6 10-4 10-5 10-6'.split(' '));
  function catalog(world){
-   return world.groups.flat().filter(r=>r.list!=='Studio'||r.key==='7-3'||r.key==='9-6').map((r,i)=>({...r,edition:i+1,rare:rareSet.has(r.key),name:r.key==='7-3'?'Balance the Prism':r.name,kind:r.key==='9-6'?'Spherical octant':family[r.wing]}))
+   return world.groups.flat().filter(r=>r.list!=='Studio'||r.key==='7-3'||r.key==='9-6'||r.key==='10-6').map((r,i)=>({...r,edition:i+1,rare:rareSet.has(r.key),name:r.key==='7-3'?'Balance the Prism':r.name,kind:r.key==='9-6'?'Spherical octant':family[r.wing]}))
  }
  function geometry(w,k){
   const V=[],E=[],F=[],put=(x,y,z=0,sz=.049,c=0)=>V.push([x,y,z,sz,c])-1;
@@ -76,6 +76,49 @@ const Prints=(()=>{
    });
    if(k===1){let a=put(-.51,-.83,.24,.03);for(let [x,y] of [[-.08,-.39],[-.24,-.13],[.18,.14],[.04,.34],[.44,.77]]){let b=put(x,y,.24,.03);edge(a,b,0,2.5);a=b}}
    loop(band(8,.25,.14,0,.035),0,1.4);
+  }else if(w===10){
+    function curve(n,pt,color,sz=1.5){
+     let prev=null;for(let i=0;i<n;i++){let p=put(...pt(i));if(i)edge(prev,p,color,sz);prev=p}
+    }
+    if(k===-1){
+     // Hall and locked prints use the wing's seal. Do not reveal an observation.
+     [2,3,5,7].forEach((n,j)=>{
+      const a=j*.68,r=.31+j*.209;
+      const nodes=Array.from({length:56},(_,i)=>{
+       const q=tau*i/56,z=.49*sin(q),u=r*cos(q),v=r*sin(q)*.68;
+       return put(cos(a)*u-sin(a)*v,sin(a)*u+cos(a)*v,z,0,j%2)
+      });loop(nodes,2,1.55);
+      for(let i=0;i<n;i++){
+       const q=tau*i/n,z=.49*sin(q),u=r*cos(q),v=r*sin(q)*.68;
+       put(cos(a)*u-sin(a)*v,sin(a)*u+cos(a)*v,z,.054,j%2);
+      }
+     })
+    }else if(k===0){
+     let last=[star];for(const [n,r,z] of [[2,.29,.57],[5,.57,.18],[11,.9,-.35]]){
+      let a=band(n,r,z,n*.27,.066,n%2);loop(a,2,1.9);
+      a.forEach((u,i)=>{edge(u,last[i%last.length],0,1.8);if(n>2)edge(u,a[(i+2)%n],1,1.2)});last=a
+     }
+    }else if(k===1){
+     for(let j of [-1,1])curve(56,i=>{let q=i*.24,r=.23+i*.012;return [cos(q)*r,sin(q)*r,j*.56/(1+i*.075),i%5?0:.046,j>0?0:1]},j>0?0:1,2);
+     for(let i=0;i<56;i+=5)edge(i+1,i+57,2,1.5)
+    }else if(k===2){
+     let a=band(8,.85,0,.24,.052);loop(a,2,1.6);a.forEach((u,i)=>{let p=v(tau*i/8+.24,.53,[0,-.6,0,.6,0,.6,0,.6][i],i===5?.122:.067,i===5?1:0);edge(p,u,1,1.5);edge(p,star,0,2)});
+     loop(band(4,.45,-.2,.24,.05,1),1,2);
+    }else if(k===3){
+     for(let j of [-1,1])curve(47,i=>{const q=tau*i/46;return [.91*sin(q),j*.63*sin(2*q),.45*cos(q),i%5?0:.041,j>0?1:0]},j>0?1:0,2.4);
+     loop(band(24,.76,-.06,.2,.018),2,1.6)
+    }else if(k===4){
+     const m=[[.0016006,.0012668,.0018022,.002737,.0037858,.0048757,.005984,.007102,.008226,.009354],[.009144,.008006,.006868,.005731,.004593,.003456,.002319,.001182,.000045,.001092]];
+     for(let j=0;j<2;j++)curve(10,i=>[(i-4.5)*.165,.45-m[j][i]*97,.25-j*.5,.052,j],j,2.5);
+     for(let i=1;i<=10;i++)edge(i,i+10,2,1.35);
+     loop(band(10,.87,0,.17,.024),2,1.2)
+    }else if(k===5){
+     let a=band(3,.79,.38,.6,.088),b=band(4,.8,-.3,.3,.068,1);loop(a,0,2);loop(b,1,2);
+     a.forEach(t=>b.forEach(p=>edge(t,p,2,1.4)));loop(band(21,.47,0,0,.021),1)
+    }else{
+     const a=band(17,.78,-.3,0,.037),b=band(17,.78,.30,.3,.037,1);
+     loop(a,0,1.6);loop(b,1,1.6);a.forEach((p,i)=>{edge(p,b[i],2,1.5);edge(p,b[(i+5)%17],0,1.1)});loop(band(9,.37,.15,.1,.042),2,1.1)
+    }
   }else if(k===6){
    for(let i=0;i<3;i++){let a=[];for(let j=0;j<48;j++){
     const x=.87*cos(tau*j/48),y=.87*sin(tau*j/48);
@@ -89,8 +132,9 @@ const Prints=(()=>{
   return {V,E,F}
  }
  const cache=new Map();
+ const seal=r=>r.wing===10?{...r,sealed:true,key:'10-seal'}:r;
  function solid(c,room,x,y,r,yaw=0,pitch=0){
-   let model=cache.get(room.key);if(!model)cache.set(room.key,model=geometry(room.wing,room.id));
+   let model=cache.get(room.key);if(!model)cache.set(room.key,model=geometry(room.wing,room.sealed?-1:room.id));
    const [m,n]=ramps[room.wing],pal=[m,n,'#edb768'],{V,E,F}=model;
    const pts=V.map(([a,b,z,s,col])=>{
     const u=cos(yaw)*a+sin(yaw)*z,v=cos(yaw)*z-sin(yaw)*a;
@@ -146,13 +190,13 @@ const Prints=(()=>{
    c.restore();glow(300,361,189,'#040a20','fc');
    solid(c,room,300,361,197,.36+.76*sin(id*5),-.24+.57*cos(id*4));
    for(let i=0;i<4;i++){let [x,y]=pt(i*tau/4,235);glow(x,y,34,gold,'6b');c.beginPath();for(let j=0;j<8;j++){let r=j%2?5:20;c.lineTo(x+r*cos(tau*j/8),y+r*sin(tau*j/8))}c.closePath();c.fillStyle=gild;c.fill()}
-   text('M E R I D I A N',58,68,18,gold,'Mono',229,'left');text('WING  0'+room.wing,541,68,18,main,'Mono',200,'right');
+   text('M E R I D I A N',58,68,18,gold,'Mono',229,'left');text('WING  '+String(room.wing).padStart(2,'0'),541,68,18,main,'Mono',200,'right');
    text(room.name,300,667,49,'#fff0d4','Title',486);text((room.kind+'  /  '+String(room.id+1).padStart(2,'0')).toUpperCase(),300,717,18,main);
    c.fillStyle=gild;c.fillRect(68,752,464,1.5);
    text(ra?'RARE':'COMMON',66,788,18,gold,'Mono',269,'left');text('ATG   '+room.wing+'.'+String(room.id+1).padStart(2,'0'),530,788,18,ivoryColor(),'Mono',190,'right');
    c.restore()
  }
  function ivoryColor(){return '#ffefca'}
- return {catalog,solid,draw,family}
+ return {catalog,solid,draw,family,seal}
 })();
 if(typeof module==='object')module.exports=Prints;
