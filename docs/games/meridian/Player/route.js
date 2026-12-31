@@ -11,21 +11,22 @@ const Journey=(()=>{
      const lab=w.n===3&&j===8,rank=w.n===3&&j>8?j-1:j;
      const list=lab||rank>=main+extra&&w.n!==1?'Studio':rank<w.main?'Voyage':'Night';
      const room={wing:w.n,id:j,key:w.n+'-'+j,name,hue:w.hue,title:w.title,list,
-      part:w.n===6?pack[j]:(w.role+' '+String(j+1).padStart(2,'0')),need:null};
+      part:w.n===7?['Signal lens','Pulse splitter','Tensegrity seal','Basis bench'][j]:w.n===6?pack[j]:(w.role+' '+String(j+1).padStart(2,'0')),need:null};
      by.set(room.key,room);return room;
    });
   });
-  for(const [section,wing] of [...groups.flatMap(g=>[['Voyage',g],['Night',g]]),...groups.slice().reverse().map(g=>['Studio',g])]){
+  for(const [section,wing] of [...groups.slice(0,6).flatMap(g=>[['Voyage',g],['Night',g]]),...groups.slice(0,6).reverse().map(g=>['Studio',g]),...groups.slice(6).flatMap(g=>[['Voyage',g],['Night',g],['Studio',g]])]){
     let last=null;
     for(const r of (section==='Studio'&&wing[0].wing===6?wing.slice().reverse():wing))if(r.list===section){
       if(section==='Night'&&!last)last=wing.filter(a=>a.list==='Voyage').at(-1);
       r.need=section==='Studio'?null:last?.key||null;
       if(r.wing===6&&r.id===16)r.need='6-14';
+      if(r.wing===7&&r.id===3)r.need='7-2';
       r.at=rooms.length;r.z=gap*r.at;rooms.push(r);last=r;
     }
   }
   const next=r=>rooms[(r.at+1)%rooms.length];
-  let bookmark='6-0',persistent=false;
+  let bookmark=by.has('7-0')?'7-0':'6-0',persistent=false;
   try{
     const old=JSON.parse(storage.getItem(key)||'{}');
     for(const r of rooms){
@@ -60,6 +61,8 @@ const Journey=(()=>{
    const p=pose,d=Math.min(.09,dt),a=p.yaw+=turn*1.66*d,s=d*(sprint?7.9:4.1)/Math.max(1,Math.hypot(forward,strafe));
    p.x=Math.min(3.52,Math.max(-3.6,p.x+(forward*Math.sin(a)+strafe*Math.cos(a))*s));
    p.z=Math.min(rooms.at(-1).z+3.58,Math.max(-3.58,p.z+(forward*Math.cos(a)-strafe*Math.sin(a))*s));
+   const span=by.get('7-2');
+   if(span&&!wins[span.key])p.z=Math.min(p.z,span.z+1.54);
    return contact();
   }
   place(by.get(bookmark));

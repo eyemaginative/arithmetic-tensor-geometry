@@ -136,5 +136,8 @@ const Wings=[
   "role": "Signal core",
   "hue": "#6ff3d4"
  }
-];
+,{
+ n:7,title:'Tensegrity',names:['Crossed Signals','The Seventh Gate','The Suspended Crossing','Basis Loft'],
+ main:3,extra:0,role:'Optical bench',hue:'#74f5db'
+}];
 if(typeof module!=='undefined')module.exports=Wings;

@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'unsafe-inline'; media-src 'self'; font-src 'self' data:; connect-src 'none'">
+<title>Tensegrity · The Suspended Crossing | Meridian R7</title>
+<style>
+@font-face{font-family:SerifAT;src:url(../shared-index-workshop/Title.ttf)}@font-face{font-family:SansAT;src:url(../shared-index-workshop/Sans.ttf)}@font-face{font-family:MonoAT;src:url(../shared-index-workshop/Mono.ttf)}
+*{box-sizing:border-box}html,body{margin:0;background:#030912;color:#fbeec8;width:100%;height:100%;overflow:hidden}
+body{display:grid;place-items:center;font:19px SansAT,system-ui}canvas{display:block;touch-action:none;outline:none;width:min(100vw,177.777778vh);height:min(100vh,56.25vw)}
+#load{position:absolute;inset:0;display:grid;place-content:center;background:#030912}#load[hidden]{display:none}
+#say{position:absolute;left:-200vw;width:100vw}
+</style></head><body>
+<canvas role="application" aria-label="Tensegrity. Choose a color on route A with 1, 2 or 3 and on B with 7, 8 or 9 to exchange energy. Press G for help." tabindex="0" id="board" width="1600" height="900"></canvas>
+<div id="say" role="status" aria-live="polite"></div>
+<div id="load">Opening the crossing…</div>
+<img id="sky" src="../three-receivers/Meridian.png" hidden alt="">
+<audio id="music" src="Music/Parallax.mp3" loop preload="auto"></audio>
+<script src="Player/rules7.js"></script><script src="Player/art7.js"></script><script src="Player/link7.js"></script><script src="Player/crossing.js"></script></body></html>

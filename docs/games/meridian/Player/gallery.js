@@ -38,8 +38,12 @@ function drawMeridian(g,W,H,world,focus,art,t){
    g.font=sz*q[2]+'px '+face+',serif';g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';g.fillText(str,q[0],q[1],limit*q[2]);
  }
  g.fillStyle='#030c1c';g.fillRect(0,0,W,H);
- const cur=world.closest(),img=art[cur.wing-1],sw=max(W*1.36,H*2.5),off=((c.yaw-PI*.42)*.43%1+1)%1;
- for(let i=-1;i<=1;i++)g.drawImage(img,(i-off-.5)*sw+cx,cy-H*.5,sw,H*1.04);
+ const cur=world.closest(),img=art[cur.wing-1],sw=max(W*1.36,H*2.5),off=((c.yaw-PI*.42)*.43%2+2)%2;
+ for(let i=-1;i<=3;i++){
+   const start=(i-off-.5)*sw+cx;
+   if(start>W||start+sw<0)continue;g.save();if(i%2){g.translate(2*start+sw,0);g.scale(-1,1)}
+   g.drawImage(img,start-.4,cy-H*.5,sw+.8,H*1.04);g.restore()
+ }
  g.fillStyle=linear(0,H,'#020a1d99','#101e392f','#04112283');g.fillRect(0,0,W,H);
  const l=max(0,cur.at-5),r=min(world.rooms.length-1,cur.at+5),lo=world.rooms[l].z-4,hi=world.rooms[r].z+4;
  g.fillStyle=linear(cy,H,'#10243a','#19334b','#0a172a','#040f21');poly([[-4.65,lo,0],[4.65,lo,0],[4.65,hi,0],[-4.65,hi,0]],g.fillStyle);
@@ -50,6 +54,43 @@ function drawMeridian(g,W,H,world,focus,art,t){
  for(const side of [-1,1]){
    for(const y of [.21,.32,.45,1.05,1.13,5.1,5.4,5.5,6.05])beam([4.4*side,lo,y],[4.4*side,hi,y],y===1.05||y===5.4?snow:'#cb8e50',y===.32?6:2);
    for(const a of [1.35,1.42,2.66])beam([a*side,lo,6.51],[a*side,hi,6.51],gold,2);
+ }
+ // A signal span links the third threshold to the studio.
+ const crossing=world.by.get('7-2');
+ if(crossing&&hi>=crossing.z+2&&lo<crossing.z+6){
+   const a=crossing.z+1.8,b=crossing.z+6.2,powered=!!world.wins[crossing.key];
+   poly([[-4.3,a,.018],[4.3,a,.018],[4.3,b,.018],[-4.3,b,.018]],'#020918',gold,1.4);
+   if(powered){
+     for(let j=0;j<12;j++){
+       const m=a+(b-a)*j/12,n=a+(b-a)*(j+1)/12;
+       poly([[-3.9,m,.037],[3.9,m,.037],[3.9,n,.037],[-3.9,n,.037]],j%2?'#0b273b':'#103249','#5b9aa1',1.3);
+       for(let side of [-1,1]){
+         beam([side*1.32,m,.044],[side*1.32,n,.044],sea,3);
+         beam([side*3.82,m,.044],[side*3.82,n,.044],gold,4);
+       }
+     }
+     for(let row=0;row<3;row++){
+       const u=a+1.05+row*1.2;
+       for(let side of [-1,1]){
+         beam([side*.61,u-.24,.05],[0,u+.2,.05],sea,3.8);
+         beam([side*.61,u-.32,.05],[0,u+.12,.05],gold,1.6);
+       }
+     }
+   }else{
+     for(let k=-4;k<=4;k++)beam([k-.44,a,.18],[k+.44,a,1.23],'#b38bcb',1.55);
+     for(let y of [.16,1.24])beam([-4.1,a,y],[4.1,a,y],'#f1c7fe',3);
+   }
+   for(let side of [-1,1]){
+     const x=3.92*side;
+     for(let q of [a,b])beam([x,q,0],[x,q,4.45],gold,6);
+     for(let i=0;i<=6;i++)beam([x,a+(b-a)*i/6,.12],[x,i<3?a:b,4.4],powered?sea:'#aa8cb3',1.5);
+     if(powered)beam([x,a,1.1],[x,b,1.1],gold,4);
+     for(let q of [a,b]){
+       const u=p(x,q,4.44);if(u)glow(u[0],u[1],u[2]*.38,powered?sea:'#c59ffb',.64);
+       beam([x,q,4.45],[0,(a+b)/2,5.65],gold,4);
+       beam([x,q,4.33],[0,(a+b)/2,5.5],powered?sea:'#c59ffb',2)
+     }
+   }
  }
  function arch(x,z,r,y,base=0){
    const ps=[[x,z-r,base]];for(let j=0;j<=40;j++){const a=j*PI/40;ps.push([x,z-r*cos(a),y+r*sin(a)]);}
@@ -132,7 +173,24 @@ function drawMeridian(g,W,H,world,focus,art,t){
      }
      poly(ring,null,j===0?snow:color,1.1);
    }
-   crystal(room,4.02,z,centerY+.055*sin(t*1.8),.55,color,open);
+   if(room.wing===7){
+     const spin=open?t*.37:.48;
+     const node=(i,j)=>{const u=spin+TAU*i/3+j*PI*5/6;return [3.99+.49*cos(u),z+.49*sin(u),centerY+(j?1:-1)*.39]};
+     const size=Math.max(.65,Math.min(3,v[2]/143));
+     for(let i=0;i<3;i++){
+       const bottom=node(i,0),top=node(i,1);
+       beam(bottom,top,'#602c22',10*size);beam(bottom,top,gold,7*size);beam(bottom,top,snow,2*size);
+       for(const [a,b] of [[bottom,node(i+1,0)],[top,node(i+1,1)],[bottom,node(i-1,1)]]){
+         beam(a,b,color+'3b',7*size);beam(a,b,color,1.85*size)
+       }
+     }
+     for(let j=0;j<2;j++)for(let i=0;i<3;i++){
+       const a=p(...node(i,j));if(!a)continue;
+       const u=a[0],w=a[1],q=8*size,light=open?['#ffbd5f','#71e5ff','#deacff'][i]:color;
+       glow(u,w,4*q,light,.65);draw([[u,w-q*1.22],[u+q,w],[u,w+q*1.22],[u-q,w],[u,w-q*1.22]],light,snow,1.4);
+       draw([[u,w-q],[u+q*.6,w],[u,w+q]],'#ffffff95')
+     }
+   }else crystal(room,4.02,z,centerY+.055*sin(t*1.8),.55,color,open);
    if(v[2]<259&&(room===focus||v[2]>93)){
     const [U,V,F]=v;
     g.fillStyle='#061227df';g.fillRect(U-F*1.82,V-F*1.55,3.64*F,.77*F);

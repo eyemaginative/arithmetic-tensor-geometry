@@ -6,7 +6,7 @@
  let target=world.bookmark,inside=null,native=null,paused=false,ready=false,walking=false,quiet=false,menu=false,drag=null,justWon=false;
  const pins={};let incoming=null;let ticket=0,last=0,art=[],t=0,arrowLock=false,playing='',startTime=0;
  let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const tracks=['04_Cross_Current','05_Umbra','06_Relay_Drive','Heliac','Switchback','Parallax'];
+ const tracks=['04_Cross_Current','05_Umbra','06_Relay_Drive','Heliac','Switchback','Parallax','Parallax'];
  const pad=n=>String(n).padStart(2,'0'),set=(id,msg)=>{$(id).textContent=msg;};
  const active=()=>!inside&&!menu&&!document.hidden&&!paused;
  const startRadio=()=>{
@@ -28,6 +28,7 @@
  };
  function point(r,warp=false,lock=false){
    target=r;arrowLock=lock;
+   if(warp&&!world.allowed(r))return;
    if(warp){clear();world.place(r);sync();}else if(lock){world.face(r);sync();}
    set('position','WING '+pad(r.wing)+'   /   '+r.title.toUpperCase()+'     ·     '+r.list.toUpperCase()+'  '+pad(r.id+1));
    set('title',r.name);set('info',gateText(r));$('go').innerHTML=(world.allowed(r)?'Walk in':'Find part')+' <kbd>Enter</kbd>';
@@ -52,7 +53,9 @@
    set('chip',prev?prev.part+' installed   ·   '+world.wins[prev.key]:r.list==='Studio'?'Free experimentation':'Meridian   /   '+r.title);
    $('out').innerHTML='Gallery <kbd>Y</kbd>';
    $('badge').hidden=false;set('badge','Entering '+r.name+'…');
-   bay.src='Bay'+r.wing+'.html#bay-'+r.id+'-'+ticket+'-'+Number(quiet);startTime=performance.now();
+   const slug=r.key==='7-3'?'Loft':'Bay'+r.wing;
+   const cargo=r.wing===7&&r.id>0?'~'+encodeURIComponent(world.wins['7-0']||''):'';
+   bay.src=slug+'.html#bay-'+r.id+'-'+ticket+'-'+Number(quiet)+cargo;startTime=performance.now();
  }
  function reading(msg){
    if(!inside||!incoming||menu||!msg)return;
@@ -82,8 +85,10 @@
    disconnect();
    if(won){
      const r=world.next(old);p.x=.3;p.z=old.z+.38;p.pitch=.01;
+     if(old.key==='7-2'){p.x=-1.62;p.z=old.z-2.5}
      point(r,false,true);
-     set('info','Recovered '+old.part+'   ·   Hold W for '+r.name+'.');
+     if(old.key==='7-2'){p.pitch=-.185;sync()}
+     set('info',old.key==='7-2'?'Tensegrity seal installed. Hold W to cross the span into Basis Loft.':'Recovered '+old.part+'   ·   Hold W for '+r.name+'.');
    }else point(old,true);
  }
  function jump(r){
@@ -98,7 +103,7 @@
    for(const r of list){
      const b=document.createElement('button'),note=document.createElement('small'),taken=world.wins[r.key];
      b.textContent=pad(r.id+1)+'   '+r.name+'  ';
-     note.textContent=taken?'✓ '+r.part:!world.allowed(r)?'Needs '+world.by.get(r.need).part:r.list==='Studio'?'Free play':r.list+'   ·   Open';
+     note.textContent=r.key==='7-3'?(world.allowed(r)?'Balance the Prism · B inside':'Balance the Prism · Needs seal'):taken?'✓ '+r.part:!world.allowed(r)?'Needs '+world.by.get(r.need).part:r.list==='Studio'?'Free play':r.list+'   ·   Open';
      b.className=!world.allowed(r)?'sealed':taken?'done':'';
      b.appendChild(note);b.onclick=()=>jump(r);$('rooms').appendChild(b);
    }
@@ -124,7 +129,9 @@
    if(d.kind==='ready'){$('badge').hidden=true;if(!menu)bay.contentWindow.focus();}
    if(d.kind==='read')reading(d.charge);
    if(d.kind==='mute'){quiet=d.charge==='1';quietUI();}
-   if(d.kind==='cleared'&&!justWon&&world.award(inside,d.charge)){
+   if(d.kind==='cleared'&&!justWon){
+     const payload=inside.wing===7?Gate.receipt(inside.id,d.proof,world.wins['7-0']):d.charge;
+     if(!payload||!world.award(inside,payload))return;
      justWon=true;photo();set('chip','Recovered '+inside.part+'    /    '+world.wins[inside.key]);
      $('out').innerHTML='Walk onward <kbd>Y</kbd>';
    }
@@ -175,7 +182,8 @@
    ['Three-way relay','Find the three white nodes on the inner triangle. Isolate one in your mind. The capacities of the two links crossing that cut limit what can reach it.'],
    ['Conjugate stars','Each tip has a partner directly opposite it. A half-turn can swap the two colors. What stays the same when you exchange the two conjugate readings?'],
    ['Nine branches','Follow one of three branches to its three tips. Each residue modulo 3 has three lifts modulo 9. An extra equation can rule some of them out.'],
-   ['The three receivers','Find the ring with eight marks and the one with nine. They measure remainders. The third ring represents the ordinary real value of the same signal.']
+   ['The three receivers','Find the ring with eight marks and the one with nine. They measure remainders. The third ring represents the ordinary real value of the same signal.'],
+   ['The suspended prism','Find three brass struts. None touches another. Two triangles and three crossing ties connect their six tips. Rotate it until the upper triangle seems to float.']
  ];
  const overlay=$('study'),inspect=$('observe'),spinButton=$('study-spin');
  let studyTarget=null,spin=false,angle=0,tilt=0,dragStudy=null,priorFocus=null;
@@ -272,23 +280,25 @@
    if(r&&(forward||side||walking)){enter(r);return;}
    if(!arrowLock&&target!==world.closest())point(world.closest());
    if(arrowLock&&world.closest()===target&&!walking)arrowLock=false;
+   if(target.key==='7-2'&&!world.wins['7-2']&&p.z>=target.z+1.52)
+     set('info','Bridge retracted. Face the third arch with F and restore the Tensegrity seal.');
    if(!reduced)t+=dt;
    if(!native&&(now-tick>29||forward||rot||side||drag)){
      tick=now;drawMeridian(g,glass.width,glass.height,world,target,art,t);
    }
  }
  try{
-   const initial=location.hash.match(/^#([1-6])$/);
-   if(initial)point(world.groups[+initial[1]-1][0],true);
+   const initial=location.hash.match(/^#([1-7])$/);
    if(!window.startMeridianUnity&&!$('observe').hidden)throw Error('Missing Unity startup script');
+   if(initial)point(world.groups[+initial[1]-1][0],true);
    if(window.startMeridianUnity){
      $('unity').hidden=false;
      window.meridianPose=(x,z,yaw,pitch)=>{if(active()&&ready&&!studyMode)Object.assign(p,{x,z,yaw,pitch});};
      native=await window.startMeridianUnity($('unity'),s=>set('badge',s));
      send('Layout',world.rooms.map(r=>r.wing).join(''));sync();photo();send('Motion',reduced?'0':'1');
    }else{
-     art=await Promise.all(['FirstLight','Eclipse','Aurelia','Binary','Orbit','Meridian'].map(async (a,i)=>{
-      const pic=new Image();pic.src=["../shared-index-workshop/FirstLight.png", "../eclipse-gantry/Eclipse.png", "../relay-foundry/Aurelia.png", "../twin-observatories/Binary.png", "../branching-lift/Orbit.png", "../three-receivers/Meridian.png"][i];
+     art=await Promise.all(['FirstLight','Eclipse','Aurelia','Binary','Orbit','Meridian','DeepField'].map(async (a,i)=>{
+      const pic=new Image();pic.src=["../shared-index-workshop/FirstLight.png", "../eclipse-gantry/Eclipse.png", "../relay-foundry/Aurelia.png", "../twin-observatories/Binary.png", "../branching-lift/Orbit.png", "../three-receivers/Meridian.png", "../shared-index-workshop/DeepField.png"][i];
       await pic.decode();return pic;
      }));
      await document.fonts.ready;
