@@ -6,7 +6,7 @@
  let target=world.bookmark,inside=null,native=null,paused=false,ready=false,walking=false,quiet=false,menu=false,drag=null,justWon=false;
  const pins={};let incoming=null;let ticket=0,last=0,art=[],t=0,arrowLock=false,playing='',startTime=0;
  let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const tracks=['04_Cross_Current','05_Umbra','06_Relay_Drive','Heliac','Switchback','Parallax','Parallax'];
+ const tracks=['04_Cross_Current','05_Umbra','06_Relay_Drive','Heliac','Switchback','Parallax','Parallax','Flywheel'];
  const pad=n=>String(n).padStart(2,'0'),set=(id,msg)=>{$(id).textContent=msg;};
  const active=()=>!inside&&!menu&&!document.hidden&&!paused;
  const startRadio=()=>{
@@ -54,7 +54,7 @@
    $('out').innerHTML='Gallery <kbd>Y</kbd>';
    $('badge').hidden=false;set('badge','Entering '+r.name+'…');
    const slug=r.key==='7-3'?'Loft':'Bay'+r.wing;
-   const cargo=r.wing===7&&r.id>0?'~'+encodeURIComponent(world.wins['7-0']||''):'';
+   const cargo=r.wing===8&&r.need?'~'+encodeURIComponent(world.wins[r.need]||''):r.wing===7&&r.id>0?'~'+encodeURIComponent(world.wins['7-0']||''):'';
    bay.src=slug+'.html#bay-'+r.id+'-'+ticket+'-'+Number(quiet)+cargo;startTime=performance.now();
  }
  function reading(msg){
@@ -130,7 +130,7 @@
    if(d.kind==='read')reading(d.charge);
    if(d.kind==='mute'){quiet=d.charge==='1';quietUI();}
    if(d.kind==='cleared'&&!justWon){
-     const payload=inside.wing===7?Gate.receipt(inside.id,d.proof,world.wins['7-0']):d.charge;
+     const payload=inside.wing===8?Repair.receipt(inside.id,d.proof):inside.wing===7?Gate.receipt(inside.id,d.proof,world.wins['7-0']):d.charge;
      if(!payload||!world.award(inside,payload))return;
      justWon=true;photo();set('chip','Recovered '+inside.part+'    /    '+world.wins[inside.key]);
      $('out').innerHTML='Walk onward <kbd>Y</kbd>';
@@ -183,7 +183,8 @@
    ['Conjugate stars','Each tip has a partner directly opposite it. A half-turn can swap the two colors. What stays the same when you exchange the two conjugate readings?'],
    ['Nine branches','Follow one of three branches to its three tips. Each residue modulo 3 has three lifts modulo 9. An extra equation can rule some of them out.'],
    ['The three receivers','Find the ring with eight marks and the one with nine. They measure remainders. The third ring represents the ordinary real value of the same signal.'],
-   ['The suspended prism','Find three brass struts. None touches another. Two triangles and three crossing ties connect their six tips. Rotate it until the upper triangle seems to float.']
+   ['The suspended prism','Find three brass struts. None touches another. Two triangles and three crossing ties connect their six tips. Rotate it until the upper triangle seems to float.'],
+   ['The index wheel','Follow the eighteen teeth. Nine are set with blue jewels. When does a single broken tooth return to its seat?']
  ];
  const overlay=$('study'),inspect=$('observe'),spinButton=$('study-spin');
  let studyTarget=null,spin=false,angle=0,tilt=0,dragStudy=null,priorFocus=null;
@@ -288,17 +289,28 @@
    }
  }
  try{
-   const initial=location.hash.match(/^#([1-7])$/);
+   const initial=location.hash.match(/^#([1-8])$/);
+   // A shared wing selects its first door. Keep every earned item in the same save.
+   const entry=Number(initial?.[1] || document.documentElement?.dataset?.wing || 0);
+   const slug=({7:'tensegrity',8:'repair-bay'})[entry];
+   const fallback=$('lighter')?.querySelector?.('a');
+   if(entry && world.groups[entry-1]){
+     if(fallback)fallback.href=$('observe').hidden ? (slug ? slug+'/' : './#'+entry) : 'gallery.html#'+entry;
+     if(initial && slug && !$('observe').hidden && document.baseURI && window.history?.replaceState){
+       // Keep the Unity shell in place. The explicit base keeps all asset URLs stable.
+       try{window.history.replaceState(window.history.state,'',new URL(slug+'/'+location.search,document.baseURI).href)}catch{}
+     }
+     point(world.groups[entry-1][0],true);
+   }
    if(!window.startMeridianUnity&&!$('observe').hidden)throw Error('Missing Unity startup script');
-   if(initial)point(world.groups[+initial[1]-1][0],true);
    if(window.startMeridianUnity){
      $('unity').hidden=false;
      window.meridianPose=(x,z,yaw,pitch)=>{if(active()&&ready&&!studyMode)Object.assign(p,{x,z,yaw,pitch});};
      native=await window.startMeridianUnity($('unity'),s=>set('badge',s));
      send('Layout',world.rooms.map(r=>r.wing).join(''));sync();photo();send('Motion',reduced?'0':'1');
    }else{
-     art=await Promise.all(['FirstLight','Eclipse','Aurelia','Binary','Orbit','Meridian','DeepField'].map(async (a,i)=>{
-      const pic=new Image();pic.src=["../shared-index-workshop/FirstLight.png", "../eclipse-gantry/Eclipse.png", "../relay-foundry/Aurelia.png", "../twin-observatories/Binary.png", "../branching-lift/Orbit.png", "../three-receivers/Meridian.png", "../shared-index-workshop/DeepField.png"][i];
+     art=await Promise.all(['FirstLight','Eclipse','Aurelia','Binary','Orbit','Meridian','DeepField','Helix'].map(async (a,i)=>{
+      const pic=new Image();pic.src=["../shared-index-workshop/FirstLight.png", "../eclipse-gantry/Eclipse.png", "../relay-foundry/Aurelia.png", "../twin-observatories/Binary.png", "../branching-lift/Orbit.png", "../three-receivers/Meridian.png", "../shared-index-workshop/DeepField.png", "Helix.png"][i];
       await pic.decode();return pic;
      }));
      await document.fonts.ready;

@@ -139,5 +139,8 @@ const Wings=[
 ,{
  n:7,title:'Tensegrity',names:['Crossed Signals','The Seventh Gate','The Suspended Crossing','Basis Loft'],
  main:3,extra:0,role:'Optical bench',hue:'#74f5db'
+},{
+ n:8,title:'Repair Bay',names:['The Missing Tooth','Hairline Fracture','The Inverter','Echo Brake','Black Start','Spin Lab'],
+ main:5,extra:0,role:'Repair kit',hue:'#85daff'
 }];
 if(typeof module!=='undefined')module.exports=Wings;

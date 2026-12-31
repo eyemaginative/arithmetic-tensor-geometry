@@ -190,6 +190,25 @@ function drawMeridian(g,W,H,world,focus,art,t){
        glow(u,w,4*q,light,.65);draw([[u,w-q*1.22],[u+q,w],[u,w+q*1.22],[u-q,w],[u,w-q*1.22]],light,snow,1.4);
        draw([[u,w-q],[u+q*.6,w],[u,w+q]],'#ffffff95')
      }
+   }else if(room.wing===8){
+     const spin=open?t*.23:0,skew=.24+.16*sin(spin);
+     const node=(u,r)=>[4.02+skew*r*cos(u),z+r*cos(u),centerY+r*sin(u)];
+     const size=Math.max(.5,Math.min(2.7,v[2]/144));
+     for(let i=0;i<18;i++){
+       const a=i*TAU/18+spin;
+       const q=[node(a-.18,.46),node(a-.105,.46),node(a-.084,.57),node(a+.084,.57),node(a+.105,.46),node(a+.18,.46),node(a+.18,.405),node(a-.18,.405)];
+       poly(q,open?(i%3?'#bf8047':'#f9c879'):'#53496a',open?gold:color,size);
+       beam(node(a,.158),node(a+.3,.42),open?gold:color,1.8*size);
+       if(i%2===0){
+         const s=p(...node(a,.514));
+         if(s){let [u,v]=s,b=4*size;
+          glow(u,v,b*4,color,.6);
+          draw([[u-b,v],[u,v-b],[u+b,v],[u,v+b],[u-b,v]],color,snow,.85);}
+       }
+       const next=a+TAU/18;
+       for(let r of [.154,.34,.63])beam(node(a,r),node(next,r),r===.154?snow:color,size*1.22);
+     }
+     crystal(room,3.98,z,centerY,.15,color,open);
    }else crystal(room,4.02,z,centerY+.055*sin(t*1.8),.55,color,open);
    if(v[2]<259&&(room===focus||v[2]>93)){
     const [U,V,F]=v;

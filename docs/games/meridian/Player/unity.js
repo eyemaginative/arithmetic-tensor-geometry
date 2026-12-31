@@ -1,12 +1,13 @@
-/* ATG Meridian Unity Web • R7. All resources are relative to this gallery. */
+/* ATG Meridian Unity Web • R8. All resources are relative to this gallery. */
 window.startMeridianUnity = async function(canvas, report) {
   'use strict';
   const offer=document.getElementById('lighter');
   if(typeof createUnityInstance!=='function')throw Error('Unity loader unavailable.');
+  const resource=path=>document.baseURI ? new URL(path,document.baseURI).href : path;
   const config={
-    dataUrl:'Build/Web.data?v=r7', frameworkUrl:'Build/Web.framework.js?v=r7', codeUrl:'Build/Web.wasm?v=r7',
-    streamingAssetsUrl:'StreamingAssets', companyName:'ATG', productName:'Meridian Orbital Observatory',
-    productVersion:'R7', devicePixelRatio:Math.min(window.devicePixelRatio||1,1.6)
+    dataUrl:resource('Build/Web.data?v=r8'), frameworkUrl:resource('Build/Web.framework.js?v=r8'), codeUrl:resource('Build/Web.wasm?v=r8'),
+    streamingAssetsUrl:resource('StreamingAssets'), companyName:'ATG', productName:'Meridian Orbital Observatory',
+    productVersion:'R8', devicePixelRatio:Math.min(window.devicePixelRatio||1,1.6)
   };
   const receive=window.meridianPose;
   if(typeof receive!=='function')throw Error('Camera unavailable.');
@@ -30,8 +31,8 @@ window.startMeridianUnity = async function(canvas, report) {
     badge.textContent='The 3D gallery is taking longer than expected. You can switch to the 2D gallery below.';
   },30000);
   return {SendMessage(object,method,value){
-    if(method==='Layout'&&!/^[1-7]{87}$/.test(value))throw Error('Unexpected station map.');
+    if(method==='Layout'&&!/^[1-8]{93}$/.test(value))throw Error('Unexpected station map.');
     instance.SendMessage(object,method,value);
-    if(method==='Lights'&&/^[0-2]{87}$/.test(value))linked=true;
+    if(method==='Lights'&&/^[0-2]{93}$/.test(value))linked=true;
   }};
 };

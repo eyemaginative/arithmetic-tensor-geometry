@@ -1,8 +1,8 @@
-ATG — The Laboratory | Meridian Orbital Observatory | R7 · Tensegrity
+ATG — The Laboratory | Meridian Orbital Observatory | R8 · Repair Bay
 
-The Unity Web player renders the 3D gallery, its walkable architecture, camera and seven geometric instruments. The browser handles the puzzle rooms, music and local route progress. A separate 2D gallery uses the same station map and room code. Unity is a product of Unity Technologies. The Unity runtime and third-party components remain subject to their respective terms.
+The Unity Web player renders the 3D gallery, its walkable architecture, camera and eight geometric instruments. The browser handles the puzzle rooms, music and local route progress. A separate 2D gallery uses the same station map and room code. Unity is a product of Unity Technologies. The Unity runtime and third-party components remain subject to their respective terms.
 
-The first eight lessons of the ATG Mathematical Learning Library inspired the room mechanics. Each wing retains its course notices. The gallery adds linked rooms, movement, equipment, geometric instruments, inspection and musical transitions. The six-seal preview is an offscreen render of the 3D geometry. The sky paintings were generated for ATG. The twelve recordings are original ATG music. Each wing's credits give details.
+The first nine lessons of the ATG Mathematical Learning Library inspired the room mechanics. Each wing retains its course notices. The gallery adds linked rooms, movement, equipment, geometric instruments, inspection and musical transitions. The six-seal preview is an offscreen render of the 3D geometry. The sky paintings were generated for ATG. The twelve recordings are original ATG music. Each wing's credits give details.
 
 https://eyemaginative.github.io/arithmetic-tensor-geometry/games/shared-index-workshop/credits.txt
 https://eyemaginative.github.io/arithmetic-tensor-geometry/games/eclipse-gantry/credits.txt
@@ -329,3 +329,5 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 Wing 7 adds the suspended prism, a walking bridge and four rooms. Its column tests and reversible maps use arithmetic modulo a prime from ATG-08. The prism experiment uses an idealized static model. The instrument scene in crossing.jpg is a game capture. This is an educational game with fictional energy units.
+
+Wing 8 adds five repairs and Spin Lab. Its original course calculations come from ATG-07 and ATG-09. The index wheel and repair-bay.jpg show The Missing Tooth. Flywheel is the Pulse soundtrack. Math.ttf is DejaVu Sans. See DejaVu-copyright.txt for the font notice.
