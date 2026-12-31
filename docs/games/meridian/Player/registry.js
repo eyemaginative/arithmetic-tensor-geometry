@@ -148,5 +148,8 @@ const Wings=[
 },{
  n:10,title:'Deep Sky Probe',names:['Missing Lines','Faint Return','Phase Thief','Quiet Meridian','False Minimum','Order of Silence','Echo Atlas'],
  main:6,extra:0,role:'Survey tool',hue:'#a9b6ff'
+},{
+ n:11,title:'Recovery Array',names:['Ghost Channel','Mirror Hull','Safe Margin','The Spare Dish','Double Count','Reverse Feed','Array Lab'],
+ main:6,extra:0,role:'Recovery tool',hue:'#89f9d9'
 }];
 if(typeof module!=='undefined')module.exports=Wings;

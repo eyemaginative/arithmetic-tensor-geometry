@@ -15,11 +15,11 @@ const Optics=(()=>{
   for(let j=Math.max(0,near-lim);j<=Math.min(world.rooms.length-1,near+lim);j++){
    const r=world.rooms[j],z=r.z;
    for(const machine of [false,true]){
-    if(machine&&r.key==='7-2')continue;
-    const q=machine?project(pose,3.79,1.86,z+3.13,width,height,lens,native):project(pose,native?3.64:4.02,native?2.03:2.22,z,width,height,lens,native);
+
+    const q=machine?project(pose,3.76,1.86,z+(r.key==='7-2'?-3.035:3.035),width,height,lens,native):project(pose,native?3.64:4.02,native?2.03:2.22,z,width,height,lens,native);
     if(!q||q[0]<0||q[0]>width||q[1]<0||q[1]>height)continue;
     const [x,y,k]=q;
-    const dist=Math.hypot((mx-x)/Math.max(10,k*(machine?.42:.83)),(my-y)/Math.max(10,k*(machine?.77:.85)));
+    const dist=Math.hypot((mx-x)/Math.max(10,k*(machine?.485:.83)),(my-y)/Math.max(10,k*(machine?.86:.85)));
     if(dist<1)hits.push({r,machine,dist});
    }
   }

@@ -2,11 +2,11 @@
 'use strict';
 const Prints=(()=>{
  const tau=2*Math.PI,{sin,cos}=Math;
- const ramps=[null,['#5cfff0','#79b9ff'],['#ffbb5e','#ffe0a4'],['#ff816c','#a2eafa'],['#66e6ff','#ffad4d'],['#db92ff','#65effd'],['#6ffdd1','#cf9afe'],['#67e7f7','#ffa951'],['#6cbfff','#ffb65a'],['#fc9855','#77fbea'],['#83eaff','#ffa06b']];
- const family=['','Shared diagonals','Shadow prism','Relay lattice','Conjugate orbits','Branch fan','Triple measure','Tension prism','Index wheel','Product circuit','Deep sky survey'];
- const rareSet=new Set('1-3 2-5 3-3 3-7 3-14 3-20 4-2 4-4 4-9 4-12 5-6 5-11 5-14 6-6 6-10 6-14 7-2 7-3 8-1 8-4 9-3 9-5 9-6 10-4 10-5 10-6'.split(' '));
+ const ramps=[null,['#5cfff0','#79b9ff'],['#ffbb5e','#ffe0a4'],['#ff816c','#a2eafa'],['#66e6ff','#ffad4d'],['#db92ff','#65effd'],['#6ffdd1','#cf9afe'],['#67e7f7','#ffa951'],['#6cbfff','#ffb65a'],['#fc9855','#77fbea'],['#83eaff','#ffa06b'],['#71ffe1','#f691d8']];
+ const family=['','Shared diagonals','Shadow prism','Relay lattice','Conjugate orbits','Branch fan','Triple measure','Tension prism','Index wheel','Product circuit','Deep sky survey','Recovery array'];
+ const rareSet=new Set('1-3 2-5 3-3 3-7 3-14 3-20 4-2 4-4 4-9 4-12 5-6 5-11 5-14 6-6 6-10 6-14 7-2 7-3 8-1 8-4 9-3 9-5 9-6 10-4 10-5 10-6 11-3 11-5 11-6'.split(' '));
  function catalog(world){
-   return world.groups.flat().filter(r=>r.list!=='Studio'||r.key==='7-3'||r.key==='9-6'||r.key==='10-6').map((r,i)=>({...r,edition:i+1,rare:rareSet.has(r.key),name:r.key==='7-3'?'Balance the Prism':r.name,kind:r.key==='9-6'?'Spherical octant':family[r.wing]}))
+   return world.groups.flat().filter(r=>r.list!=='Studio'||r.key==='7-3'||r.key==='9-6'||r.key==='10-6'||r.key==='11-6').map((r,i)=>({...r,edition:i+1,rare:rareSet.has(r.key),name:r.key==='7-3'?'Balance the Prism':r.name,kind:r.key==='9-6'?'Spherical octant':family[r.wing]}))
  }
  function geometry(w,k){
   const V=[],E=[],F=[],put=(x,y,z=0,sz=.049,c=0)=>V.push([x,y,z,sz,c])-1;
@@ -76,6 +76,31 @@ const Prints=(()=>{
    });
    if(k===1){let a=put(-.51,-.83,.24,.03);for(let [x,y] of [[-.08,-.39],[-.24,-.13],[.18,.14],[.04,.34],[.44,.77]]){let b=put(x,y,.24,.03);edge(a,b,0,2.5);a=b}}
    loop(band(8,.25,.14,0,.035),0,1.4);
+  }else if(w===11){
+    // The design evolves from crossed filters to a reconstruction grid.
+    const rim=band(48,.87,0,-.12,0);loop(rim,2,1.2);
+    const antenna=(n,z,t,sz=1)=>{
+     const r=band(n,.78*sz,z,t,.044),m=band(n,.45*sz,z-.24,t,.026,1);
+     loop(r,0,1.65);loop(m,2,1.25);
+     r.forEach((e,i)=>{edge(e,m[i],2,1.85);edge(m[i],star,1,1.25);edge(m[i],r[(i+1)%n],0,.85)})
+    };
+    if(k===-1){antenna(6,.2,.1);loop(band(6,.54,-.3,.63,.04,1),1,1.7)}
+    if(k===0){antenna(5,.27,-.35);loop(band(3,.61,-.46,-.73,.084,1),1,3);edge(rim[0],rim[24],0,2.2)}
+    if(k===1){for(let s of [-1,1]){const a=band(4,.73,.29*s,.38*s,.075,s>0?1:0);loop(a,s>0?1:0,2);a.forEach(j=>edge(star,j,2,1.9))}}
+    if(k===2){for(let i=0;i<4;i++){let a=band(3,.84-.14*i,-.41+i*.26,.35*i,.061,i%2);loop(a,i%2,2.2);a.forEach(j=>edge(star,j,2,1.4))}}
+    if(k===3){antenna(6,.31,0);antenna(4,-.3,.76,.85)}
+    if(k>=4){
+      const n=k===4?4:k===5?5:6,grid=[];
+      for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+        const a=x/(n-1)-.5,b=y/(n-1)-.5,u=k===5?(y%2?1:-1):1;
+        const j=put(1.24*a*u,1.24*b,(a*a+b*b)*1.28-.27,.042,(x+y)%2);
+        if(x)edge(j,grid.at(-1),0,1.51);
+        if(y)edge(j,grid.at(-n),1,1.51);
+        if(x===y||x+y===n-1)edge(j,rim[Math.round((Math.atan2(b,a)/tau+1)*48)%48],2,1.55);
+        grid.push(j)
+      }
+      if(k===6)loop(band(8,.76,-.36,.37,.064,0),2,2.3)
+    }
   }else if(w===10){
     function curve(n,pt,color,sz=1.5){
      let prev=null;for(let i=0;i<n;i++){let p=put(...pt(i));if(i)edge(prev,p,color,sz);prev=p}
@@ -132,7 +157,7 @@ const Prints=(()=>{
   return {V,E,F}
  }
  const cache=new Map();
- const seal=r=>r.wing===10?{...r,sealed:true,key:'10-seal'}:r;
+ const seal=r=>r.wing>=10?{...r,sealed:true,key:r.wing+'-seal'}:r;
  function solid(c,room,x,y,r,yaw=0,pitch=0){
    let model=cache.get(room.key);if(!model)cache.set(room.key,model=geometry(room.wing,room.sealed?-1:room.id));
    const [m,n]=ramps[room.wing],pal=[m,n,'#edb768'],{V,E,F}=model;

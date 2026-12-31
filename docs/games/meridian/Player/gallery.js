@@ -118,25 +118,26 @@ function drawMeridian(g,W,H,world,focus,art,t,lens=1){
  }
  const all=world.rooms.slice(l,r+1).sort((a,b)=>abs(c.z-b.z)-abs(c.z-a.z));
  for(const room of all){
-   const z=room.z,open=world.allowed(room),lit=world.wins[room.key],selected=focus===room;
+   const z=room.z,open=world.allowed(room),lit=world.collected?.has(room.key)||world.wins[room.key],selected=focus===room;
    const color=lit?sea:open?room.hue:'#ac9aba',v=p(4.15,z,2.32);
- // A physical press sits between the doorway trim and the next rib.
- if(room.key!=='7-2'){
-  const at=z+3.13,Q=p(3.79,at,1.86);
-  if(Q&&Q[2]<1180){
-   const inset=(x,width,a,b,fill,line,thick=1)=>poly([[x,at-width,a],[x,at+width,a],[x,at+width,b],[x,at-width,b]],fill,line,thick);
-   inset(3.94,.28,.03,1.44,'#111c30',gold,1.2);
-   inset(3.87,.45,1.03,2.66,'#30253c',gold,2.4);
-   inset(3.84,.394,1.13,2.56,'#071629','#8be8ed',1);
-   inset(3.795,.23,1.55,2.23,'#113351',gold,1.2);
-   const v=1.88+.065*sin(t*1.51);
-   crystal(room,3.77,at,v,.24,'#7ef6f1',true);
-   for(const y of [1.27,2.42])beam([3.76,at-.3,y],[3.76,at+.3,y],sea,1.4);
-   stamp('ATG',p(3.75,at,2.34),.11,gold,'Mono',.72);
-   stamp('ART',p(3.75,at,1.42),.112,sea,'Mono',.72);
-   glow(...Q.slice(0,2),Q[2]*.65,'#63eaff',.23);
-  }
- }
+   const at=z+(room.key==='7-2'?-3.035:3.035);
+   const face=(x,z,y,w,h,tex)=>{
+     const a=p(x,z+w/2,y),b=p(x,z-w/2,y);
+     if(!a||!b||b[0]-a[0]<1||b[0]<0||a[0]>W)return;
+     const img=tex();if(!img)return;
+     // For a vertical wall both the height and the texture coordinate
+     // interpolate in inverse depth. Narrow strips follow the projection.
+     const N=min(104,max(1,Math.ceil(min((b[0]-a[0])/5,abs(a[2]-b[2])*h*1.8))));
+     g.save();g.imageSmoothingEnabled=true;g.imageSmoothingQuality="medium";
+     g.transform(1,(eye-y)*(b[2]-a[2])/(b[0]-a[0]),0,1,a[0],cy+(eye-y)*a[2]);
+     for(let i=0;i<N;i++){
+       const u=i/N,v=(i+1)/N,s=q=>q*b[2]/((1-q)*a[2]+q*b[2]),l0=s(u),r0=s(v);
+       const m=(u+v)*.5,hh=(a[2]*(1-m)+b[2]*m)*h,ll=a[0]+u*(b[0]-a[0]);
+       g.drawImage(img,l0*img.width,0,(r0-l0)*img.width,img.height,ll-a[0],-hh/2,(b[0]-a[0])/N+.46,hh)
+     }
+     g.restore()
+   };
+   poly([[3.96,at-.27,0],[3.96,at+.27,0],[3.96,at+.27,1.45],[3.96,at-.27,1.45]],'#102235',gold,1.3);
    // Curved structural ribs between the observation windows.
    for(const dz of [-4,4]){
     const zz=z+dz;
@@ -195,7 +196,7 @@ function drawMeridian(g,W,H,world,focus,art,t,lens=1){
      const q=p(4.02,z,centerY);
      if(q&&q[2]<1300){
        g.save();if(!open)g.globalAlpha=.58;
-       Prints.solid(g,room.wing===10&&!lit?Prints.seal(room):room,q[0],q[1],q[2]*.74,(open?t*.16:0)+.15,-.33);g.restore()
+       Prints.solid(g,room.wing>=10&&!world.collected?.has(room.key)?Prints.seal(room):room,q[0],q[1],q[2]*.74,(open?t*.16:0)+.15,-.33);g.restore()
      }
    }else if(room.wing===7){
      const spin=open?t*.37:.48;
@@ -234,13 +235,9 @@ function drawMeridian(g,W,H,world,focus,art,t,lens=1){
      }
      crystal(room,3.98,z,centerY,.15,color,open);
    }else crystal(room,4.02,z,centerY+.055*sin(t*1.8),.55,color,open);
-   if(v[2]<259&&(room===focus||v[2]>93)){
-    const [U,V,F]=v;
-    g.fillStyle='#061227df';g.fillRect(U-F*1.82,V-F*1.55,3.64*F,.77*F);
-    stamp('R'+room.wing+'   /   '+String(room.id+1).padStart(2,'0')+'     ·     '+(lit?'RESTORED':open?'ONLINE':'SEALED'),p(4.12,z,3.65),.134,color);
-    stamp(room.name,p(4.12,z,3.36),.307,snow,'Title',3.34);
-    stamp(open?'·     ENTER     ·':'·     LOCKED     ·',p(4.11,z,.9),.142,color);
-   }
+   face(3.76,at,1.86,.96,1.70,()=>Plaques.image(world,room,lit?'owned':'blank'));
+   face(3.94,z,3.70,3.62,.815,()=>Plaques.image(world,room,'door'));
+   face(3.93,z,3.185,1.62,.226,()=>Plaques.image(world,room,lit?'restored':open?'online':'sealed'));
    const b=p(3.55,z,.09);if(b)glow(b[0],b[1],b[2]*1.25,color,.28,.28);
  }
  // Gold chevrons lead to the selected chamber without giving away a puzzle.

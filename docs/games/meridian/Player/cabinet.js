@@ -2,7 +2,7 @@
 function Cabinet(book,world,close){
  const $=id=>document.getElementById(id),all=Prints.catalog(world),lookup=new Map(all.map(r=>[r.key,r]));
  const panel=$('vault'),body=$('cabBody'),p=book.current();
- let pick=book.list().at(-1)||'10-0',model=false,notice='',timer,filter='earned';
+ let pick=book.list().at(-1)||'11-0',model=false,notice='',timer,filter='earned';
  const make=(el,tag,text,cls)=>{let a=document.createElement(tag);if(text)a.textContent=text;if(cls)a.className=cls;el.appendChild(a);return a};
  const row=el=>make(el,'div','','cab-buttons');
  const note=(el,t)=>make(el,'p',t,'caption');
@@ -109,7 +109,7 @@ function Cabinet(book,world,close){
    const right=make(grid,'div'),rare=cur.rare;
    make(right,'small','R'+cur.wing+'   /   '+cur.title.toUpperCase()+'    ·    '+(rare?'RARE':'COMMON')).style.color=rare?'#ffd996':'#74ffe7';
    make(right,'h3',cur.name);
-   note(right,!own&&cur.wing===10?'The prime rings mark an unrecorded observation. Complete the experiment to reveal its geometric print.':cur.key==='9-6'?'Three quarter circles bound a spherical triangle. The highlighted arc at each corner takes you to the next axis.':cur.wing===10?['The 2, 5 and 11 rings carry powers of the primes that your lenses admitted.','The twin rails enclose the tail of the inverse-square series. Their separation shrinks with exposure.','A comb of eight pulses runs in two groups of four. Find the tooth displaced by the interference.','The curved trace connects neighboring samples in the complex plane.','Two depths report different grid minima. Compare where the two lines dip.','Two color paths combine. The triangles and squares record the two powers that survived.','The seventeen meridians mark the real coordinates of your survey.'][cur.id]:captions[cur.wing]);
+   note(right,cur.wing===11?(!own?'The array is waiting for an observation. Finish the experiment to reveal its print.':['Two missing prime bands identify a shared multiple. The horizontal rail carries the surviving signal.','Reflected square frames mark the pair of conjugate readings. Their product sets the gain.','The nested triangles mark successive powers of three. A deeper correction leaves the first nonzero digit intact.','The dishes lose different frequencies. Together they recover every tested band.','Grid points at the intersection of two shadows count only once.','A reversed feed separates the top rows except at two, where both signs agree.','Bend the completed grid into a dish. Each point pairs two gains, while the rim marks the measuring frame.'][cur.id]):!own&&cur.wing===10?'The prime rings mark an unrecorded observation. Complete the experiment to reveal its geometric print.':cur.key==='9-6'?'Three quarter circles bound a spherical triangle. The highlighted arc at each corner takes you to the next axis.':cur.wing===10?['The 2, 5 and 11 rings carry powers of the primes that your lenses admitted.','The twin rails enclose the tail of the inverse-square series. Their separation shrinks with exposure.','A comb of eight pulses runs in two groups of four. Find the tooth displaced by the interference.','The curved trace connects neighboring samples in the complex plane.','Two depths report different grid minima. Compare where the two lines dip.','Two color paths combine. The triangles and squares record the two powers that survived.','The seventeen meridians mark the real coordinates of your survey.'][cur.id]:captions[cur.wing]);
    let yaw=.42,pitch=-.36,view=1,drag=null,panX=0,panY=0;
    const controls=row(left);
    function paint(){
@@ -170,5 +170,5 @@ function Cabinet(book,world,close){
  }
  function update(){$('cards').innerHTML='ATG Terminal <kbd>C</kbd>';$('cards').title='View card art · '+book.list().length+' earned';$('profile').textContent=book.persistent?'Profile':'Export save'}
  update();$('cabClose').onclick=close;
- return {award,key:e=>browse?.(e),open(which){model=false;notice='';if(which==='cards'){if(!book.list().includes(pick))pick=book.list().at(-1)||'10-0';filter=book.list().length?'earned':'10';cards()}else profile()}}
+ return {award,key:e=>browse?.(e),open(which,room){model=false;notice='';if(which==='cards'){if(!book.list().includes(pick))pick=book.list().at(-1)||'11-0';filter=book.list().length?'earned':'11';if(room&&lookup.has(room.key)){pick=room.key;filter=book.list().includes(pick)?'earned':String(room.wing)}cards()}else profile()}}
 }
