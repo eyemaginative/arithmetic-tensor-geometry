@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reconstruction Chamber · ATG Companion Laboratory 04</title>
+<meta name="description" content="Recover a missing reading, find two messages that agree and arrange two weights on the icosahedron to work on every prime clock.">
+<link rel="canonical" href="https://eyemaginative.github.io/arithmetic-tensor-geometry/labs/reconstruction-chamber/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Reconstruction Chamber · Can you bring back the whole message?">
+<meta property="og:description" content="Repair a missing reading, compare two possible senders and place two weights to preserve all twelve inputs on every prime clock.">
+<meta property="og:url" content="https://eyemaginative.github.io/arithmetic-tensor-geometry/labs/reconstruction-chamber/">
+<meta property="og:image" content="https://eyemaginative.github.io/arithmetic-tensor-geometry/assets/images/reconstruction-chamber.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Reconstruction Chamber. Two vertices of weight three sit two edges apart. One extra total protects twelve input values against one known erasure.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Reconstruction Chamber · Can you bring back the whole message?">
+<meta name="twitter:description" content="Repair a missing reading, compare two possible senders and place two weights to preserve all twelve inputs on every prime clock.">
+<meta name="twitter:image" content="https://eyemaginative.github.io/arithmetic-tensor-geometry/assets/images/reconstruction-chamber.png">
+<meta name="twitter:image:alt" content="Reconstruction Chamber. Two vertices of weight three sit two edges apart. One extra total protects twelve input values against one known erasure.">
+<style>
+:root{color-scheme:dark;--bg:#061520;--card:#0c2334;--line:#274458;--ink:#f4f7f7;--dim:#b5ccdc;--aqua:#76ebd8;--gold:#ffd285;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 0 0,#123247,transparent 65%) no-repeat,var(--bg);background-size:100% 1150px;color:var(--ink);font:16px/1.55 "Segoe UI","Helvetica Neue",Arial,sans-serif;overflow-wrap:anywhere}
+main{width:min(1176px,94%);margin:auto;padding:18px 0 60px}
+header,footer{padding:0 0 16px;border-bottom:1px solid var(--line)}
+.wordmark{font-size:15px;font-weight:550}.wordmark svg{color:var(--aqua)}.wordmark strong{font-size:18px;letter-spacing:.12em}
+.divide{border-right:1px solid #60829b;margin:0 13px}
+a{color:var(--aqua);text-underline-offset:.24em;text-decoration-thickness:1px}
+a:hover{color:var(--gold)}
+.skip,.sr{position:absolute;left:-12000px;width:1px;height:1px;overflow:hidden}
+.skip:focus{top:6px;left:6px;width:auto;height:auto;padding:9px;background:#042335;z-index:3}
+p{margin:.6em 0 1em;max-width:84ch;color:#d6e4ef}
+p:last-child{margin-bottom:0}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.split{justify-content:space-between}
+.utility,.endrow{column-gap:22px;font-size:14px}
+.utility a{text-decoration:none;color:var(--dim)}.utility a:hover{color:var(--aqua)}
+button,select,input{color:var(--ink);border-radius:7px;border:1px solid #3e6179;min-height:41px;padding:7px 13px;background:#102e43;font:560 14px/1.3 "Segoe UI","Helvetica Neue",Arial,sans-serif;cursor:pointer;min-width:0;max-width:100%}
+input{cursor:text}button:hover,select:hover{border-color:var(--aqua);background:#184059}button:disabled{opacity:.5;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #ffca70;outline-offset:3px}
+:target{scroll-margin-top:18px}
+button.solid,.trace{background:var(--aqua);color:#062228;border-color:var(--aqua);font-weight:680}
+button.solid:hover,.trace:hover{background:#aff8eb}
+.intro{display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-items:center;padding:32px 0 26px}
+.eyebrow,.micro,h2.eyebrow{font:600 12px/1.5 var(--mono);text-transform:uppercase;color:var(--aqua);letter-spacing:.115em}
+.micro{font-size:11px;letter-spacing:.075em;color:var(--dim)}
+h1,h2,h3{margin:0;font-weight:400;font-family:var(--serif);line-height:1.08}
+h1{font-size:clamp(41px,5.9vw,79px);letter-spacing:-.045em;margin:6px 0 0}
+h1 em{color:var(--gold);font-weight:400}
+h2{font-size:clamp(28px,3.4vw,43px);letter-spacing:-.025em;margin:7px 0}
+h2.eyebrow{margin:0}
+h3{font-size:clamp(23px,2.1vw,29px)}
+.lede{color:var(--dim);max-width:49ch;justify-self:end;font-size:17px}
+.lede strong{display:block;color:var(--ink);font-weight:590;font-size:19px;margin-bottom:4px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+nav button{display:flex;justify-content:center;align-items:center;gap:10px;padding:12px 6px;min-height:53px;background:none;border:0;border-radius:0;font-size:15px;font-weight:560}
+nav button span{font:500 13px var(--mono);color:var(--aqua)}
+nav button[aria-pressed=true]{background:#14394c;color:var(--gold);box-shadow:inset 0 -3px var(--gold)}
+nav button[aria-pressed=true] span{color:inherit}
+.prompt{padding-left:14px;border-left:2px solid var(--gold);margin:19px 0;line-height:1.45}
+:root{--coral:#ffab97}
+.row{gap:0;row-gap:9px}.row>*{margin-right:10px}.row>*:last-child{margin-right:0}.row.split>*{margin-right:0}.utility>*{margin-right:20px}nav button{gap:0}nav button span{margin-right:9px}
+.intro{padding:26px 0 25px;grid-template-columns:1.05fr 1fr}
+h1{font-size:clamp(40px,5.35vw,74px);line-height:.98}
+.lede{max-width:43ch}.lede strong{font:400 clamp(21px,2.45vw,32px)/1.15 var(--serif);margin-bottom:11px}
+nav button{font-size:14px}
+#prompt{font-size:16px;color:#d2e7f0}#prompt strong,.gold,.gold b{color:var(--gold)}
+.small,footer{font-size:14px;line-height:1.5;color:var(--dim)}p b,.small strong{color:var(--ink)}
+.mint,.mint b{color:var(--aqua)}.coral{color:var(--coral)}
+.center{text-align:center}
+.bench,.geom,.fields,.switch,.focusline,.entry,.metrics,#strip,.cells,#coverage,.duo{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.bench{grid-template-columns:minmax(0,.94fr) minmax(0,1.11fr);align-items:stretch}
+.panel,details{border:1px solid var(--line);border-radius:14px;padding:22px;min-width:0;background:linear-gradient(148deg,#0d293e,#0a1e2e)}
+.instrument{background:radial-gradient(ellipse at 50% 44%,#0c364a 0,#061927 71%);display:flex;flex-direction:column;justify-content:space-between}
+#rotate,#turn,#clear{min-height:34px;font-size:13px}
+canvas{display:block;width:100%;height:auto;max-width:560px;margin:auto}
+#map{cursor:pointer}#mapnote{margin:2px auto 12px;max-width:52ch;text-align:center;min-height:42px}
+.switch,.triple,.duo{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.switch button{padding:6px;font-size:14px}
+.focusline{grid-template-columns:94px minmax(0,1fr);align-items:center;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+#focusText{font-size:14px;line-height:1.5;margin-top:4px}
+button[aria-pressed=true],.on{background:#114248;border-color:var(--aqua);color:var(--aqua)}
+.fields{grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);margin:12px 0;gap:12px}
+.fields.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.fields.triple{grid-template-columns:repeat(3,minmax(0,1fr))}
+label{display:block;font:550 13px/1.48 "Segoe UI",Arial,sans-serif;color:var(--dim);min-width:0}
+select,input{padding:8px}label select,label input{display:block;margin:4px 0 0;width:100%;font-size:15px}
+#meaning{min-height:40px;margin:8px 0 12px}
+#config .small{margin:4px 0}#config button{min-height:34px;padding:5px 10px}
+#config select{display:inline-block;width:auto;min-height:34px;margin:0 0 0 8px;padding:5px 12px}
+#strip,#coverage,.cells{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+#strip button{font:600 13px/1.3 var(--mono);background:#081d2d;color:var(--dim);text-align:center;padding:7px 1px 5px;border-color:#315266}
+#strip b{display:block;font:600 22px/1.34 var(--mono);color:#e5fbff}
+#strip .missing{border-color:var(--coral);border-style:dashed;background:#412933;color:var(--coral)}
+#strip .missing b{color:var(--coral)}
+#strip .fixed{background:#433828;border-color:var(--gold);color:var(--gold)}
+#strip .fixed b{color:var(--gold)}
+#strip .extra{border-color:#357d7f;background:#0a303b;color:var(--aqua)}
+#strip .total{grid-column:span 6;display:flex;align-items:center;justify-content:center;min-height:39px;padding:5px}
+#strip .total b{margin-left:14px;font-size:20px}
+#strip button:hover{border-color:white}
+.caption{margin:9px 0 12px}
+.band{background:#071b29;border-radius:9px;border:1px solid #2d5063;padding:14px}
+.band .micro{color:var(--aqua)}
+.entry{grid-template-columns:1fr auto auto;gap:8px;margin:10px 0 7px}
+#question,#response{font-size:14px;margin:8px 0 0}
+#response:empty,#question:empty,#config:empty,#comparison:empty{display:none}
+.metrics{margin-top:16px;grid-template-columns:.62fr 1.65fr;border-top:1px solid var(--line);padding-top:14px}
+.metrics>div+div{border-left:1px solid var(--line);padding-left:20px}
+#rank,#count,.big{font:400 clamp(31px,3vw,44px)/1.18 var(--serif);letter-spacing:-.025em;margin:4px 0}
+#count.long{font-size:24px}
+.decode{margin-top:16px}h3{margin-top:7px}
+#outcome{font-size:clamp(25px,2.4vw,32px)}
+.message{margin:12px 0}
+.message .micro{margin-bottom:6px}
+.cells{grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+.cell{background:#071c2a;border:1px solid var(--line);padding:7px 1px;border-radius:6px;text-align:center;color:var(--dim);font:13px/1.4 var(--mono)}
+.cell b{display:block;font-size:17px;font-weight:550;color:var(--aqua)}
+.cell.changed{background:#3d352a;border-color:#946e45}.changed b{color:var(--gold)}
+#inputs label{text-align:center}#inputs input{font:14px var(--mono);padding:5px;width:100%}
+#inputs{margin-bottom:16px}#inputStatus{margin-top:10px;font-size:14px}
+details{padding:0 20px;margin-top:13px;background:#0a202f}details[open]{padding-bottom:20px}
+summary{cursor:pointer;font-weight:560;padding:15px 0;color:#d9ebf7}summary::marker{color:var(--aqua)}
+details p,li{max-width:90ch}li+li{margin-top:9px}
+.equation{font:500 clamp(16px,1.6vw,21px)/1.54 var(--mono);color:var(--gold);margin:12px 0}
+section{margin-top:43px}
+section h2{margin:7px 0 13px}
+#coverage{gap:7px;margin:19px 0}
+#coverage button{padding:8px 2px;font:600 15px var(--mono);background:#0b333b;color:var(--aqua);border-color:#2c706e}
+#coverage button.bad{color:var(--coral);background:#392931;border-color:#714550}
+#coverage button[aria-pressed=true],#coverage button:hover{box-shadow:inset 0 0 0 2px var(--gold);color:var(--gold)}
+#safe{margin:8px 0 4px}
+.scroll{overflow-x:auto;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums;text-align:right}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px}th:first-child,td:first-child,caption{text-align:left}
+th,caption{color:var(--dim);font-size:14px}caption{padding-bottom:8px}
+td button{min-height:36px;padding:5px 11px;text-align:left}
+#certificate select{max-width:220px}
+#minors{margin-top:15px}
+.geom{align-items:center;grid-template-columns:1.05fr 1fr;gap:22px}
+#separation{margin-top:22px;letter-spacing:.16em}
+#catalog button{margin:6px 7px 3px 0;font-family:var(--mono);padding:7px 10px}
+#catalog .micro{margin-top:13px}
+.duo{margin:16px 0;gap:14px}.duo>div{border:1px solid var(--line);background:#081d2c;border-radius:9px;padding:16px}
+.duo>div:last-child{border-color:#32877f}
+.duo p{margin:8px 0 0}
+#options{margin:20px 0}#feedback{color:var(--aqua)}#result{margin-top:12px}
+footer{margin:32px 0 0;padding:18px 0 0;border-bottom:0;border-top:1px solid var(--line);font-size:13px}
+[hidden]{display:none!important}button:focus,select:focus{outline-offset:3px}
+@media(max-width:1050px){
+ .panel{padding:16px}.bench{grid-template-columns:minmax(0,.92fr) minmax(0,1.15fr)}#strip{gap:5px}nav button{font-size:14px;padding:7px 4px}nav button span{margin-right:6px}
+ .switch button{font-size:13px;padding:7px 3px}.cells{grid-template-columns:repeat(6,minmax(0,1fr))}.metrics{grid-template-columns:.7fr 1.5fr}#rank,#count{font-size:30px}#count.long{font-size:20px}
+}
+@media(max-width:890px){
+ .bench,.geom{grid-template-columns:1fr}.instrument{display:grid;grid-template-columns:1fr 1fr;align-items:center;column-gap:12px;row-gap:8px}.instrument #map{grid-row:1/5;grid-column:1}
+ #mapnote{grid-column:2;margin-bottom:4px}.focusline{margin-top:0;grid-template-columns:75px minmax(0,1fr)}
+ nav button{flex-direction:column;padding:10px 3px}nav button span{margin:0 0 2px}.intro{gap:12px}.lede{font-size:16px}
+ .utility>*{margin-right:12px}.geom{gap:12px}.geom canvas{max-width:410px}#strip b{font-size:19px}
+}
+@media(max-width:700px){
+ .intro{display:block;padding:22px 0}.lede{margin-top:14px;max-width:none}.lede strong{font-size:21px;margin-bottom:7px}.lede strong br{display:none}.lede strong br:after{content:' '}
+ h1{font-size:clamp(38px,10vw,58px)}.utility{width:100%;justify-content:space-between}.utility>*{margin-right:0}.wordmark{margin-bottom:4px}
+ .instrument{display:block}#map{max-width:440px}#mapnote{margin-bottom:12px}.focusline{margin-top:13px}.duo{gap:6px}.duo>div{padding:12px 9px}.duo .big{font-size:26px}
+ .decode .row.split>div:first-child{margin-bottom:5px}.decode button{padding:8px 9px;font-size:13px}
+ .fields{gap:8px}.row.split{row-gap:10px}.entry button{padding:7px 10px}.entry{gap:6px}
+ table{font-size:14px}th,td{padding:6px 4px}td button{padding:5px 7px;font-size:13px}
+ #coverage{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}#coverage button{font-size:13px}.cells{gap:5px}
+ #safe{font-size:29px}#inputs input{font-size:15px}
+}
+@media(max-width:490px){
+ main{width:93%;padding-top:10px}.panel{padding:14px}.instrument{padding:12px}.wordmark svg{width:29px;margin-right:8px}.wordmark{font-size:13px}.wordmark strong{font-size:16px}.divide{margin:0 8px}
+ .utility{font-size:13px}nav button{font-size:12px;line-height:1.3;padding:9px 2px;min-height:70px}nav button span{margin-bottom:4px}
+ #prompt{font-size:15px}.eyebrow{font-size:11px}.micro{font-size:10.5px}.fields{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+ .fields select{font-size:14px;padding:8px 4px}.entry{grid-template-columns:minmax(0,1fr) auto}.entry #reveal{grid-column:1/-1}
+ #strip button{font-size:12px}#strip b{font-size:16px}#strip .total b{font-size:17px}
+ .metrics{grid-template-columns:1fr 1.85fr;gap:8px}.metrics>div+div{padding-left:12px}#rank,#count{font-size:26px}#count.long{font-size:17px}
+ #coverage{grid-template-columns:repeat(4,minmax(0,1fr))}section{margin-top:33px}details{padding:0 12px}details[open]{padding-bottom:14px}
+ .duo{grid-template-columns:1fr}.duo>div{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:9px 12px}.duo p{grid-column:1/-1;margin:0}.duo .big{text-align:right}
+ #catalog button{padding:6px 7px;font-size:13px}#catalog button,#choices button{margin-right:5px}
+ .fields.triple{grid-template-columns:1.1fr 1fr 1.3fr}.fields.triple label{font-size:12px}
+ .cell{font-size:12px}.cell b{font-size:14px}th,td{padding:6px 3px}th{font-size:12px}td button{font-size:12px;padding:5px 6px}
+ #minors{font-size:15px}.decode .row>*{margin-right:6px}
+}
+@media(max-width:370px){
+ .receiver #mode{font-size:13px}.receiver .fields{grid-template-columns:minmax(0,2.05fr) minmax(0,1fr)}.wordmark strong{font-size:14px}.utility button{font-size:12px}.wordmark svg{width:25px}
+ #strip b{font-size:14px}#strip{gap:4px}#count.long{font-size:15px}.entry #guess{max-width:100%}.metrics{grid-template-columns:1fr 1.7fr}#rank,#count{font-size:24px}
+ .fields{gap:5px}.entry{gap:5px}.band{padding:11px}
+ #other,#inspect{font-size:12px;padding:8px 6px}.fields.triple label{font-size:11px}
+}
+.nearby{margin-top:7px}.nearby button{font-size:13px}#config .nearby button{margin:3px 6px 0 0}@media(max-width:400px){#config .nearby button{padding:5px 6px;font-size:12px}}
+@media print{body{background:white;color:black}body *{color:#111!important;background:transparent!important}nav,button,.skip,.utility{display:none}canvas{max-width:360px;background:#0c273b!important;-webkit-print-color-adjust:exact}.panel,details,table{break-inside:avoid}}
+
+</style></head>
+<body><a class="skip" href="#experiments">Skip to the experiments</a>
+<main id="top">
+<header class="row split">
+ <div class="row wordmark"><svg aria-hidden="true" viewBox="0 0 40 44" width="36" height="40" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M20 2 38 13V32L20 42 2 32V13Z M20 2 32 27 2 13 20 42 38 13 8 27Z M8 27H32L20 42Z M2 32 8 27 M38 32 32 27"/><circle cx="20" cy="2.4" r="2.4" fill="#ffd183" stroke="none"/></svg>
+ <div><strong>ATG</strong><span class="divide"></span><a href="../../index.html#companion-laboratories">Companion Laboratories</a></div></div>
+ <div class="row utility"><a id="notesLink" href="#guide">Presenter notes</a><a href="#verify">Checks</a><button id="reset">↺ &nbsp;Reset lab</button></div>
+</header>
+<div class="intro">
+ <div><div class="eyebrow">Laboratory 04 &nbsp; / &nbsp; Arithmetic Tensor Geometry</div>
+ <h1>Reconstruction<br><em>Chamber</em></h1></div>
+ <div class="lede"><strong>One reading is missing. <br>Can you bring back the whole message?</strong>Recover a number, check what it tells you, then move two weights to make the same network work on every prime clock.</div>
+</div>
+<noscript>Open the HTML in a modern browser with JavaScript enabled. The proof and explanation are readable offline below.</noscript>
+<nav id="experiments" aria-label="Experiments">
+ <button data-case="0"><span>01</span>Missing value</button>
+ <button data-case="1"><span>02</span>Silent prime</button>
+ <button data-case="2"><span>03</span>Direct taps</button>
+ <button data-case="3"><span>04</span>Two weights</button>
+ <button data-case="4"><span>05</span>Two rounds</button>
+</nav>
+<div class="prompt" id="prompt"></div>
+<div class="bench">
+ <div class="panel instrument">
+  <div class="row split"><div class="eyebrow">Golden network</div><button id="rotate" aria-label="Rotate to the next face">↻ &nbsp; Rotate</button></div>
+  <canvas id="map" width="1400" height="1075" role="img" aria-describedby="mapnote"></canvas>
+  <p id="mapnote" class="small"></p>
+  <div class="switch" role="group" aria-label="Network display"><button data-layer="0">Readings</button><button data-layer="1">Weights</button><button data-layer="2">Decoded</button></div>
+  <div class="focusline"><label>Inspect<select id="focus"></select></label><div><div class="micro" id="focusName"></div><div id="focusText"></div></div></div>
+ </div>
+ <div class="panel receiver">
+  <div class="row split"><h2 class="eyebrow">Receiver</h2><button id="clear">Reconnect all</button></div>
+  <div class="fields">
+   <label>Design<select id="mode"></select></label>
+   <label>Clock p<select id="clock"></select></label>
+  </div>
+  <div id="config"></div>
+  <p class="small" id="meaning"></p>
+  <div id="strip" role="group" aria-label="Readings. Choose a channel to disconnect or reconnect it."></div>
+  <div class="row split caption"><span class="small">Select any reading to disconnect it.</span><span id="connected" class="micro"></span></div>
+  <div class="band">
+   <div class="micro" id="dropLabel"></div>
+   <div class="entry" id="entry"><input type="number" id="guess" min="0" step="1" aria-label="Your prediction for the missing reading" placeholder="Your guess"><button id="try">Test</button><button id="reveal" class="solid">Reconstruct</button></div>
+   <p class="small" id="question"></p>
+   <div id="response" role="status"></div>
+  </div>
+  <div class="metrics"><div><div class="micro">Rank</div><div id="rank"></div></div><div><div class="micro">Possible messages</div><div id="count"></div></div></div>
+ </div>
+</div>
+<div class="panel decode" id="decoder">
+ <div class="row split"><div><div class="eyebrow">Reconstructed inputs</div><h3 id="outcome"></h3></div>
+ <div class="row"><button id="other">Another answer</button><button id="inspect" class="solid">Compare with sender</button></div></div>
+ <p id="reason"></p>
+ <div id="messages"></div>
+ <div id="comparison" class="small"></div>
+ <details id="tutorial"><summary>New to the lab? Try a missing reading by hand</summary>
+  <p>Imagine a clock that returns to zero after 13 steps. If the original readings total 4 on this clock, and the eleven still visible total 12, the missing value must take you from 12 back around to 4. Move five steps. In symbols, 4 − 12 = −8 ≡ 5 on clock 13.</p>
+  <p>In 01, type 5 and select Test. In 02, the clock is 23. The same sender gives a total of 8 and the other readings add to 2 on that clock. Try 6. The answer is certain in each case, yet only the first clock lets you recover the message. Select Another answer and compare two explanations of the received numbers.</p>
+  <p>In 03, a direct tap reports an input before the network combines it with its neighbors. In 04, the graph stays fixed and only the placement of the two heavier weights moves. In 05, each primed channel belongs to the second transmission.</p>
+ </details>
+ <details id="editor"><summary>Set the twelve input values</summary>
+  <p>These values belong to the sender. The decoder only receives the surviving observations and the equations that produced them. Presets restore the example message. Changing clocks reduces the same integer message on the new clock.</p>
+  <div id="inputs" class="cells"></div><div class="row"><button id="apply">Send input</button><button id="example">Restore example</button><button id="zeros">Send all zeros</button></div><div id="inputStatus" role="status"></div>
+ </details>
+ <details id="how"><summary>Read the arithmetic behind this result</summary>
+ <p>The graph has six opposite pairs A through F. In a single round each vertex keeps its own weight times its input and adds the five neighboring inputs. The prime clock keeps the remainder after division by p.</p>
+ <p>Each pair sends the sum S of the two updated values and the right value R from its minus end. Subtract R from S to recover the plus end. This measurement is reversible even on clock 2. A missing reading is one known empty position among the transmitted numbers. The other readings are accurate.</p>
+ <div class="equation" id="calc"></div><p id="steps"></p>
+ <p>The decoder solves the surviving linear equations by row reduction. Each pivot removes a free choice. With rank r, there are 12 − r free values and exactly p<sup>12 − r</sup> possible inputs for these readings. A lost reading can be fixed across all these inputs even when the inputs themselves differ.</p>
+ </details>
+</div>
+<section id="outages">
+ <div class="eyebrow">01 &nbsp; / &nbsp; Test every outage</div>
+ <h2>How many readings can you afford to lose?</h2>
+ <p>Test one known outage at a time, including the extra channel itself. A check mark means the <b>entire message</b> can still be recovered. Select a channel to inspect the actual readings. The total is formed before any channel drops out.</p>
+ <div class="panel">
+  <div class="row split"><div class="micro" id="testLabel"></div><div class="row"><button id="five">Try 5 taps</button><button id="six">Try 6 taps</button></div></div>
+  <div class="big" id="safe"></div><div id="coverage" role="group" aria-label="Select an outage to inspect"></div><p id="why"></p>
+  <div class="scroll"><table><caption id="compareCaption"></caption><thead><tr><th>Design</th><th>Sent</th><th>Intact rank</th><th>Safe outages</th></tr></thead><tbody id="table"></tbody></table></div>
+  <p class="small">Each row counts numbers sent over this clock, including backups. The table uses A+ and F+ for both redesigned networks. The two-round design sends two copies of the update at different weights. Choose a design name to load it.</p>
+ </div>
+ <details><summary>Why keeping all twelve old readings costs six more</summary>
+ <p>On clock 23 the original weight-24 network has rank seven. Five new independent measurements could raise that rank to twelve. If one of those five disappears, at most four survive and the rank is at most eleven. A design that keeps all original readings therefore needs at least <b>six extra scalar observations</b> to cover every known single outage on every prime clock.</p>
+ <p>One solution sends the original six minus-end input values directly, before the network can erase them. With five taps, try dropping the last one on clock 23. With all six, every one of the eighteen possible single outages works. The exact proof below checks every prime, including primes outside the menu.</p>
+ </details>
+ <details id="certificate"><summary>Check the all-prime proof for each of the eighteen outages</summary>
+  <p>Choose which original reading or tap is missing from the 18-channel design. The table picks one or two sets of twelve surviving equations. Each determinant is computed directly with exact integer arithmetic.</p>
+  <label>Omitted channel<select id="cert"></select></label><div id="minors"></div>
+  <p>If their greatest common divisor is 1, no prime divides all the displayed determinants. On any prime clock at least one selected square system remains invertible. That gives a unique input from the surviving readings. This argument works separately for every missing position.</p>
+ </details>
+</section>
+<section id="geometry">
+ <div class="eyebrow">02 &nbsp; / &nbsp; Change the geometry of the weights</div>
+ <h2>Same two weights. Three outcomes.</h2>
+ <p>Keep all thirty edges. Give ten vertices weight 2 and two vertices weight 3. There are 66 ways to choose the two heavier vertices. Select a pair below. The determinant is computed over the integers before choosing a clock.</p>
+ <div class="panel geom">
+  <div><div class="row split"><div class="micro">Two heavier vertices</div><button id="turn">↻ &nbsp; Rotate</button></div>
+  <canvas width="1400" height="1075" id="layout" role="img"></canvas><p class="small center">Gold marks the two 3s and a shortest path. A dashed line joins opposite ends.</p></div>
+  <div><div class="row"><button data-dist="1">Adjacent</button><button data-dist="5">Two edges</button><button data-dist="6">Opposite</button></div>
+  <div class="fields pair"><label>First vertex<select id="first"></select></label><label>Second vertex<select id="second"></select></label></div>
+  <div id="separation" class="micro"></div><div class="big" id="det"></div><p id="consequence"></p>
+  <button class="solid" id="install">Use this pair + total ↗</button>
+  <p class="small" id="geomNote">The arrangement here is a preview. Load it to test outages in the receiver.</p></div>
+ </div>
+ <details><summary>Explore all 66 placements</summary><p>Each button shows the two vertices with weight 3. The groups follow the determinant of the network. Choose a pair for the diagram above.</p><div id="catalog"></div></details>
+ <details><summary>Why the two-edge placement works on every prime</summary>
+ <p>Write A for the adjacency matrix and B = 2I + A. Its determinant is −7. Each increase from 2 to 3 adds 1 to a diagonal entry. For two selected entries i and j, expanding the determinant in those two entries gives</p>
+ <div class="equation">det(new) = det(B) + Cᵢᵢ + Cⱼⱼ + det(B with i and j removed)</div>
+ <p>Each diagonal cofactor here is 4, so the first three terms add to 1. The last determinant deletes both chosen rows and both chosen columns. It is −1 for neighbors, 0 at distance two and 12 for opposite vertices. The exact enumeration checks all 66 choices. The three final determinants are therefore 0, 1 and 13.</p>
+ <p>At distance two the determinant is 1. It stays nonzero on every prime clock, so all twelve inputs can be recovered from the twelve readings. Add their total as a thirteenth reading to survive any one known outage. Twelve alone cannot do that because eleven surviving scalars have at most rank eleven. Thirteen is optimal under this model when redesign is allowed.</p>
+ </details>
+</section>
+<section id="rounds">
+ <div class="eyebrow">03 &nbsp; / &nbsp; Repeat with one change</div><h2>Let the neighbors cancel</h2>
+ <p>Send exactly the same original input twice. In both rounds the five neighbors contribute the same sum. The local weight increases by one. Subtract the first updated value from the second, and the original input remains.</p>
+ <div class="panel">
+ <div class="fields triple"><label>Prime clock<select id="dualClock"></select></label><label>Vertex<select id="dualNode"></select></label><label>First weight<select id="dualWeight"></select></label></div>
+ <div class="duo" id="duo"></div><div class="equation" id="difference"></div><p id="dualNote"></p>
+ <button id="loadPair">Try the full 24 &amp; 25 receiver ↗</button>
+ </div>
+ <details><summary>Why two rounds also survive one known scalar outage</summary>
+ <p>The identity (A + (c + 1)I)x − (A + cI)x = x holds over the integers and on every clock. It assumes the same x, same graph, exact arithmetic and two independently computed rounds. Feeding round one’s output into round two would change the experiment.</p>
+ <p>For the paired meter K, the same subtraction gives Kx. If one scalar is missing, a hidden change must have Kx supported only at its matching position. A single S position means a change at just one plus vertex. A single R position means opposite changes at the two ends of a pair. In the first case other pairs detect a sum. In the second each other pair’s right reading detects one of the two changes. Both contradict a hidden change, since those other readings survive. Thus a single missing scalar among the 24 cannot hide a nonzero input difference.</p>
+ </details>
+</section>
+<section id="predict">
+ <div class="eyebrow">04 &nbsp; / &nbsp; Test your understanding</div><h2>Reading or message?</h2>
+ <div class="panel"><div class="micro" id="qnum"></div><h3 id="quiz"></h3><div class="row" id="options"></div>
+ <div class="row split"><button id="hint">Show a hint</button><button id="next">Next question →</button></div><p role="status" id="feedback"></p></div>
+</section>
+<section id="verify" class="panel">
+ <div class="row split"><div><div class="eyebrow">Verification</div><h3>Put the receiver to the test</h3></div><button class="solid" id="check">Run checks</button></div>
+ <p>Test the seven comparison designs on every offered clock, every single missing position, all 66 two-weight placements and the exact proof for all 18 tap outages. The current message stays in place.</p>
+ <div id="result" role="status"></div>
+</section>
+<details id="guide"><summary>Present the experiment in 90 seconds</summary>
+ <ol>
+ <li><b>0–15 s.</b> Choose 01. The total is 4 and the surviving ordinary readings sum to 12 on clock 13. Predict 5. Reconstruct and compare with the sender.</li>
+ <li><b>15–30 s.</b> Choose 02. Now the missing value is 6. Click Another answer. Both inputs agree with the evidence. How could a perfect repair leave millions of explanations?</li>
+ <li><b>30–50 s.</b> Choose 03. Compare five taps and six on clock 23. A tap reads the message before any cancellation. Test the missing sixth tap.</li>
+ <li><b>50–75 s.</b> In Two weights, move the two 3s between adjacent, two edges and opposite. Read the determinants aloud. Put the two-edge pair back in the receiver and try losing the total.</li>
+ <li><b>75–90 s.</b> In Two rounds, compare the contributions of the same neighbors. Change the clock. Ask which method uses the fewest readings when the weights are free to change.</li>
+ </ol>
+</details>
+<details id="sources"><summary>From ATG to this experiment</summary>
+ <p>Begin with <a href="../spherical-computer/index.html">Spherical Computer</a>, <a href="../golden-network/index.html">Golden Network</a> and <a href="../the-silent-prime/index.html">The Silent Prime</a>. The first two labs introduce pairs and loss. The third studies a uniform integer weight in one round.</p>
+ <p>Each instrument row is a linear measurement. Stacking rows gives the combined measurement map M. In the shared-index tensor ∑ⱼ (Meⱼ) ⊗ eⱼ ⊗ eⱼ the first flattening has rank equal to this map’s rank. Removing a reading removes a coordinate on that first leg. The visible rank counts independent constraints on the input. For more, see <a href="../../lessons/ATG-12/index.html">ATG-12</a>.</p>
+ <p>The <a href="https://ctftheory.com/golden-geodesic-spherical-computer/">Golden Geodesic</a> inspired the opposite-pair geometry. This is a worked example using a specific graph and receiver. We make no claim of historical priority or of measured performance on a physical computer. For background see <a href="https://mathworld.wolfram.com/IcosahedralGraph.html">the icosahedral graph</a> and <a href="https://math.dartmouth.edu/~trs/PreTeXtProjects/linear-algebra-refresher-CLI/output/web/sec-rank-nullity.html">rank and nullity</a>.</p>
+ <p>All counts assume one field element per reading, one known erasure at most, no other errors and twelve arbitrary input coordinates. The cost here counts readings. A hardware, time or energy comparison needs a separate model. A silent wrong value, an unknown fault location and losing both readings from one physical pair are different problems.</p>
+</details>
+<footer class="row split"><div>ATG Mathematical Learning Library contributors · January 2027<br>Software MIT · Original educational material <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div><span>SC4 · Reconstruction Chamber<br>Only reference links need internet.</span><a href="#top">Back to top ↑</a></footer>
+</main><script>
+'use strict';
+// Vertex order follows SC2, first the six + ends, then their six antipodes.
+const range=n=>Array.from({length:n},(_,i)=>i),V=range(12),I=range(6);
+const sum=xs=>xs.reduce((a,b)=>a+b,0),mod=(x,p)=>(x%p+p)%p;
+const zero=()=>V.map(()=>0),mat=fn=>V.map(i=>V.map(j=>fn(i,j)));
+const eq=(x,y)=>x.length===y.length&&x.every((t,j)=>t===y[j]),nz=x=>x.filter(v=>v!==0).length;
+const signed=(t,p)=>t>p/2?t-p:t;
+const dot=(a,b)=>sum(a.map((x,i)=>x*b[i]));
+function prime(n){
+ if(!Number.isInteger(n)||n<2)return false;
+ for(let i=2;i*i<=n;i++)if(n%i===0)return false;
+ return true;
+}
+const primes=range(1020).filter(prime);
+const names=V.map(i=>'ABCDEF'[i%6]+(i<6?'+':'−'));
+
+const edgeList=[[0,1],[0,2],[0,3],[0,4],[0,11],[1,4],[1,8],[1,9],[1,11],[2,3],[2,4],[2,5],[2,7],[3,7],[3,10],[3,11],[4,5],[4,9],[5,6],[5,7],[5,9],[6,7],[6,8],[6,9],[6,10],[7,10],[8,9],[8,10],[8,11],[10,11]];
+const A=mat(()=>0);
+for(const [a,b] of edgeList)A[a][b]=A[b][a]=1;
+const neighbors=A.map(row=>V.filter(i=>row[i]));
+const times=(M,x)=>M.map(row=>dot(row,x));
+function inv(a,p){
+ let b=1,k=p-2,z=mod(a,p);
+ if(!z)throw Error('Zero has no inverse');
+ while(k){if(k%2)b=b*z%p;z=z*z%p;k=Math.floor(k/2)}
+ return b;
+}
+// The decoder receives the instrument equations that survived and their readings.
+// A null is an absent observation. It is never treated as a measurement of zero.
+const eye=mat((i,j)=>Number(i===j)),axes6='ABCDEF',sender=[3,1,4,1,5,9,2,6,5,3,5,8];
+const labelsK=V.map(i=>axes6[i%6]+(i<6?'S':'R'));
+const plus=(x,y)=>x.map((v,i)=>v+y[i]);
+const matrix=w=>mat((i,j)=>i===j?w[i]:A[i][j]);
+const K=N=>I.map(i=>plus(N[i],N[i+6])).concat(N.slice(6));
+const uniform=n=>V.map(()=>n);
+const pairWeights=(a,b)=>V.map(i=>2+Number(i===a||i===b));
+const modes=['base','parity','taps','mixed','coded','twice'];
+const modeNames=['Original 12','Original + total','Original + direct taps','New weights','New weights + total','Two rounds · 24 & 25'];
+const G=K(matrix(uniform(24))),H=K(matrix(uniform(25)));
+function equipment(mode,a=0,b=5,n=6){
+ if(!modes.includes(mode)||!V.includes(a)||!V.includes(b)||a===b||n<1||n>6||!Number.isInteger(n))throw Error('Invalid instrument settings');
+ const mixed=mode==='mixed'||mode==='coded',total=mode==='parity'||mode==='coded',twice=mode==='twice',taps=mode==='taps';
+ const w=mixed?pairWeights(a,b):uniform(24);
+ let rows=mixed?K(matrix(w)):G.slice(),labels=labelsK.slice();
+ if(total){rows.push(rows.reduce(plus));labels.push('Σ')}
+ if(taps){rows=rows.concat(eye.slice(6,6+n));labels=labels.concat(names.slice(6,6+n))}
+ if(twice){rows=rows.concat(H);labels=labels.concat(labelsK.map(s=>s+'′'))}
+ return {mode,a,b,n,mixed,total,twice,taps,w,rows,labels};
+}
+const send=(rows,x,p)=>rows.map(row=>mod(dot(row,x),p));
+const drop=(values,k)=>values.map((v,i)=>k===i?null:v);
+function solve(rows,observed,p){
+ if(rows.length!==observed.length)throw Error('Missing channel labels');
+ const a=[];
+ for(let i=0;i<rows.length;i++)if(observed[i]!==null)a.push(rows[i].concat(observed[i]).map(v=>mod(v,p)));
+ const pivot=[];
+ for(let j=0;j<12;j++){
+  const r=pivot.length;let i=r;while(i<a.length&&!a[i][j])i++;
+  if(i===a.length)continue;
+  [a[i],a[r]]=[a[r],a[i]];
+  const row=a[r],q=inv(row[j],p);
+  for(let k=j;k<=12;k++)row[k]=row[k]*q%p;
+  for(let h=0;h<a.length;h++)if(h!==r&&a[h][j]){
+   const v=a[h],l=v[j];
+   for(let k=j;k<=12;k++)v[k]=mod(v[k]-l*row[k],p);
+  }
+  pivot.push(j);
+ }
+ for(const row of a)if(!row.slice(0,12).some(Boolean)&&row[12])throw Error('Inconsistent readings');
+ const x=zero(),basis=[];
+ pivot.forEach((k,i)=>x[k]=a[i][12]);
+ for(const col of V)if(!pivot.includes(col)){
+  const h=zero();h[col]=1;
+  pivot.forEach((j,i)=>h[j]=mod(-a[i][col],p));basis.push(h);
+ }
+ const rank=pivot.length,free=12-rank;
+ const fixed=V.map(i=>basis.every(h=>h[i]===0));
+ const alternative=free?plus(x,basis[0]).map(t=>t%p):null;
+ return {x,alternative,rank,free,basis,fixed,count:BigInt(p)**BigInt(free)};
+}
+function analyze(cfg,p,x,missing){
+ const all=send(cfg.rows,x,p),seen=drop(all,missing),d=solve(cfg.rows,seen,p);
+ const determined=missing>=0&&d.basis.every(h=>!mod(dot(cfg.rows[missing],h),p));
+ const value=determined?mod(dot(cfg.rows[missing],d.x),p):null;
+ if(value!==null&&value!==all[missing])throw Error('Reconstruction mismatch');
+ const matches=v=>send(cfg.rows,v,p).every((y,i)=>seen[i]===null||seen[i]===y);
+ if(!matches(d.x)||d.free&&(!matches(d.alternative)||eq(d.x,d.alternative))||!d.free&&!eq(d.x,x))throw Error('Decoder did not reproduce the readings');
+ return {...d,seen,determined,value,missing};
+}
+function outageTable(rows,p){
+ const zeros=rows.map(()=>0),full=solve(rows,zeros,p).rank;
+ const ranks=rows.map((_,i)=>solve(rows,drop(zeros,i),p).rank);
+ return {full,ranks,safe:ranks.filter(x=>x===12).length};
+}
+// Bareiss elimination over the integers. No rounded eigenvalues or floating point determinants.
+function exactDet(rows){
+ const a=rows.map(row=>row.map(BigInt));let prev=1n,sign=1n;
+ for(let k=0;k<11;k++){
+  let i=k;while(i<12&&!a[i][k])i++;
+  if(i===12)return 0n;
+  if(i!==k){[a[i],a[k]]=[a[k],a[i]];sign=-sign}
+  const z=a[k][k];
+  for(let r=k+1;r<12;r++)for(let j=k+1;j<12;j++){
+   const t=a[r][j]*z-a[r][k]*a[k][j];
+   if(t%prev!==0n)throw Error('Inexact integer step');
+   a[r][j]=t/prev;
+  }
+  prev=z;
+ }
+ return sign*a[11][11];
+}
+const gcdInt=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b){[a,b]=[b,a%b]}return a};
+const placement=(a,b)=>A[a][b]?'Adjacent':a%6===b%6?'Opposite':'Two edges apart';
+const pairDet=(a,b)=>exactDet(matrix(pairWeights(a,b)));
+function pairs(){
+ const items=[];for(const i of V)for(let j=i+1;j<12;j++)items.push({a:i,b:j,kind:placement(i,j),det:pairDet(i,j)});
+ return items;
+}
+const certSets=[["6789abcdefgh"], ["6789abcdefgh"], ["6789abcdefgh"], ["6789abcdefgh"], ["6789abcdefgh"], ["6789abcdefgh"], ["789abcdefgh0"], ["689abcdefgh0"], ["679abcdefgh0", "012345679abc"], ["678abcdefgh0"], ["6789bcdefgh0", "0123456789bc"], ["6789acdefgh0", "0123456789ac"], ["6789abdefgh0", "0123456789ab"], ["6789abcefgh0", "0123456789ab"], ["6789abcdfgh0", "0123456789ab"], ["6789abcdegh0", "0123456789ab"], ["6789abcdefh0", "0123456789ab"], ["6789abcdefg0", "0123456789ab"]];
+function certificate(i){
+ const rows=equipment('taps').rows;
+ const minors=certSets[i].map(code=>{
+  const subset=Array.from(code,s=>parseInt(s,18));
+  if(subset.length!==12||new Set(subset).size!==12||subset.includes(i))throw Error('Invalid certificate');
+  return {subset,det:exactDet(subset.map(k=>rows[k]))};
+ });
+ const gcd=minors.reduce((u,m)=>gcdInt(u,m.det),0n);
+ return {minors,gcd};
+}
+const scenarios=[
+ ['parity',13,1,'One missing value','The receiver knows which channel went quiet. Use the extra total to replace the missing value, then decode all twelve inputs.'],
+ ['parity',23,1,'The same repair fails','Keep the same weights and the same missing channel. The total can repair the reading. Can it also recover the message?'],
+ ['taps',23,17,'A second path','Six direct readings bypass the network. One is missing. Can the other five reveal what clock 23 hid?'],
+ ['coded',23,1,'A new arrangement','Raise two vertices from weight 2 to 3. Try each separation and see why the location of the extra weight matters.'],
+ ['twice',23,-1,'Two transmissions','Read the same input at weights 24 and 25. Subtract corresponding readings. What remains after the neighbors cancel?']
+];
+const standard=[
+ ['base',6,'Original 12'],['parity',6,'Original + total'],['taps',5,'Original + 5 taps'],['taps',6,'Original + 6 taps'],['mixed',6,'New weights'],['coded',6,'New weights + total'],['twice',6,'Two rounds']
+];
+
+// Orthographic projection along a face normal. Rotations end on face views
+// so all twelve labels remain separated, even on a narrow phone.
+const phi=(1+Math.sqrt(5))/2,axes='ABCDEF';
+const ends=[[0,1,phi],[0,-1,phi],[1,phi,0],[-1,phi,0],[phi,0,1],[phi,0,-1]];
+const points=ends.concat(ends.map(v=>v.map(t=>-t)));
+const normalize=a=>a.map(t=>t/Math.hypot(...a));
+const cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x];
+const faces=[];
+for(const [i,j] of edgeList)for(const k of neighbors[j])if(k>j&&A[i][k])faces.push([i,j,k]);
+const normals=faces.map(f=>normalize([0,1,2].map(k=>sum(f.map(j=>points[j][k])))));
+const initialFace=normals.findIndex(a=>a.every(t=>t>0.57));
+function project(face){
+ const z=normals[face],x=normalize(cross(Math.abs(z[1])>.88?[1,0,0]:[0,1,0],z)),y=cross(z,x);
+ return points.map(v=>[280+dot(x,v)*99,215-dot(y,v)*99,dot(z,v)]);
+}
+function placeLabels(pts){
+ const boxes=[];
+ for(const [i,[x,y,z]] of pts.entries()){
+  const candidates=[[0,y<215?-36:36],[x<280?-43:43,0],[0,y<215?36:-36],[x<280?43:-43,0],[-32,-28],[32,28],[-32,28],[32,-28],[-43,12],[43,12],[-43,-12],[43,-12]];
+  const possible=candidates.map(([a,b])=>[x+a,y+b]).filter(([a,b])=>a>20&&a<540&&b>13&&b<417);
+  const good=possible.find(([a,b])=>pts.every(([u,v])=>Math.hypot(Math.max(0,Math.abs(a-u)-14),Math.max(0,Math.abs(b-v)-10))>22)&&boxes.every(([u,v])=>Math.abs(a-u)>37||Math.abs(b-v)>25));
+  boxes.push(good||possible[0]);
+ }
+ return boxes;
+}
+function drawMap(canvas,values,marked,focus,face,mode,erased=-1){
+ const c=canvas.getContext('2d'), w=560,h=430;
+ const pts=project(face),labs=placeLabels(pts);
+ const pair=focus%6, other=(focus+6)%12;
+
+ c.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);c.clearRect(0,0,w,h);
+ c.lineCap='round';c.lineJoin='round';
+ function line(a,b,color,width=1,dash=[]){
+  c.beginPath(); c.setLineDash(dash);c.strokeStyle=color;c.lineWidth=width;
+  c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();c.setLineDash([]);
+ }
+ function ring(x,y,r,fill,edge,lw=1){
+  c.beginPath();c.arc(x,y,r,0,Math.PI*2);
+  if(fill){c.fillStyle=fill;c.fill()}
+  if(edge){c.strokeStyle=edge;c.lineWidth=lw;c.stroke()}
+ }
+ function label(x,y,s,color,size,weight=600){
+  c.fillStyle=color;c.textBaseline='middle';c.textAlign='center';
+  c.font=weight+' '+size+'px "DejaVu Sans Mono", Consolas, monospace';c.fillText(s,x,y);
+ }
+ const center=c.createRadialGradient(245,141,0,280,215,206);
+ center.addColorStop(0,'#10384a');center.addColorStop(.78,'#092433');center.addColorStop(1,'#081c2a');
+ ring(280,215,189,center,'#285064');
+ ring(280,215,207,null,'#244254');
+ for(let i=0;i<120;i++){
+  const a=i*Math.PI/60,offset=r=>[280+Math.sin(a)*r,215+Math.cos(a)*r];
+  line(offset(i%5?204:200),offset(207),i%5?'#254459':'#50758a',i%5?1:1.3);
+ }
+ for(const f of faces){
+  const z=sum(f.map(i=>pts[i][2]));
+  if(z<=0)continue;
+  c.beginPath();
+  f.forEach((j,i)=>{const [x,y]=pts[j];if(!i)c.moveTo(x,y);else c.lineTo(x,y)});
+  c.closePath();c.fillStyle='rgba(89,177,198,'+(z*.016+.012)+')';c.fill();
+ }
+ for(const front of [false,true])for(const [i,j] of edgeList){
+  const z=pts[i][2]+pts[j][2];if(front!==(z>=0))continue;
+  line(pts[i],pts[j],front?'#51849a':'#345968',front?1.8:1.2);
+ }
+ for(const j of neighbors[focus])line(pts[j],pts[focus],'#67d7d1',2);
+ if(mode==='Weights'&&marked.length===2){
+  const [a,b]=marked;
+  if(A[a][b]||a%6===b%6)line(pts[a],pts[b],'#ffd080',3,a%6===b%6?[6,6]:[]);
+  else{
+   const k=neighbors[a].find(i=>A[b][i]);line(pts[a],pts[k],'#ffcf7e',3.4);line(pts[k],pts[b],'#ffcf7e',3.4);
+  }
+ }
+ for(const i of V.slice().sort((a,b)=>pts[a][2]-pts[b][2])){
+  const [x,y,z]=pts[i],selected=i===focus,on=marked.includes(i),lost=i===erased;
+  const radius=z>0?19:17,ink=lost?'#ff937d':on?'#ffd180':'#94e7d9';
+  if(on||lost){
+   const glow=c.createRadialGradient(x,y,12,x,y,44);
+   glow.addColorStop(0,ink+'88');glow.addColorStop(1,ink+'00');ring(x,y,44,glow);
+  }
+  if(selected)ring(x,y,radius+5,'#092633','#8bffe5',2.4);
+  ring(x,y,radius,lost?'#542e36':on?'#ffd180':'#072435',ink,2);
+  const s=values[i]===null?'?':String(values[i]);
+  label(x,y+.6,s,lost?'#ffaf9d':on?'#30210f':'#e5ffff',s.length>=4?12:s.length===3?15:19);
+  const [lx,ly]=labs[i];c.fillStyle='#081e2e';c.fillRect(lx-15,ly-10.5,30,21);label(lx,ly+.5,mode==='Readings'?labelsK[i]:names[i],ink,17);
+ }
+ label(54,22,mode,'#9cccda',15);label(512,22,'12 pts','#9cccda',15);
+}
+
+const fmt=n=>n.toLocaleString('en-US');
+const tutorials=[
+ ['The total and eleven ordinary readings survive. What can you recover with certainty?',['Always the input','The missing reading','Nothing'],1,['The total is formed before the outage.','Subtract the other eleven readings.'],'The missing value is fixed. Recovering the input also requires rank twelve.'],
+ ['The receiver has rank seven on clock 23. How many messages remain?',['5','23','6,436,343'],2,['Count independent free inputs.','Twelve minus seven leaves five, each with 23 choices.'],'23⁵ = 6,436,343. A total made from the same readings adds no independent input information.'],
+ ['Keep the twelve original readings. What is the minimum number of extra readings for any one known outage on every prime clock?',['Five','Six','Twelve'],1,['On clock 23 the original rank is seven.','Allow for the loss of a new reading.'],'Five extra readings can drop to four. Six direct taps suffice and are necessary here.'],
+ ['Which two weight-3 vertices give an invertible network on every prime clock?',['Adjacent','Opposite','Two edges apart'],2,['Look at the three determinants.','Which integer stays nonzero on every prime clock?'],'At distance two the determinant is 1. Adjacent gives 0 and opposite gives 13.'],
+ ['If you may redesign the network, how many scalar readings suffice for any one known outage?',['12','13','18'],1,['After one loss, at least twelve readings must remain.','Try the two-edge placement with an extra total.'],'Twelve independent readings and their total suffice. This says nothing about two losses or an incorrect reading in an unknown location.']
+];
+function init(doc,testing=false){
+ const $=id=>doc.getElementById(id),all=q=>Array.from(doc.querySelectorAll(q));
+ const put=(id,h)=>{$(id).innerHTML=h},say=(id,t)=>{$(id).textContent=t};
+ const set=(id,x)=>{$(id).value=String(x)},val=id=>$(id).value,num=id=>Number(val(id));
+ const press=(e,b)=>e.setAttribute('aria-pressed',String(b));
+ const options=(xs,keys)=>xs.map((u,j)=>'<option value="'+(keys?keys[j]:u)+'">'+u+'</option>').join('');
+ const jump=id=>{if(!testing){const e=$(id);e.setAttribute('tabindex','-1');e.scrollIntoView({block:'start'});e.focus({preventScroll:true})}};
+ let mode,p,missing,n,heavy,preview,focus,face,side,layer,cfg,message,x,d,shown,comp,second,analysis,quizIndex;
+ const catalogue=pairs();
+ const layers=['Readings','Weights','Decoded'];
+ function viewport(){
+  let info='',marked=[],values,erased=-1;
+  if(layer===0){
+   values=d.seen.slice(0,12);
+   if(missing>=0&&missing<12){
+    if(shown&&d.determined){values[missing]=d.value;marked=[missing]}else erased=missing;
+   }
+   info='S adds a pair. R reads its minus end. '+(erased>=0?'The question mark is a known outage.':marked.length?'Gold is the reconstructed value.':cfg.twice?'This view shows the first round.':'The diagram shows the twelve ordinary readings.');
+  }else if(layer===1){
+   values=cfg.w;marked=cfg.mixed?heavy:[];
+   info=cfg.mixed?'Gold marks the heavier pair. '+placement(...heavy)+' · determinant '+String(pairDet(...heavy))+'.':cfg.twice?'Round one uses weight 24. Round two uses weight 25 at every vertex.':'Each vertex adds its five neighbors to 24 copies of its own input.';
+  }else{
+   values=d.x.map((t,i)=>d.fixed[i]?t:null);marked=V.filter(i=>d.fixed[i]);
+   info=d.free?'Gold positions are certain. A question mark means this individual input can still vary.':'All twelve values follow from the surviving readings alone.';
+  }
+  drawMap($('map'),values,marked,focus,face,layers[layer],erased);
+  const labels=layer===0?labelsK:names;
+  $('map').setAttribute('aria-label',layers[layer]+'. '+labels.map((s,i)=>s+' '+(values[i]===null?'unknown':values[i])).join(', '));
+  all('[data-layer]').forEach((b,i)=>press(b,layer===i));
+  say('mapnote',info);for(const i of V)$('focus').options[i].textContent=labels[i];set('focus',focus);
+  say('focusName',labels[focus]+' · '+layers[layer]);
+  const v=values[focus];
+  say('focusText',layer===1?'Weight '+v+' · neighbors '+neighbors[focus].map(j=>names[j]).join(', '):layer===2?v===null?'This input can take any of '+p+' values.':'Input '+names[focus]+' must equal '+v+'.':(focus<6?'Sum of both updated ends':'Updated minus end')+' · '+(v===null?'missing':v));
+ }
+ function strip(){
+  put('strip',cfg.labels.map((name,i)=>{
+   const off=i===missing,restored=off&&shown&&d.determined;
+   const value=off?(restored?d.value:'?'):d.seen[i];
+   const t=cfg.total&&i===12;
+   const cls=(t?'total ':'')+(off?restored?'fixed':'missing':i>=12?'extra':'');
+   return '<button data-out="'+i+'" class="'+cls+'" aria-pressed="'+off+'" aria-label="'+(off?'Reconnect ':'Disconnect ')+name+', '+(restored?'recovered ':'')+value+'">'+(t?'Σ &nbsp; Total':name)+'<b>'+value+'</b></button>';
+  }).join(''));
+  all('[data-out]').forEach((b,i)=>b.onclick=()=>{missing=i===missing?-1:i;if(i<12)focus=i;layer=0;refresh();doc.querySelector('[data-out="'+i+'"]').focus({preventScroll:true})});
+  say('connected',(cfg.rows.length-(missing>=0?1:0))+' / '+cfg.rows.length+' online');
+  say('dropLabel',missing<0?'All channels online':cfg.labels[missing]+' · known outage');
+ }
+ function messages(){
+  const line=(label,values,other)=>'<div class="message"><div class="micro">'+label+'</div><div class="cells">'+V.map(i=>'<div class="cell'+(other&&other[i]!==values[i]?' changed':'')+'">'+names[i]+'<b>'+values[i]+'</b></div>').join('')+'</div></div>';
+  let html=line(d.free?'Possible input I':'Unique input',d.x);
+  if(second)html+=line('Possible input II',d.alternative,d.x);
+  if(comp)html+=line('Original sender',x,d.x);
+  put('messages',html);
+  $('other').disabled=!d.free;say('other',second?'Hide alternative':'Another answer');say('inspect',comp?'Hide sender':'Compare with sender');
+  let note='';
+  if(second)note='The two candidates differ at '+nz(d.x.map((v,i)=>v-d.alternative[i]))+' positions. Both reproduce every surviving reading. Gold marks differences from input I. ';
+  if(comp)note+=d.free?'The original sender is one of the '+fmt(d.count)+' possibilities. Gold compares it with input I.':'All twelve reconstructed values match the sender.';
+  say('comparison',note);
+ }
+ function formula(){
+  const left=missing<0?'':cfg.labels[missing],s=d.seen.slice(0,12).reduce((z,v)=>z+(v===null?0:v),0);
+  if(cfg.total&&missing>=0){
+   const t=mod(s,p),z=missing===12?'Σ ≡ '+s+' ≡ '+t:left+' ≡ '+d.seen[12]+' − '+t+' ≡ '+d.value;
+   say('calc',z+'   (mod '+p+')');
+   say('steps',missing===12?'The total equals the sum of the twelve original readings, reduced on this clock.':'The other eleven readings add to '+s+', which is '+t+' on this clock. Subtract that from the transmitted total. This replaces one equation already present before the outage.');
+  }else{
+   say('calc','Rank '+analysis.full+' → '+d.rank+'   ·   '+p+'^'+d.free+' = '+fmt(d.count));
+   say('steps',missing<0?'All ordinary channels are present. A rank below twelve indicates loss in the measurement design itself.':d.determined?'Every solution of the surviving equations predicts the same value '+d.value+' for '+left+'.':'The missing equation is independent of the surviving equations. Its value can vary across the possible inputs.');
+  }
+ }
+ function reveal(){
+  shown=true;strip();viewport();
+  const ok=d.determined;
+  if(missing<0){say('response',d.free?'These readings still leave '+fmt(d.count)+' possibilities.':'The unique input appears below.');return}
+  const text=ok?cfg.labels[missing]+' = '+d.value+'. '+(d.free?'The reading is certain. The message is still ambiguous.':'All twelve inputs are also determined.'):'No unique value. All '+p+' possible readings fit the surviving data.';
+  say('response',text);$('response').className=ok?'mint':'coral';
+  if(cfg.total)formula();
+ }
+ function checkGuess(){
+  const guess=$('guess').valueAsNumber;
+  if(!Number.isInteger(guess)||guess<0||guess>=p){say('response','Enter an integer from 0 to '+(p-1)+'.');return}
+  if(!d.determined){reveal();return}
+  if(guess===d.value){reveal();say('response','Correct. '+$('response').textContent)}
+  else{say('response',cfg.total?'Try again. Remember to wrap around the clock after subtraction.':'That value conflicts with the received data. Try another value or select Reconstruct.');$('response').className='gold'}
+ }
+ function comparison(){
+  const L=analysis;
+  say('testLabel',modeNames[modes.indexOf(mode)]+' · clock '+p+(cfg.taps?' · '+n+' taps':''));
+  say('safe',L.safe+' of '+cfg.rows.length+' outages preserve the message');
+  $('safe').className=L.safe===cfg.rows.length?'big mint':'big gold';
+  put('coverage',L.ranks.map((rank,i)=>'<button class="'+(rank<12?'bad':'')+'" data-loss="'+i+'" aria-pressed="'+(i===missing)+'" aria-label="Omit '+cfg.labels[i]+', rank '+rank+'">'+cfg.labels[i]+' '+(rank===12?'✓':'×')+'</button>').join(''));
+  all('[data-loss]').forEach((b,i)=>b.onclick=()=>{missing=i;focus=i%12;layer=0;refresh();jump('experiments')});
+  say('why',L.full<12?'Even with every channel connected the rank is '+L.full+'. Restore independent information before planning around further outages.':L.safe===cfg.rows.length?'Every set with one absent channel has twelve independent equations on this clock.':L.safe===0?'The full set is just sufficient. Losing a single independent reading leaves at least one choice free.':'Some outages remove the only measurement of a particular distinction. Try a crossed channel and ask for another answer.');
+  say('compareCaption','Seven designs on clock '+p+' · safe means a unique message');
+  put('table',standard.map(([m,k,title],i)=>{
+   const sys=equipment(m,0,5,k),r=outageTable(sys.rows,p);
+   return '<tr><td><button data-standard="'+i+'">'+title+'</button></td><td>'+sys.rows.length+'</td><td>'+r.full+'</td><td class="'+(r.safe===sys.rows.length?'mint':'gold')+'">'+r.safe+' / '+sys.rows.length+'</td></tr>';
+  }).join(''));
+  all('[data-standard]').forEach((b,i)=>b.onclick=()=>{const [m,k]=standard[i];mode=m;heavy=[0,5];n=k;missing=m==='taps'?k+11:1;layer=m==='mixed'||m==='coded'?1:0;refresh();jump('experiments')});
+ }
+ function refresh(){
+  cfg=equipment(mode,...heavy,n);
+  if(missing>=cfg.rows.length)missing=-1;
+  x=message.map(v=>mod(v,p));d=analyze(cfg,p,x,missing);analysis=outageTable(cfg.rows,p);
+  shown=false;comp=false;second=false;set('guess','');$('guess').max=p-1;$('response').className='';say('response','');
+  set('clock',p);set('mode',mode);
+  let idx=scenarios.findIndex(([m,q,k])=>m===mode&&q===p&&k===missing);
+  if((cfg.mixed&&!eq(heavy,[0,5]))||(cfg.taps&&n!==6)||!eq(message,sender))idx=-1;
+  all('[data-case]').forEach((b,i)=>press(b,i===idx));
+  put('prompt',idx>=0?'<strong>'+scenarios[idx][3]+'</strong> &nbsp; '+scenarios[idx][4]:'<strong>Open investigation</strong> &nbsp; Change the clock or disconnect a reading. Decide separately whether you can restore the missing value and the full input.');
+  put('config',cfg.taps?'<label>Direct inputs <select id="tapCount">'+options([1,2,3,4,5,6])+'</select></label>':cfg.mixed?'<div class="row split"><span class="small">'+heavy.map(i=>names[i]).join(' and ')+' · determinant '+String(pairDet(...heavy))+'</span><button id="place">Move the weights ↓</button></div>':'');
+  if(cfg.taps){set('tapCount',n);$('tapCount').onchange=()=>{n=num('tapCount');missing=n+11;refresh()}}
+  if(cfg.mixed){
+   $('place').onclick=()=>{preview=heavy.slice();geometry();jump('geometry')};
+   const row=doc.createElement('div');row.className='row nearby';
+   row.innerHTML='<button data-pos="1">Adjacent</button><button data-pos="5">Two edges</button><button data-pos="6">Opposite</button>';
+   $('config').appendChild(row);
+   all('[data-pos]').forEach(b=>{
+    const t=Number(b.dataset.pos);
+    press(b,placement(...heavy)===placement(0,t));
+    b.onclick=()=>{heavy=[0,t];preview=heavy.slice();layer=1;focus=0;geometry();refresh();doc.querySelector('[data-pos="'+t+'"]').focus({preventScroll:true})};
+   });
+  }
+  say('meaning',cfg.taps?'Weight 24. The first twelve readings are pair sums S and right values R. Direct taps read the original minus ends before the update.':cfg.twice?'S sums each pair. R reads the minus end. Primed readings use weight 25 on the same input. Ordinary readings use 24.':(cfg.mixed?'Ten weights of 2 and two of 3. ':'Weight 24 everywhere. ')+'S adds a pair. R reads its minus end.'+(cfg.total?' Σ carries the sum of all twelve readings.':''));
+  $('clear').disabled=missing<0;
+  $('guess').hidden=missing<0;$('try').hidden=missing<0;
+  $('entry').hidden=missing<0;
+  let help=missing<0?'Select one channel to simulate a known outage. The decoder below uses all readings for now.':'Predict the lost value or select Reconstruct. Clock '+p+' uses values 0 through '+(p-1)+'.';
+  if(missing>=0&&cfg.total){
+   const rest=mod(sum(d.seen.slice(0,12).filter(t=>t!==null)),p);
+   help=missing===12?'Add all twelve readings and wrap around clock '+p+'.':'The other eleven readings sum to '+rest+' on clock '+p+'. Subtract this from the total '+d.seen[12]+'.';
+  }
+  say('question',help);say('rank',d.rank+' / 12');say('count',fmt(d.count));$('count').className=(d.free?'gold':'mint')+(String(d.count).length>10?' long':'');
+  say('outcome',d.free?(d.determined?'One reading is certain, many messages fit':'More than one message fits'):'The sender can be identified');
+  say('reason',d.free?'The surviving readings leave '+d.free+' free '+(d.free===1?'input':'inputs')+'. Each has '+p+' choices. Select Another answer to see a different message that fits the same evidence.':'The surviving readings contain twelve independent equations. The decoder reconstructs the input without seeing the sender. Compare them to verify every value.');
+  strip();viewport();messages();formula();comparison();dual();
+ }
+ function preset(i){
+  [mode,p,missing]=scenarios[i];heavy=[0,5];preview=[0,5];n=6;focus=missing>=0?missing%12:0;layer=i===3?1:0;face=side=initialFace;
+  message=sender.slice();resetEditor();set('dualClock',p);set('dualNode',0);set('dualWeight',24);geometry();refresh();
+ }
+ function geometry(){
+  const [a,b]=preview,det=pairDet(a,b);
+  set('first',a);set('second',b);
+  for(const i of V){$('first').options[i].disabled=i===b;$('second').options[i].disabled=i===a}
+  all('[data-dist]').forEach(btn=>press(btn,placement(0,Number(btn.dataset.dist))===placement(a,b)));
+  all('[data-pair]').forEach(btn=>press(btn,btn.dataset.pair===[Math.min(a,b),Math.max(a,b)].join(',')));
+  say('separation',names[a]+' and '+names[b]+' · '+placement(a,b));
+  say('det','Determinant '+det);
+  $('det').className='big '+(det===1n?'mint':det===0n?'coral':'gold');
+  say('consequence',det===1n?'This placement preserves the message on every prime clock. Add the total to survive any one known missing reading.':det===0n?'A nonzero change disappears on every prime clock. A downstream total cannot bring it back.':'Only clock 13 loses information in this network. Load the design and try clock 13, then 23.');
+  drawMap($('layout'),pairWeights(a,b),preview,a,side,'Weights');
+  $('layout').setAttribute('aria-label',names[a]+' and '+names[b]+' at weight 3. All other vertices at 2. '+placement(a,b)+'. Determinant '+det+'.');
+ }
+ function attest(){
+  const i=num('cert'),sys=equipment('taps'),u=certificate(i);
+  put('minors',u.minors.map((m,k)=>'<p><b>Set '+(k+1)+'</b> &nbsp; '+m.subset.map(j=>sys.labels[j]).join(' · ')+'<br><span class="gold">Determinant '+fmt(m.det)+'</span></p>').join('')+'<p class="mint">Greatest common divisor = '+u.gcd+'. Every prime is covered.</p>');
+ }
+ function dual(){
+  const q=num('dualClock'),i=num('dualNode'),c=num('dualWeight'),input=message.map(k=>k%q),v=input[i],s=sum(neighbors[i].map(j=>input[j]));
+  const u=mod(c*v+s,q),w=mod((c+1)*v+s,q);
+  put('duo',[['Weight '+c,u,c+' × '+v+' + '+s],['Weight '+(c+1),w,(c+1)+' × '+v+' + '+s],['Recovered '+names[i],mod(w-u,q),w+' − '+u]].map(([label,n,formula],i)=>'<div><div class="micro">'+label+'</div><div class="big '+(i===2?'mint':'gold')+'">'+n+'</div><p class="small">'+formula+' ≡ '+n+'</p></div>').join(''));
+  say('difference','('+String(c+1)+'x + neighbors) − ('+c+'x + neighbors) = x');
+  say('dualNote','At '+names[i]+' the five neighbors sum to '+s+' before reduction. The original input is '+v+' on clock '+q+'. These are the vertex values after undoing the paired meter. This small comparison has its own clock, and uses the sender above.');
+ }
+ function resetEditor(){V.forEach(i=>set('input'+i,message[i]));say('inputStatus','')}
+ function edit(){
+  const z=V.map(i=>$('input'+i).valueAsNumber);
+  if(!z.every(i=>Number.isInteger(i)&&i>=0&&i<=9999)){say('inputStatus','Enter all twelve whole numbers from 0 to 9,999.');return}
+  message=z;refresh();say('inputStatus','Sent. Values above the clock wrap around. The decoder has updated.');
+ }
+ function quiz(i){
+  quizIndex=i;let level=0;
+  const [ask,answers,correct,hints,why]=tutorials[i];
+  say('qnum','Question '+(i+1)+' of '+tutorials.length);say('quiz',ask);say('feedback','');$('next').disabled=true;$('hint').disabled=false;
+  say('next',i===tutorials.length-1?'Start again ↺':'Next question →');say('hint','Show a hint');
+  put('options',answers.map(s=>'<button>'+s+'</button>').join(''));
+  all('#options button').forEach((b,j)=>b.onclick=()=>{
+   all('#options button').forEach((a,k)=>press(a,k===j));
+   const ok=j===correct;
+   say('feedback',ok?'Correct. '+why:'Try again. '+hints[Math.min(level,1)]);
+   if(ok){$('next').disabled=false;$('hint').disabled=true;all('#options button').forEach((a,k)=>{if(k!==j)a.disabled=true})}
+  });
+  $('hint').onclick=()=>{say('feedback',hints[level++]);$('hint').disabled=level===2;say('hint',level===1?'One more hint':'Hints shown')};
+ }
+ function reset(){all('details').forEach(el=>el.open=false);preset(0);set('cert',0);attest();quiz(0);if(!$('check').disabled)say('result','')}
+ put('mode',options(modeNames,modes));put('clock',options(primes));put('dualClock',options(primes));put('dualWeight',options(range(33)));
+ for(const ref of ['focus','first','second','dualNode'])put(ref,options(names,V));
+ put('cert',options(equipment('taps').labels,range(18)));
+ put('inputs',V.map(i=>'<label>'+names[i]+'<input type="number" id="input'+i+'" step="1" min="0" max="9999"></label>').join(''));
+ put('catalog',['Adjacent','Two edges apart','Opposite'].map(kind=>{
+  const list=catalogue.filter(k=>k.kind===kind);
+  return '<div class="micro">'+kind+' · '+list.length+' pairs · det '+list[0].det+'</div>'+list.map(k=>'<button data-pair="'+k.a+','+k.b+'">'+names[k.a]+' '+names[k.b]+'</button>').join('')
+ }).join(''));
+ all('[data-pair]').forEach(b=>b.onclick=()=>{preview=b.dataset.pair.split(',').map(Number);geometry();jump('geometry')});
+ all('[data-dist]').forEach(b=>b.onclick=()=>{preview=[0,Number(b.dataset.dist)];geometry()});
+ for(const id of ['first','second'])$(id).onchange=()=>{preview=[num('first'),num('second')];geometry()};
+ $('turn').onclick=()=>{side=(side+1)%faces.length;geometry()};
+ $('rotate').onclick=()=>{face=(face+1)%faces.length;viewport()};
+ $('install').onclick=()=>{mode='coded';heavy=preview.slice();layer=1;missing=1;focus=heavy[0];refresh();jump('experiments')};
+ $('focus').onchange=()=>{focus=num('focus');viewport()};
+ $('map').onclick=e=>{
+  const box=$('map').getBoundingClientRect(),u=(e.clientX-box.left)*560/box.width,v=(e.clientY-box.top)*430/box.height;
+  const distances=project(face).map(([a,b])=>Math.hypot(a-u,b-v)),dist=Math.min(...distances);
+  if(dist<34){focus=distances.indexOf(dist);viewport()}
+ };
+ all('[data-case]').forEach((b,i)=>b.onclick=()=>preset(i));
+ all('[data-layer]').forEach((b,i)=>b.onclick=()=>{layer=i;viewport()});
+ $('mode').onchange=()=>{mode=val('mode');if(mode==='mixed'||mode==='coded')heavy=preview.slice();layer=0;refresh()};
+ $('clock').onchange=()=>{p=num('clock');refresh()};
+ $('clear').onclick=()=>{missing=-1;layer=0;refresh()};
+ $('try').onclick=checkGuess;$('guess').onkeydown=e=>{if(e.key==='Enter')checkGuess()};
+ $('reveal').onclick=reveal;
+ $('other').onclick=()=>{second=!second;messages()};
+ $('inspect').onclick=()=>{comp=!comp;messages()};
+ $('apply').onclick=edit;$('zeros').onclick=()=>{message=zero();resetEditor();refresh()};$('example').onclick=()=>{message=sender.slice();resetEditor();refresh()};
+ for(const id of ['five','six'])$(id).onclick=()=>{mode='taps';n=id==='five'?5:6;missing=11+n;focus=5+n;layer=0;refresh()};
+ $('cert').onchange=attest;
+ for(const id of ['dualClock','dualWeight','dualNode'])$(id).onchange=dual;
+ $('loadPair').onclick=()=>{mode='twice';p=num('dualClock');focus=num('dualNode');missing=-1;layer=0;refresh();jump('experiments')};
+ $('next').onclick=()=>quiz((quizIndex+1)%tutorials.length);$('notesLink').onclick=()=>{$('guide').open=true};
+ $('reset').onclick=reset;$('check').onclick=()=>runChecks(doc);reset();
+}
+
+function requireTest(ok,label){if(!ok)throw Error(label)}
+function probeControls(doc){
+ const frame=doc.createElement('iframe');
+ frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;frame.title='Offline layout check';
+ frame.style.cssText='visibility:hidden;position:fixed;left:0;top:0;width:1280px;height:900px;pointer-events:none;border:0';
+ doc.body.appendChild(frame);
+ try{
+  const d=frame.contentDocument;
+  d.open();d.write('<!doctype html><html lang="en"><head><title>Lab checks</title></head><body>');d.close();
+  d.head.appendChild(d.importNode(doc.querySelector('style'),true));d.body.appendChild(d.importNode(doc.getElementById('top'),true));
+  const $=id=>d.getElementById(id),hit=q=>d.querySelector(q).click(),count=()=>Number($('count').textContent.replace(/,/g,''));
+  const change=(id,value)=>{$(id).value=String(value);$(id).onchange()};
+  init(d,true);
+  const ok=requireTest,txt=id=>$(id).textContent;
+  const demo=i=>hit('[data-case="'+i+'"]');
+  ok(count()===1&&txt('connected')==='12 / 13 online','Initial state');
+  $('guess').value='5';hit('#try');ok(txt('response').startsWith('Correct.'),'Clock 13 prediction');
+  hit('#inspect');ok(txt('comparison').includes('match'),'Recovered sender');
+  demo(1);hit('#reveal');hit('#other');ok(count()===6436343&&txt('response').includes('= 6.')&&d.querySelectorAll('.message').length===2,'Clock 23 alternatives');
+  hit('[data-out="12"]');hit('#reveal');ok(txt('response').includes('= 8.'),'Lost total');
+  demo(2);ok(count()===1&&txt('safe').startsWith('18 of 18'),'Six direct taps');
+  hit('#five');ok(txt('safe').startsWith('6 of 17')&&count()===23,'Fifth tap gone');hit('#six');change('cert',17);ok(txt('minors').includes('divisor = 1.'),'Certificate');
+  demo(3);hit('[data-pos="1"]');ok(count()===23,'Quick placement');hit('[data-pos="5"]');ok(count()===1,'Quick repair');hit('[data-dist="1"]');hit('#install');ok(txt('det')==='Determinant 0'&&count()===23,'Adjacent placement');
+  hit('[data-dist="6"]');hit('#install');change('clock',13);ok(txt('det')==='Determinant 13'&&count()===13,'Opposite placement');
+  hit('[data-dist="5"]');hit('#install');ok(count()===1&&txt('safe').startsWith('13 of 13'),'Two-edge placement');
+  demo(4);hit('[data-out="15"]');hit('#reveal');ok(count()===1&&txt('safe').startsWith('24 of 24'),'Two transmissions');
+  hit('#clear');ok($('clear').disabled,'All channels connected');change('dualWeight',0);change('dualClock',2);
+  hit('#loadPair');ok($('clock').value==='2'&&count()===1,'Round comparison');
+  $('editor').open=true;hit('#zeros');hit('[data-out="2"]');hit('#reveal');ok(txt('response').includes('= 0.'),'Zero as a reading');
+  $('input0').value='-2';hit('#apply');ok(txt('inputStatus').includes('whole'),'Invalid input');
+  $('input0').value='9';hit('#apply');hit('#inspect');ok(txt('comparison').includes('match'),'Editing an input');
+  for(const j of [2,3,2,3,2]){
+   hit('#hint');hit('#hint');ok($('hint').disabled,'Hints');
+   hit('#options button:nth-child('+j+')');ok(!$('next').disabled,'Prediction');hit('#next');
+  }
+  hit('#reset');ok(count()===1&&$('clock').value==='13','Reset');
+  const widths=[320,375,430,600,768,880,960,1280];
+  d.querySelectorAll('details').forEach(el=>el.open=true);
+  for(const w of widths){
+   frame.style.width=w+'px';frame.getBoundingClientRect();
+   const scrollbar=w-d.documentElement.clientWidth;
+   if(scrollbar>0&&scrollbar<32){frame.style.width=(w+scrollbar)+'px';frame.getBoundingClientRect()}
+   for(const j of [0,1,2,3,4]){
+    demo(j);if(j===1)hit('#other');if(j===4)change('clock',1019);
+    const vp=d.documentElement.clientWidth;
+    ok(Math.abs(vp-w)<=1&&d.documentElement.scrollWidth<=vp+1,'Layout '+w);
+    for(const id of ['map','layout'])ok($(id).getBoundingClientRect().width>218,'Diagram '+w);
+    for(const el of d.querySelectorAll('.panel,.switch,.cells,.metrics,.entry,.fields,button,canvas')){
+     if(!el.offsetWidth||el.closest('.scroll'))continue;
+     const rect=el.getBoundingClientRect();
+     ok(rect.left>=-1&&rect.right<=vp+1&&el.scrollWidth<=el.clientWidth+2,'Overflow '+w+' '+(el.id||el.className||el.innerText.slice(0,14)));
+    }
+   }
+  }
+  return widths.length;
+ }finally{frame.remove()}
+}
+async function runChecks(doc){
+ const output=doc.getElementById('result'),button=doc.getElementById('check'),ok=requireTest;
+ button.disabled=true;output.className='';output.textContent='Checking placements and outage proofs…';
+ const pause=()=>new Promise(resolve=>setTimeout(resolve,1));
+ try{
+  await pause();
+  const dist={};ok(faces.length===20&&edgeList.length===30,'Graph size');
+  for(const i of V)for(const j of V)ok(Boolean(A[i][j])===(Math.abs(sum(points[i].map((t,k)=>(t-points[j][k])**2))-4)<1e-8),'Graph wiring');
+  for(const q of pairs()){
+   ok(q.det===(q.kind==='Adjacent'?0n:q.kind==='Opposite'?13n:1n),'Pair '+q.a+' '+q.b);
+   dist[q.kind]=(dist[q.kind]||0)+1;
+  }
+  ok(dist.Adjacent===30&&dist.Opposite===6&&dist['Two edges apart']===30,'Separation counts');
+  for(let i=0;i<18;i++)ok(certificate(i).gcd===1n,'Surviving rows '+i);
+  let cases=0,outages=0,unique=0;const safe=standard.map(()=>0);
+  for(let k=0;k<primes.length;k++){
+   const p=primes[k],x=sender.map(t=>t%p),a=send(G,x,p),b=send(H,x,p),kx=send(K(eye),x,p);
+   ok(eq(kx,b.map((t,i)=>mod(t-a[i],p))),'Two rounds on '+p);
+   for(const [j,[mode,n]]of standard.entries()){
+    const cfg=equipment(mode,0,5,n);cases++;
+    for(let i=0;i<cfg.rows.length;i++){
+     const z=analyze(cfg,p,x,i);outages++;
+     if(!z.free){ok(eq(z.x,x)&&z.determined,'Decoder');safe[j]++;unique++}
+     else ok(z.alternative&&!eq(z.alternative,z.x),'Second input');
+     if(cfg.total)ok(z.determined,'Sum repair');
+    }
+   }
+   if(k%8===0){output.textContent='Testing single outages · '+fmt(outages)+' of 18,639';await pause()}
+  }
+  ok(cases===1197&&outages===18639&&eq(safe,[0,2184,2895,3078,0,2223,4104]),'Outage counts');
+  output.textContent='Testing controls and eight window widths…';await pause();
+  const widths=probeControls(doc);
+  output.className='mint';output.textContent='Math PASS · '+fmt(outages)+' single outages, '+fmt(unique)+' unique recoveries, 66 placements and 18 exact proof checks. Controls PASS · 5 examples and '+widths+' layout widths.';
+ }catch(e){output.className='coral';output.textContent='Check failed — '+e.message}
+ finally{button.disabled=false}
+}
+if(typeof document!=='undefined')init(document);
+
+</script></body></html>

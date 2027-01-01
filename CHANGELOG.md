@@ -1,5 +1,11 @@
 # Changelog
 
+## Companion Laboratories · Reconstruction Chamber · January 1, 2027
+
+- Compare alternative senders, direct input readings and two transmissions with different weights.
+- Explore the 66 placements of two heavier vertices and a design using 13 readings for one known erasure.
+- Add the fourth companion lab, sharing diagram, independent checks and homepage links.
+
 ## Companion Laboratories · The Silent Prime · January 1, 2027
 
 - Predict network and meter losses, compare 171 prime clocks and test the limits of changing one weight.

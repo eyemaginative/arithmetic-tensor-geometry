@@ -20,6 +20,10 @@ Open the [offline experiment](docs/labs/golden-network/index.html) and choose **
 
 Open the [offline lesson](docs/labs/the-silent-prime/index.html) and select **Run checks**. Use `node tests/test_the_silent_prime.js` to verify all 11,286 settings independently.
 
+[Reconstruction Chamber](https://eyemaginative.github.io/arithmetic-tensor-geometry/labs/reconstruction-chamber/) distinguishes repairing an erased reading from recovering the sender. A total can replace a lost reading while 6,436,343 messages still fit on clock 23. Give two vertices at distance two weight 3 and the rest weight 2. This network has determinant 1. With the sum-and-right meters and one extra total, it tolerates any one known scalar erasure on every prime clock.
+
+Open the [offline lesson](docs/labs/reconstruction-chamber/index.html) and choose **Run checks**. Run `node tests/test_reconstruction_chamber.js` independently to check all 66 placements, 18 outage certificates and 18,639 single-outage cases across 171 primes.
+
 ## The capstone
 
 Do equal cut ranks over the rationals guarantee equal cut ranks after reduction? Construct one integral tensor family, find a counterexample, and prove the exact criterion. Apply it to a pair of noiseless measurement devices. The default grid tests all 900 ordered pairs. A change of one sign increases the number of recoverable pairs from 576 to 675. The lesson explains why.
