@@ -2,11 +2,11 @@
 'use strict';
 const Prints=(()=>{
  const tau=2*Math.PI,{sin,cos}=Math;
- const ramps=[null,['#5cfff0','#79b9ff'],['#ffbb5e','#ffe0a4'],['#ff816c','#a2eafa'],['#66e6ff','#ffad4d'],['#db92ff','#65effd'],['#6ffdd1','#cf9afe'],['#67e7f7','#ffa951'],['#6cbfff','#ffb65a'],['#fc9855','#77fbea'],['#83eaff','#ffa06b'],['#71ffe1','#f691d8']];
- const family=['','Shared diagonals','Shadow prism','Relay lattice','Conjugate orbits','Branch fan','Triple measure','Tension prism','Index wheel','Product circuit','Deep sky survey','Recovery array'];
- const rareSet=new Set('1-3 2-5 3-3 3-7 3-14 3-20 4-2 4-4 4-9 4-12 5-6 5-11 5-14 6-6 6-10 6-14 7-2 7-3 8-1 8-4 9-3 9-5 9-6 10-4 10-5 10-6 11-3 11-5 11-6'.split(' '));
+ const ramps=[null,['#5cfff0','#79b9ff'],['#ffbb5e','#ffe0a4'],['#ff816c','#a2eafa'],['#66e6ff','#ffad4d'],['#db92ff','#65effd'],['#6ffdd1','#cf9afe'],['#67e7f7','#ffa951'],['#6cbfff','#ffb65a'],['#fc9855','#77fbea'],['#83eaff','#ffa06b'],['#71ffe1','#f691d8'],['#ff9758','#6dfff8']];
+ const family=['','Shared diagonals','Shadow prism','Relay lattice','Conjugate orbits','Branch fan','Triple measure','Tension prism','Index wheel','Product circuit','Deep sky survey','Recovery array','Star switchyard'];
+ const rareSet=new Set('1-3 2-5 3-3 3-7 3-14 3-20 4-2 4-4 4-9 4-12 5-6 5-11 5-14 6-6 6-10 6-14 7-2 7-3 8-1 8-4 9-3 9-5 9-6 10-4 10-5 10-6 11-3 11-5 11-6 12-3 12-5 12-6'.split(' '));
  function catalog(world){
-   return world.groups.flat().filter(r=>r.list!=='Studio'||r.key==='7-3'||r.key==='9-6'||r.key==='10-6'||r.key==='11-6').map((r,i)=>({...r,edition:i+1,rare:rareSet.has(r.key),name:r.key==='7-3'?'Balance the Prism':r.name,kind:r.key==='9-6'?'Spherical octant':family[r.wing]}))
+   return world.groups.flat().filter(r=>r.list!=='Studio'||r.key==='7-3'||r.key==='9-6'||r.key==='10-6'||r.key==='11-6'||r.key==='12-6').map((r,i)=>({...r,edition:i+1,rare:rareSet.has(r.key),name:r.key==='7-3'?'Balance the Prism':r.name,kind:r.key==='9-6'?'Spherical octant':family[r.wing]}))
  }
  function geometry(w,k){
   const V=[],E=[],F=[],put=(x,y,z=0,sz=.049,c=0)=>V.push([x,y,z,sz,c])-1;
@@ -76,6 +76,41 @@ const Prints=(()=>{
    });
    if(k===1){let a=put(-.51,-.83,.24,.03);for(let [x,y] of [[-.08,-.39],[-.24,-.13],[.18,.14],[.04,.34],[.44,.77]]){let b=put(x,y,.24,.03);edge(a,b,0,2.5);a=b}}
    loop(band(8,.25,.14,0,.035),0,1.4);
+  }else if(w===12){
+    // Two paths on a torus. The knots, crossing points, gates and clock rings encode the mission.
+    const braid=(turns,folds,rad,height,count,c,phase=0)=>{
+      const q=[];
+      for(let i=0;i<count;i++){
+       const a=tau*i/count,b=a*folds+phase;
+       q.push(v(a*turns+off,rad+.16*cos(b),height*sin(b),i%(count/6)===0?.069:.012,c))
+      }
+      loop(q,c,1.9);return q
+    };
+    if(k===0||k===1){
+      for(let i=0;i<2;i++){
+       const strand=braid(1,i===1&&k===1?-2:2,.61,.35,48,i,i*Math.PI);
+       for(let j=i*6;j<48;j+=12)edge(strand[j],star,i,1.4);
+      }
+      loop(band(k===0?5:7,.9,-.04,.2,.058,1),2,1.4)
+    }else if(k===2){
+     for(let i=0;i<3;i++)braid(1,3,.6,.4,54,i,2*Math.PI*i/3);
+     loop(band(7,.28,.12,0,.032),0)
+    }else if(k===3){
+     const grid=Array.from({length:25},(_,i)=>put((i%5-2)*.285,(Math.floor(i/5)-2)*.285,.3*cos(tau*i/5),.048,i%2));
+     grid.forEach((a,i)=>{if(i%5!==4)edge(a,grid[i+1],1);if(i<20)edge(a,grid[i+5]);if(i%5===2)edge(a,star,2)});
+     loop(band(5,.91,-.24,tau/4,.07),2,1.5)
+    }else if(k===4){
+      const a=band(5,.75,.29,0,.085),b=band(9,.73,-.34,0,.034,1);
+      loop(a,0,2.3);loop(b,1);b.forEach((p,i)=>{edge(p,a[Math.round(5*i/9)%5],2);edge(p,star,1)});
+      a.forEach((p,i)=>edge(p,a[(i+2)%5],0,1.5))
+    }else if(k===5){
+      const a=band(5,.53,.48,0,.073),b=band(7,.74,-.33,0,.062,1);
+      loop(a,0,1.7);loop(b,1,1.7);a.forEach((p,i)=>edge(p,star));b.forEach((p,i)=>edge(p,a[(i*3)%5],1));
+      braid(1,5,.73,.12,60,0)
+    }else{
+      const a=band(12,.85,0,.13,.044,0);a.forEach((p,i)=>{edge(p,a[(i+5)%12],2);if(i%2===0)edge(p,star)});
+      braid(2,3,.52,.51,96,1);braid(2,3,.52,.51,96,0,Math.PI)
+    }
   }else if(w===11){
     // The design evolves from crossed filters to a reconstruction grid.
     const rim=band(48,.87,0,-.12,0);loop(rim,2,1.2);

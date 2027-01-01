@@ -151,5 +151,8 @@ const Wings=[
 },{
  n:11,title:'Recovery Array',names:['Ghost Channel','Mirror Hull','Safe Margin','The Spare Dish','Double Count','Reverse Feed','Array Lab'],
  main:6,extra:0,role:'Recovery tool',hue:'#89f9d9'
+},{
+ n:12,title:'Star Switchyard',names:['First Crossing','Return Ticket','Silent Courier','One-Way Glass','Short Line','Two Clocks','Orbit Engine'],
+ main:6,extra:0,role:'Switchyard tool',hue:'#ffb080'
 }];
 if(typeof module!=='undefined')module.exports=Wings;
