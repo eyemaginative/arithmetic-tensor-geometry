@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-wing="13"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Antipode Relay · Meridian | ATG Games</title>
+<link rel="canonical" href="https://eyemaginative.github.io/arithmetic-tensor-geometry/games/meridian/antipode-relay/">
+<meta name="description" content="Recover a missing signal and bring two ships home. Explore opposite points, compass turns and paths around a sphere in Wing 13.">
+<meta property="og:site_name" content="Arithmetic Tensor Geometry">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Antipode Relay · Meridian | ATG Games">
+<meta property="og:description" content="Recover a missing signal and bring two ships home. Explore opposite points, compass turns and paths around a sphere in Wing 13.">
+<meta property="og:url" content="https://eyemaginative.github.io/arithmetic-tensor-geometry/games/meridian/antipode-relay/">
+<meta property="og:image" content="https://eyemaginative.github.io/arithmetic-tensor-geometry/games/meridian/antipode-relay.jpg">
+<meta property="og:image:secure_url" content="https://eyemaginative.github.io/arithmetic-tensor-geometry/games/meridian/antipode-relay.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="The Lost Convoy in Antipode Relay. Two ships orbit a planet and one has lost its signal.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Antipode Relay · Meridian | ATG Games">
+<meta name="twitter:description" content="Recover a missing signal and bring two ships home. Explore opposite points, compass turns and paths around a sphere in Wing 13.">
+<meta name="twitter:image" content="https://eyemaginative.github.io/arithmetic-tensor-geometry/games/meridian/antipode-relay.jpg">
+<meta name="twitter:image:alt" content="The Lost Convoy in Antipode Relay. Two ships orbit a planet and one has lost its signal.">
+<base href="/arithmetic-tensor-geometry/games/meridian/">
+<style>
+@font-face{font-family:Title;src:url('../shared-index-workshop/Title.ttf')}
+@font-face{font-family:Sans;src:url('../shared-index-workshop/Sans.ttf')}
+@font-face{font-family:Mono;src:url('../shared-index-workshop/Mono.ttf')}
+:root{color-scheme:dark;--gold:#ffe5ac;--mint:#75ffe1;--bg:#061325;--dim:#bbcbde;--ink:#091a27;--edge:#9ebfc363}
+*{box-sizing:border-box}body{margin:0;background:#030b19;color:#fff7e0;font:clamp(14px,1.21vw,20px) Sans,Arial,sans-serif;overflow:hidden}
+[hidden]{display:none!important}canvas,#walk{position:fixed;inset:0;width:100%;height:100%;touch-action:none;user-select:none}#glass{cursor:grab}#glass:active{cursor:grabbing}
+button,a{font:inherit;color:#f7faff;background:#0a1a2eea;border:1px solid #899ca76b;border-radius:.52em;cursor:pointer;text-decoration:none;padding:.62em .92em;white-space:nowrap}
+button:hover,a:hover,button:focus-visible,a:focus-visible{color:var(--gold);border-color:var(--gold);background:#1b3950;outline:none}
+button.selected,.primary{background:linear-gradient(#aeffee,#5bd9c6);color:var(--ink);border-color:#aeffe6;box-shadow:0 0 18px #2fe0c328}
+kbd,small,.mono{font:clamp(11px,.93vw,16px) Mono,Consolas,monospace;color:var(--mint)}
+kbd{border:1px solid #86b6c571;padding:.15em .28em;border-radius:4px;color:inherit;margin-left:.5em;background:#657f9a22}
+header,footer,#bar,.tools,.row{display:flex;align-items:center;justify-content:space-between;gap:.6em}
+header,footer{position:absolute;left:0;right:0;padding:1.12em 1.7em;pointer-events:none}
+header{top:0;background:linear-gradient(#020914fa,transparent);align-items:flex-start}
+button,a{pointer-events:auto}h1,h2,h3{font:normal 2em/1.07 Title,Georgia,serif;margin:.1em 0;color:var(--gold)}
+h1{font-size:1.78em}h2{font-size:2.65em}h3{font-size:2.1em}p{margin:.3em 0;line-height:1.4}
+footer{bottom:0;padding-top:3em;background:linear-gradient(transparent,#030d1bf2 37%,#030b19);align-items:flex-end}
+footer .tools{flex-wrap:wrap;justify-content:end}.mono{color:var(--dim)}
+#title{margin:3px 0 5px}#gps{max-width:63vw;text-shadow:0 1px 4px #030916}
+#info{color:#fff1c2;font-size:1.05em}#status{color:#73fce8}
+#badge{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);max-width:82vw;padding:1.1em 1.7em;border:1px solid var(--gold);border-radius:.65em;background:#051326f6;text-align:center}
+#bar{position:absolute;left:0;right:0;top:0;height:48px;padding:0 14px;background:linear-gradient(#0e1e32,#071527);border-bottom:1px solid #d5ae6d7a;font-size:clamp(12px,1vw,17px)}
+#bar button{padding:6px 14px}#current{color:var(--gold)}#chip{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mint)}
+iframe{position:absolute;top:48px;left:0;border:0;width:100%;height:calc(100% - 48px);background:#030b19}
+#walk[hidden]{display:block!important;visibility:hidden;pointer-events:none}#memo{position:fixed;inset:0;background:#030b18d9;display:grid;place-items:center;z-index:7}#memo article{max-width:810px}#memo p{margin:.36em 0 1.26em;color:#eff5fe}#chart{position:absolute;inset:0;background:#010915bc;display:grid;place-items:center;backdrop-filter:blur(8px);z-index:5}
+article{background:linear-gradient(135deg,#13243b,#05111e 75%);width:min(1070px,95vw);border:1px solid #b39863;box-shadow:0 0 65px #0008;border-radius:18px;max-height:95vh;overflow:auto;padding:clamp(15px,2.2vw,34px)}
+#wings,#rooms{display:grid;gap:9px;grid-template-columns:repeat(3,1fr);margin:.9em 0}
+#wings button{font-size:.91em;padding:.68em .6em}
+#rooms{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:45vh;overflow:auto;margin-bottom:18px}
+#rooms button{display:flex;align-items:center;justify-content:space-between;text-align:left;font-size:.88em;padding:10px 13px;white-space:normal;gap:8px;min-height:3.15em}
+#rooms small{font-size:.85em;line-height:1.2;text-align:right;color:inherit}button.sealed{background:#071322;color:#93a7bd}
+#caption{color:var(--dim);font-size:.87em;line-height:1.38}
+@media(max-height:660px){header,footer{font-size:13px;padding:12px 17px}h2{font-size:1.9em}.mono{font-size:11px}footer{background:linear-gradient(transparent,#030d1bf7 22%);padding-top:1.6em}}
+@media(max-width:880px){h1{font-size:1.22em}#chip{font-size:11px}.tools{gap:5px}button,a{padding:.54em}.mono{font-size:11px}header,footer{padding:12px}.tools kbd{display:none}#wings{grid-template-columns:repeat(2,1fr)}#rooms{grid-template-columns:1fr}#gps{max-width:63vw}h2{font-size:1.8em}}
+</style><style>#wings button:last-child{background:linear-gradient(90deg,#0c2534,#15424b,#0c2534);grid-column:auto;color:#86fce4;border-color:#4c9e92}#wings button.selected:last-child{border-color:#ffd581;color:#ffe2b6}</style><link rel="stylesheet" href="Player/cabinet.css?v=r13"><style>
+#lighter {position:fixed;bottom:16%;left:50%;transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:.85em;font-size:clamp(13px,1.1vw,18px)}
+#lighter a:first-child {color:#85ffe3}
+@media(max-width:620px){#lighter{font-size:12px;gap:.3em}}
+</style><style>@media(min-width:1070px){#wings{grid-template-columns:repeat(5,1fr)}#wings button{white-space:normal;font-size:.88em}}</style></head>
+<body>
+<main id="walk">
+<canvas id="unity" data-edition="3d" hidden tabindex="-1"></canvas><canvas tabindex="-1" id="glass" aria-label="First person observation gallery. W walks toward a chamber. Drag to turn."></canvas>
+<header><div><small>ATG &nbsp; / &nbsp; THE LABORATORY</small><h1>Meridian Orbital Observatory</h1></div><div class="tools"><button id="observe">Inspect <kbd>G</kbd></button><button id="cards">ATG Terminal <kbd>C</kbd></button><button id="profile">Profile <kbd>P</kbd></button><button id="map">Map <kbd>M</kbd></button><button id="mute">Audio on <kbd>U</kbd></button><a id="practice" href="practice.html">Practice &amp; music</a></div></header>
+<footer><div id="gps"><small id="position"></small><h2 id="title"></h2><p id="info" role="status">Hold W to walk through the arch.</p><p class="mono">WASD walk &nbsp; Shift run &nbsp; Drag or J / L turn &nbsp; F face door &nbsp; Wheel zoom · 0 reset · <span id="mag">100%</span></p></div>
+<div class="tools"><button id="prev" aria-label="Aim at previous room">←</button><button id="next" aria-label="Aim at next room">→</button><button class="primary" id="go">Walk in <kbd>Enter</kbd></button></div></footer>
+</main>
+<section id="inside" hidden><div id="bar"><strong id="current"></strong><span id="chip" role="status"></span><div class="tools"><button id="pin" hidden>Pin <kbd>I</kbd></button><button id="chartOpen">Map <kbd>M</kbd></button><button id="out">Gallery <kbd>Y</kbd></button></div></div>
+<iframe id="bay" title="Chamber instruments" allow="autoplay"></iframe></section>
+<div id="badge">Opening Meridian…</div>
+<section role="dialog" aria-modal="true" aria-labelledby="mapTitle" id="chart" hidden><article>
+<div class="row"><div><small id="count"></small><h3 id="mapTitle">Station map</h3></div><button id="close">Return <kbd>Esc</kbd></button></div>
+<div id="wings"></div><p id="caption"></p><div id="rooms"></div>
+<div class="row"><span id="save" class="mono"></span><button id="resume" class="primary">Resume route</button></div>
+</article></section>
+<section hidden id="memo" role="dialog" aria-modal="true" aria-labelledby="memoTitle"><article><small id="power"></small><h3 id="memoTitle">Compare readings</h3><small>PINNED</small><p id="then"></p><small>NOW</small><p id="now"></p><div class="row"><button id="repin">Pin current</button><button id="dismiss" class="primary">Return <kbd>Esc</kbd></button></div></article></section>
+<style>
+#observe{touch-action:manipulation}
+#walk.study>header,#walk.study>footer{visibility:hidden}
+#study{position:fixed;inset:0;z-index:6;background:linear-gradient(90deg,#04101f91,transparent 28%,transparent 72%,#04101f80),linear-gradient(#030918b8,transparent 21%,transparent 74%,#030c1df2);cursor:grab;touch-action:none;user-select:none}
+#study[dragging]{cursor:grabbing}
+#study .study-head,#study .study-foot{display:flex;position:absolute;left:1.7em;right:1.7em;justify-content:space-between;align-items:flex-start;gap:.6em}
+#study .study-head{top:1.3em}
+#study .study-foot{bottom:1.3em;align-items:flex-end}
+#study h2{font-size:clamp(25px,2.35vw,48px);text-shadow:0 2px 7px #04111e}
+#study-info{max-width:min(37ch,32vw);letter-spacing:.005em;text-shadow:0 2px 3px #061120;font-size:clamp(14px,1.1vw,19px);padding:.95em 1.15em;border-left:2px solid var(--gold);background:linear-gradient(100deg,#061221ed,#06122191);line-height:1.45}
+#study-info p{margin:0}
+#study .studio-actions{display:grid;justify-items:end;gap:.46em}
+#study .studio-actions span{font-size:.84em;text-shadow:1px 1px 4px #041224}
+#study button{background:#071425eb}
+#study button:hover,#study button:focus-visible{background:#15384b}
+#study .study-head button{border-color:#81eadb;color:var(--mint)}
+#study-name{background:#05122376;padding:.1em .32em .22em 0}
+#study button[aria-pressed=true]{border-color:#79ecdb}
+@media(max-width:1100px){#observe kbd{display:none}#walk header h1{font-size:1.48em}}
+@media(max-width:920px),(max-aspect-ratio:13/10){
+ #walk header .tools{flex-wrap:wrap;justify-content:flex-end}
+ #study-info{max-width:none;font-size:13px;line-height:1.33;padding:.4em .65em}
+ #study .study-foot{display:grid;grid-template-columns:1fr;bottom:1em;left:1em;right:1em}
+ #study .study-head{left:1em;right:1em;top:1em}
+ #study .studio-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+ #study .studio-actions span{font-size:.93em}
+ #study button{font-size:.9em}
+}
+@media(max-width:600px),(max-height:480px){#study .studio-actions span,#study kbd{display:none}#study h2{font-size:1.5em}
+ #study .studio-actions{justify-content:center}#study small{font-size:11px}}
+</style>
+<section id="study" hidden role="dialog" aria-modal="true" aria-labelledby="study-name" aria-describedby="study-text">
+  <div class="study-head">
+    <div><small id="study-where"></small><h2 id="study-name"></h2></div>
+    <button id="study-exit">Gallery <kbd>G</kbd></button>
+  </div>
+  <div class="study-foot">
+    <div id="study-info"><p id="study-text"></p></div>
+    <div class="studio-actions">
+      <span>Drag or use the arrow keys to rotate</span>
+      <div class="tools"><button id="study-spin" aria-pressed="false">Spin <kbd>Space</kbd></button>
+      <button id="study-reset">Reset view <kbd>R</kbd></button></div>
+    </div>
+  </div>
+</section>
+
+<nav id="lighter" aria-label="Other ways to play"><a href="gallery.html#13">Use the 2D gallery</a><a href="../three-receivers/">Three Receivers</a></nav>
+<audio id="radio" preload="none" loop></audio>
+<div id="sight" hidden></div><div id="claim" hidden role="status"><canvas id="earnedArt"></canvas><div><small id="cardLabel"></small><b id="cardName"></b><span>Gallery · C for cards</span></div></div>
+<section id="vault" hidden role="dialog" aria-modal="true" aria-labelledby="cabTitle"><article><div class="row"><div><small id="cabSub"></small><h2 id="cabTitle"></h2></div><button id="cabClose">Gallery <kbd>Esc</kbd></button></div><div id="cabBody"></div></article></section>
+<script src="Player/rules7.js?v=r13"></script>
+<script src="../../assets/js/atg07.js?v=r13"></script>
+<script src="../../assets/js/atg09.js?v=r13"></script>
+<script src="Player/rules8.js?v=r13"></script>
+<script src="../../assets/js/atg10.js?v=r13"></script>
+<script src="Player/forge-rules.js?v=r13"></script>
+<script src="../../assets/js/atg11.js?v=r13"></script><script src="Player/probe-rules.js?v=r13"></script>
+<script src="../../assets/js/atg05.js?v=r13"></script>
+<script src="../../assets/js/atg08.js?v=r13"></script>
+<script src="../../assets/js/atg12.js?v=r13"></script>
+<script src="Player/array-rules.js?v=r13"></script>
+<script src="Player/switch-rules.js?v=r13"></script>
+<script src="Player/relay-rules.js?v=r13"></script>
+<script src="Player/plaques.js?v=r13"></script>
+<script src="Player/profiles.js?v=r13"></script>
+<script src="Player/prints.js?v=r13"></script>
+<script src="Player/album.js?v=r13"></script>
+<script src="Player/cabinet.js?v=r13"></script>
+<script src="Player/optics.js?v=r13"></script>
+<script src="Player/registry.js?v=r13"></script>
+<script src="Player/route.js?v=r13"></script>
+<script src="Player/gallery.js?v=r13"></script>
+<script src="Build/Web.loader.js?v=r13"></script>
+<script src="Player/unity.js?v=r13"></script>
+<script src="Player/station-geometry.js?v=r13"></script>
+</body></html>

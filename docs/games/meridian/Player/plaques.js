@@ -30,7 +30,7 @@ const Plaques=(()=>{
    }
    function seal(x,y,size){
     c.save();c.translate(x,y);c.scale(size/100,size/100);
-    const n=[0,4,3,5,6,3,5,3,9,7,5,6,8][r.wing],phase=[0,1,1,2,1,3,1,2,1,1,3,2,3][r.wing];
+    const n=[0,4,3,5,6,3,5,3,9,7,5,6,8,10][r.wing],phase=[0,1,1,2,1,3,1,2,1,1,3,2,3,4][r.wing];
     const uv=(i,d,offset=0)=>[Math.sin(tau*i/n+offset)*d,-Math.cos(tau*i/n+offset)*d];
     disc(0,0,95,'#051526',2,true);disc(0,0,94,gold,2);disc(0,0,89,ink,1);disc(0,0,75,'#a69576',1);
     for(let k=0;k<48;k++){const a=k*tau/48,d=k%4?84:79;line(d*Math.cos(a),d*Math.sin(a),88*Math.cos(a),88*Math.sin(a),k%4?bronze:gold,k%4?1.3:2)}

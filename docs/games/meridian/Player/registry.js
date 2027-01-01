@@ -154,5 +154,8 @@ const Wings=[
 },{
  n:12,title:'Star Switchyard',names:['First Crossing','Return Ticket','Silent Courier','One-Way Glass','Short Line','Two Clocks','Orbit Engine'],
  main:6,extra:0,role:'Switchyard tool',hue:'#ffb080'
+},{
+ n:13,title:'Antipode Relay',names:['The Lost Convoy','Mirror Chorus','Blind Frequency','Same Address','Borrowed North','False Home','Sky Loom'],
+ main:6,extra:0,role:'Relay instrument',hue:'#82f9ff'
 }];
 if(typeof module!=='undefined')module.exports=Wings;

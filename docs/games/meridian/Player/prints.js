@@ -2,11 +2,11 @@
 'use strict';
 const Prints=(()=>{
  const tau=2*Math.PI,{sin,cos}=Math;
- const ramps=[null,['#5cfff0','#79b9ff'],['#ffbb5e','#ffe0a4'],['#ff816c','#a2eafa'],['#66e6ff','#ffad4d'],['#db92ff','#65effd'],['#6ffdd1','#cf9afe'],['#67e7f7','#ffa951'],['#6cbfff','#ffb65a'],['#fc9855','#77fbea'],['#83eaff','#ffa06b'],['#71ffe1','#f691d8'],['#ff9758','#6dfff8']];
- const family=['','Shared diagonals','Shadow prism','Relay lattice','Conjugate orbits','Branch fan','Triple measure','Tension prism','Index wheel','Product circuit','Deep sky survey','Recovery array','Star switchyard'];
- const rareSet=new Set('1-3 2-5 3-3 3-7 3-14 3-20 4-2 4-4 4-9 4-12 5-6 5-11 5-14 6-6 6-10 6-14 7-2 7-3 8-1 8-4 9-3 9-5 9-6 10-4 10-5 10-6 11-3 11-5 11-6 12-3 12-5 12-6'.split(' '));
+ const ramps=[null,['#5cfff0','#79b9ff'],['#ffbb5e','#ffe0a4'],['#ff816c','#a2eafa'],['#66e6ff','#ffad4d'],['#db92ff','#65effd'],['#6ffdd1','#cf9afe'],['#67e7f7','#ffa951'],['#6cbfff','#ffb65a'],['#fc9855','#77fbea'],['#83eaff','#ffa06b'],['#71ffe1','#f691d8'],['#ff9758','#6dfff8'],['#65fff2','#df97ff']];
+ const family=['','Shared diagonals','Shadow prism','Relay lattice','Conjugate orbits','Branch fan','Triple measure','Tension prism','Index wheel','Product circuit','Deep sky survey','Recovery array','Star switchyard','Antipode relay'];
+ const rareSet=new Set('1-3 2-5 3-3 3-7 3-14 3-20 4-2 4-4 4-9 4-12 5-6 5-11 5-14 6-6 6-10 6-14 7-2 7-3 8-1 8-4 9-3 9-5 9-6 10-4 10-5 10-6 11-3 11-5 11-6 12-3 12-5 12-6 13-0 13-4 13-5 13-6'.split(' '));
  function catalog(world){
-   return world.groups.flat().filter(r=>r.list!=='Studio'||r.key==='7-3'||r.key==='9-6'||r.key==='10-6'||r.key==='11-6'||r.key==='12-6').map((r,i)=>({...r,edition:i+1,rare:rareSet.has(r.key),name:r.key==='7-3'?'Balance the Prism':r.name,kind:r.key==='9-6'?'Spherical octant':family[r.wing]}))
+   return world.groups.flat().filter(r=>r.list!=='Studio'||r.key==='7-3'||r.key==='9-6'||r.key==='10-6'||r.key==='11-6'||r.key==='12-6'||r.key==='13-6').map((r,i)=>({...r,edition:i+1,rare:rareSet.has(r.key),name:r.key==='7-3'?'Balance the Prism':r.name,kind:r.key==='9-6'?'Spherical octant':family[r.wing]}))
  }
  function geometry(w,k){
   const V=[],E=[],F=[],put=(x,y,z=0,sz=.049,c=0)=>V.push([x,y,z,sz,c])-1;
@@ -76,6 +76,32 @@ const Prints=(()=>{
    });
    if(k===1){let a=put(-.51,-.83,.24,.03);for(let [x,y] of [[-.08,-.39],[-.24,-.13],[.18,.14],[.04,.34],[.44,.77]]){let b=put(x,y,.24,.03);edge(a,b,0,2.5);a=b}}
    loop(band(8,.25,.14,0,.035),0,1.4);
+  }else if(w===13){
+   // A spherical cage and a second motif particular to each instrument.
+   const pole=put(0,0,.88,.09,1),south=put(0,0,-.88,.09,0),n=5+k;
+   const lat=(z,n,a,c)=>{let r=band(n,Math.sqrt(.77-z*z),z,a,.035,c);loop(r,c,1.4);return r};
+   const a=lat(.41,n,off,0),b=lat(-.41,n,off+tau/(2*n),1);
+   for(let j=0;j<n;j++){
+     edge(pole,a[j],2);edge(south,b[j],2);edge(a[j],b[j],0);edge(a[(j+1)%n],b[j],1)
+   }
+   if(!k){
+    for(let m of [0,1]){
+     let track=[];
+     for(let j=0;j<84;j++){
+      let u=j*tau/84,t=3*u+m*Math.PI;
+      track.push(v(u, .91+.07*cos(t),.29*sin(t),j===42*m?.107:.01,m))
+     }
+     loop(track,m,2.3);
+     // Receiver dishes at opposite ends of the braid.
+     const hoop=Array.from({length:12},(_,j)=>put(.74*(m*2-1),.23*sin(j*tau/12),.23*cos(j*tau/12),.024,m));
+     loop(hoop,m);for(const p of hoop)edge(p,track[m?0:42],m,1.3)
+    }
+   }else if(k===1){for(let s of [-1,1]){let ring=band(36,.58,s*.18,0,.014,1);loop(ring,1,2);ring.forEach((p,j)=>{if(j%4===0)edge(p,s>0?pole:south,0)})}}
+   else if(k===2){for(let j=0;j<n;j++)edge(a[j],b[(j+3)%n],1,2.5)}
+   else if(k===3){for(let j=0;j<3;j++){let q=Array.from({length:40},(_,i)=>put(.96*cos(i*tau/40)*cos(j*tau/3),.96*cos(i*tau/40)*sin(j*tau/3),.96*sin(i*tau/40),.017,j%2));loop(q,j%2,2)}}
+   else if(k===4){const points=[put(.95,0,0,.08,1),put(0,.95,0,.08,1),pole];for(let p of points)edge(p,star,1,4);loop(points,1,3)}
+   else if(k===5){let t=band(20,.99,0,.3,.041,0);t.forEach((p,i)=>edge(p,t[(i+9)%20],i%2,1.65))}
+   else{for(let d=0;d<3;d++){let t=Array.from({length:96},(_,i)=>v(i*tau/96,.82+.1*cos(i*tau/24+d*tau/3),.35*sin(i*tau/24+d*tau/3),.014,d));loop(t,d,2.5)}}
   }else if(w===12){
     // Two paths on a torus. The knots, crossing points, gates and clock rings encode the mission.
     const braid=(turns,folds,rad,height,count,c,phase=0)=>{

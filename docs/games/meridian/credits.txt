@@ -339,3 +339,6 @@ Wing 10 · Deep Sky Probe. Six investigations and Echo Atlas use the ATG-11 fini
 Wing 11 · Recovery Array. Six investigations and Array Lab use the finite models in ATG-12. The preview shows Ghost Channel. Array sky artwork and original music Signal Bloom were created for this release. All wings feature engraved signs and displays for the active observer.
 
 Wing 12 · Star Switchyard. Six routing challenges and Orbit Engine use matrix products, inversion, modular arithmetic and route costs. The preview shows First Crossing. Junction and Phase Runner are original artwork and music created for Meridian using OpenAI image generation and Sound.
+
+Wing 13 · Antipode Relay. The Lost Convoy connects Recovery Array and Star Switchyard. Later voyages explore opposite points, arithmetic and parallel transport on a sphere. The preview shows the expedition briefing. Umbriel and Twin Wake are original artwork and music created for Meridian with OpenAI image generation and Sound. The discussion of antipodal addresses was inspired by Griff Gurwell’s The Golden Geodesic as a Spherical Computer.
+https://ctftheory.com/golden-geodesic-spherical-computer/
