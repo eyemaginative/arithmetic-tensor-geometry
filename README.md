@@ -6,6 +6,12 @@ An independent, offline learning library about tensors, geometry, arithmetic and
 
 Open [the learning library](docs/index.html) after extracting the full archive. Start with ATG-01 or [jump to the capstone](docs/lessons/ATG-12/index.html). A modern browser with JavaScript and BigInt is sufficient. The labs use local assets, without tracking or external requests. Research links open external sources when selected.
 
+## Companion Laboratories
+
+[Spherical Computer](https://eyemaginative.github.io/arithmetic-tensor-geometry/labs/spherical-computer/) is the first independent extension of the twelve-lesson course. Fly a spherical triangle, compare two opposite docks and test where a pair of measurements loses information. The network challenge uses twelve vertices and six arithmetic settings.
+
+Open [the standalone lab](docs/labs/spherical-computer/index.html) offline and select **Run checks**. The lab uses no external scripts or stored player data. The proof, 90-second presentation and source credits are on the page. To compare all 48 network cases with the course arithmetic, run `node tests/test_spherical_computer.js` from the repository root.
+
 ## The capstone
 
 Do equal cut ranks over the rationals guarantee equal cut ranks after reduction? Construct one integral tensor family, find a counterexample, and prove the exact criterion. Apply it to a pair of noiseless measurement devices. The default grid tests all 900 ordered pairs. A change of one sign increases the number of recoverable pairs from 576 to 675. The lesson explains why.

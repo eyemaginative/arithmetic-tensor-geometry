@@ -1,5 +1,11 @@
 # Changelog
 
+## Companion Laboratories · Spherical Computer · January 1, 2027
+
+- Add a standalone flight, receiver and icosahedron experiment next to ATG-12. Keep the twelve numbered lessons, 96 worked exercises and Meridian releases intact.
+- Include offline checks, a 90-second demonstration, an exact arithmetic regression test and a 1200 × 630 sharing image.
+- Resolve the Meridian base URL and numerical gallery routes during local link verification.
+
 ## v0.12.0 — December 29, 2026
 
 - Complete the core curriculum with ATG-12, four interactive labs, an independent investigation, eight worked exercises and a computed 1200 × 630 preview.
