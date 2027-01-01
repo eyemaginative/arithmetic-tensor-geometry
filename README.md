@@ -11,6 +11,9 @@ Open [the learning library](docs/index.html) after extracting the full archive. 
 [Spherical Computer](https://eyemaginative.github.io/arithmetic-tensor-geometry/labs/spherical-computer/) is the first independent extension of the twelve-lesson course. Fly a spherical triangle, compare two opposite docks and test where a pair of measurements loses information. The network challenge uses twelve vertices and six arithmetic settings.
 
 Open [the standalone lab](docs/labs/spherical-computer/index.html) offline and select **Run checks**. The lab uses no external scripts or stored player data. The proof, 90-second presentation and source credits are on the page. To compare all 48 network cases with the course arithmetic, run `node tests/test_spherical_computer.js` from the repository root.
+[Golden Network](https://eyemaginative.github.io/arithmetic-tensor-geometry/labs/golden-network/) follows two messages from the vertices of the icosahedron to six paired meters. Hold the wiring and inputs fixed as you change the clock. At weight 24 with the sum-and-right meter, each attainable reading identifies a single input on clocks 2, 3, 5, 7, 11 and 13. On clock 23 the rank is seven, so each attainable reading admits 23⁵ = 6,436,343 inputs.
+
+Open the [offline experiment](docs/labs/golden-network/index.html) and choose **Run checks**. Run `node tests/test_golden_network.js` to test the model and inverse solver across 350 settings.
 
 ## The capstone
 

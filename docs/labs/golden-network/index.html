@@ -1,0 +1,968 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Network · ATG Companion Laboratory 02</title>
+<meta name="description" content="Follow two messages through a golden icosahedron. Change the arithmetic and recover every input consistent with a reading.">
+<link rel="canonical" href="https://eyemaginative.github.io/arithmetic-tensor-geometry/labs/golden-network/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Golden Network · Can two different messages look identical?">
+<meta property="og:description" content="Follow two messages through an icosahedron. Change the arithmetic to see which differences vanish and which inputs you can recover.">
+<meta property="og:url" content="https://eyemaginative.github.io/arithmetic-tensor-geometry/labs/golden-network/">
+<meta property="og:image" content="https://eyemaginative.github.io/arithmetic-tensor-geometry/assets/images/golden-network.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two messages differ at two vertices, then ten. Their final meter readings match.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Golden Network · Can two different messages look identical?">
+<meta name="twitter:description" content="Follow two messages through an icosahedron. Change the arithmetic to see which differences vanish and which inputs you can recover.">
+<meta name="twitter:image" content="https://eyemaginative.github.io/arithmetic-tensor-geometry/assets/images/golden-network.png">
+<meta name="twitter:image:alt" content="Two messages differ at two vertices, then ten. Their final meter readings match.">
+<style>
+:root{color-scheme:dark;--bg:#061520;--card:#0c2334;--line:#274458;--ink:#f4f7f7;--dim:#b5ccdc;--aqua:#76ebd8;--gold:#ffd285;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 0 0,#123247,transparent 65%) no-repeat,var(--bg);background-size:100% 1150px;color:var(--ink);font:16px/1.55 "Segoe UI","Helvetica Neue",Arial,sans-serif;overflow-wrap:anywhere}
+main{width:min(1176px,94%);margin:auto;padding:18px 0 60px}
+header,footer{padding:0 0 16px;border-bottom:1px solid var(--line)}
+.wordmark{font-size:15px;font-weight:550}.wordmark svg{color:var(--aqua)}.wordmark strong{font-size:18px;letter-spacing:.12em}
+.divide{border-right:1px solid #60829b;margin:0 13px}
+a{color:var(--aqua);text-underline-offset:.24em;text-decoration-thickness:1px}
+a:hover{color:var(--gold)}
+.skip,.sr{position:absolute;left:-12000px;width:1px;height:1px;overflow:hidden}
+.skip:focus{top:6px;left:6px;width:auto;height:auto;padding:9px;background:#042335;z-index:3}
+p{margin:.6em 0 1em;max-width:84ch;color:#d6e4ef}
+p:last-child{margin-bottom:0}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.split{justify-content:space-between}
+.utility,.endrow{column-gap:22px;font-size:14px}
+.utility a{text-decoration:none;color:var(--dim)}.utility a:hover{color:var(--aqua)}
+button,select,input{color:var(--ink);border-radius:7px;border:1px solid #3e6179;min-height:41px;padding:7px 13px;background:#102e43;font:560 14px/1.3 "Segoe UI","Helvetica Neue",Arial,sans-serif;cursor:pointer;min-width:0;max-width:100%}
+input{cursor:text}button:hover,select:hover{border-color:var(--aqua);background:#184059}button:disabled{opacity:.5;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #ffca70;outline-offset:3px}
+:target{scroll-margin-top:18px}
+button.solid,.trace{background:var(--aqua);color:#062228;border-color:var(--aqua);font-weight:680}
+button.solid:hover,.trace:hover{background:#aff8eb}
+.intro{display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-items:center;padding:32px 0 26px}
+.eyebrow,.micro,h2.eyebrow{font:600 12px/1.5 var(--mono);text-transform:uppercase;color:var(--aqua);letter-spacing:.115em}
+.micro{font-size:11px;letter-spacing:.075em;color:var(--dim)}
+h1,h2,h3{margin:0;font-weight:400;font-family:var(--serif);line-height:1.08}
+h1{font-size:clamp(41px,5.9vw,79px);letter-spacing:-.045em;margin:6px 0 0}
+h1 em{color:var(--gold);font-weight:400}
+h2{font-size:clamp(28px,3.4vw,43px);letter-spacing:-.025em;margin:7px 0}
+h2.eyebrow{margin:0}
+h3{font-size:clamp(23px,2.1vw,29px)}
+.lede{color:var(--dim);max-width:49ch;justify-self:end;font-size:17px}
+.lede strong{display:block;color:var(--ink);font-weight:590;font-size:19px;margin-bottom:4px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+nav button{display:flex;justify-content:center;align-items:center;gap:10px;padding:12px 6px;min-height:53px;background:none;border:0;border-radius:0;font-size:15px;font-weight:560}
+nav button span{font:500 13px var(--mono);color:var(--aqua)}
+nav button[aria-pressed=true]{background:#14394c;color:var(--gold);box-shadow:inset 0 -3px var(--gold)}
+nav button[aria-pressed=true] span{color:inherit}
+.prompt{padding-left:14px;border-left:2px solid var(--gold);margin:19px 0;line-height:1.45}
+#bench,.twocol,.examples{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+#bench{grid-template-columns:minmax(0,.98fr) minmax(0,1.06fr)}
+.instrument,.panel,details,article,#verify{border:1px solid var(--line);border-radius:14px;padding:22px;min-width:0;background:linear-gradient(146deg,#0e293e,#0a1e2d)}
+.instrument{background:radial-gradient(ellipse at 50% 46%,#0b3043 0,#061925 72%);display:flex;flex-direction:column;justify-content:space-between}
+.panel{display:flex;flex-direction:column;gap:12px}
+canvas{display:block;width:100%;height:auto;max-width:536px;margin:auto}
+.lens,.legend{justify-content:center;font-size:14px;color:var(--dim)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 19px;margin-bottom:16px;font-size:13px}
+.legend i{display:inline-block;height:10px;width:10px;border-radius:50%;box-shadow:inset 0 0 0 1.4px #7cafc3;margin-right:7px}
+.legend .live{background:var(--gold);box-shadow:none}
+.legend .outline{box-shadow:0 0 0 2px var(--aqua)}
+.annotation{margin-top:15px;border-top:1px solid var(--line);padding-top:13px;color:var(--dim);font-size:14px;line-height:1.55;min-height:63px}
+.annotation b,.work b,b{color:var(--ink)}
+.fields{display:grid;grid-template-columns:.7fr .8fr 1.6fr;gap:10px}
+.fields label{font-size:14px;color:var(--dim)}
+.fields select{display:block;width:100%;margin-top:5px;padding-left:9px}
+.small,.how,footer{color:var(--dim);font-size:14px}
+#rules{margin:0;padding-top:10px}
+.tabs{display:grid;gap:7px;grid-template-columns:repeat(3,1fr)}
+.tabs button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;color:var(--dim);text-align:left;background:#081d2d;padding:10px;font-size:13px}
+.tabs button strong{font-size:17px;font-weight:630;color:var(--ink)}
+.tabs button[aria-pressed=true]{background:#163c47;border-color:var(--aqua);color:var(--aqua)}
+.tabs button[aria-pressed=true] strong{color:var(--aqua)}
+table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}
+th{font-size:13px;color:var(--dim);font-weight:600}
+td,th{padding:7px 3px;border-bottom:1px solid var(--line)}
+tbody tr:last-child>*{border-bottom:none}
+#signals,.compact{table-layout:fixed}
+#signals th,.compact th{font:600 13px var(--mono)}
+#signals td,.compact td{font:500 16px var(--mono);white-space:nowrap}
+td span,.pairCol{display:inline-block;text-align:center;min-width:2ch}
+.dot{color:#7095a9;font-weight:400}
+td span.hot{color:var(--gold);background:#493b29;border-radius:4px}
+#signals tr:nth-child(2){background:#081c2b}
+#verdict{padding:13px 15px;background:#122e41;border-left:2px solid var(--aqua);font-size:15px;border-radius:0 8px 8px 0;color:#dfebf0}
+#verdict strong{display:block;font:400 22px/1.24 var(--serif);color:var(--gold);margin-bottom:6px}
+.endrow{margin-top:auto;gap:8px}
+.how{margin:14px 0 18px;max-width:100ch}
+details{margin-top:12px}
+summary{color:var(--aqua);cursor:pointer;font-weight:560;font-size:17px}
+details[open] summary{margin-bottom:16px}
+summary:hover{color:var(--gold)}
+.chapter{margin-top:46px}
+.chapter>p{max-width:82ch}
+article{min-width:0}
+#editors,.twocol{margin:20px 0}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{font-family:var(--serif);font-size:22px;padding:0 0 12px}
+.editGrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;min-width:0}
+.editGrid label{font:14px var(--mono);color:var(--dim);min-width:0}
+.editGrid select{display:block;width:100%;margin-top:5px;padding:4px}
+#bars>div{display:grid;gap:11px;grid-template-columns:74px 1fr 26px;align-items:center;margin:14px 0;font:14px var(--mono)}
+.strip{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
+.strip i{height:16px;border-radius:3px;background:#29475a}
+.strip i.filled{background:var(--aqua)}
+.equation,.work,#decodeNote,#scan{padding:14px;border-radius:8px;background:#081c2b;color:var(--gold);font-size:15px}
+.equation{font-size:22px;font-family:var(--serif)}
+.badge{color:var(--gold);font:600 13px var(--mono)}
+.picker{gap:8px;font-size:14px}
+.picker input{width:108px;padding:6px;max-width:100%}
+.picker button{font-size:17px;min-width:42px}
+#reader{margin:17px 0}.compact{margin:0 0 8px}
+#decodeNote{margin:12px 0}
+#decodeNote:empty{display:none}
+#clocks{margin-top:14px}
+#clocks button{padding:5px 9px;min-width:42px;min-height:36px}
+#clocks tr.active{background:#163a49}
+#clocks .good,#squares .good,.ok{color:var(--aqua)}
+#clocks .bad,.bad{color:var(--gold)}
+#clocks button[aria-pressed=true],#squares button[aria-pressed=true]{background:#ffd285;color:#152937;border-color:var(--gold);font-weight:700}
+#squares{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:14px}
+#squares button{padding:4px 0;background:#0a1e2e;color:var(--dim);font:13px var(--mono)}
+#squares strong{font-size:15px;display:block;margin-top:4px;color:var(--ink)}
+#squares button.good,#squares button:hover{background:#134847;border-color:var(--aqua)}
+#squares button[aria-pressed=true] strong{color:inherit}
+.examples{grid-template-columns:repeat(3,minmax(0,1fr));margin:22px 0}
+.examples article{display:flex;align-items:flex-start;flex-direction:column}
+.examples p{margin-bottom:6px}
+.examples article button{margin-top:auto;align-self:flex-start}
+.examples p:last-of-type{margin-bottom:20px}
+.glyph{color:var(--gold);font:italic 46px/1 var(--serif);margin:0 0 16px}
+li{margin-bottom:10px}
+footer{margin-top:30px;padding:18px 0 0;border-bottom:none;border-top:1px solid var(--line)}
+@media(max-width:1050px){
+ .instrument,.panel,article,details,#verify{padding:16px}
+ .lens button{padding:6px 9px}
+ .tabs button{font-size:12px;padding:9px 6px}
+ .tabs button strong{font-size:15px}
+ .tabs span{white-space:normal}
+ #signals td,.compact td{font-size:14px}
+ .fields{grid-template-columns:.72fr .78fr 1.65fr;gap:6px}
+ nav button{font-size:14px;gap:6px}
+}
+@media(max-width:910px){
+ main{width:min(720px,94%)}
+ #bench,.twocol,.intro,.examples{grid-template-columns:1fr}
+ .intro{gap:14px;padding:24px 0 18px}
+ .lede{justify-self:start;max-width:60ch}
+ .instrument{order:1}
+ .intro h1{font-size:clamp(44px,9vw,65px)}
+ .tabs button{font-size:14px}
+ .tabs button strong{font-size:17px}
+ nav button{flex-direction:column;gap:2px}
+ nav button span{font-size:12px}
+ .examples article{display:block}
+ .chapter{margin-top:32px}
+ .fields{grid-template-columns:1fr 1fr 1.9fr}
+}
+@media(max-width:620px){
+ body{font-size:15px}
+ .utility{gap:16px;font-size:13px}
+ header{gap:12px}
+ .wordmark{font-size:14px;gap:6px}
+ .wordmark svg{width:29px}
+ .wordmark strong{font-size:16px}
+ .divide{margin:0 9px}
+ .utility button,.row button{font-size:14px;padding:7px 9px}
+ nav{grid-template-columns:repeat(6,1fr);gap:4px;border:0}
+ nav button{border:1px solid var(--line);border-radius:6px;grid-column:span 2;font-size:13px;padding:6px 3px}
+ nav button:nth-child(n+4){grid-column:span 3;flex-direction:row;gap:8px}
+ .lede,.lede strong{font-size:16px}
+ .prompt{font-size:14px}
+ .instrument,.panel,details,article,#verify{padding:14px}
+ .panel{gap:10px}
+ .fields{grid-template-columns:1fr 1fr}
+ .fields label:last-child{grid-column:span 2}
+ .fields select,input,.editGrid select{font-size:16px}
+ .tabs button{font-size:12px;align-items:center;padding:9px 0;text-align:center;overflow-wrap:normal}
+ .tabs button strong{font-size:14px}
+ .editGrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+ .editGrid select{padding:3px 0}
+ .lens{gap:8px}
+ .eyebrow,.micro,h2.eyebrow{font-size:11px;letter-spacing:.06em}
+ .endrow{font-size:13px;gap:12px}
+ #signals th,.compact th{font-size:12px}
+ #signals td,.compact td{font-size:14px;padding:8px 0}
+ #signals th:first-child,.compact th:first-child{width:26px}
+ #clocks th{font-size:12px;padding:6px 2px}
+ #clocks td{font-size:14px;padding:5px 2px}
+ details summary{font-size:16px}
+ .examples button{width:100%}
+ .compare article{padding:12px}
+ #verdict strong{font-size:21px}
+ td span{min-width:2ch}
+ .dot{font-size:11px}
+ .compact th:first-child{width:30px}
+ ol{padding-left:23px}
+}
+@media(max-width:429px){
+ #signals td,.compact td{font-size:12px}
+ .dot{font-size:9px}
+ .editGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .editGrid select{padding:5px}
+ .lens select{padding-left:6px;padding-right:6px}
+ .lens{gap:6px}
+ .lens button{font-size:13px}
+ .tabs{gap:4px}
+ #clocks{table-layout:auto}
+ #clocks td,#clocks th{font-size:11px;padding:5px 1px}
+ #clocks button{font-size:13px;min-width:34px;padding:6px}
+ .picker{gap:5px}
+ .picker input{width:92px;font-size:14px}
+}
+@media(max-width:365px){
+ #signals td,.compact td{font-size:11px}
+ .panel,.instrument,article,details,.compare article,#verify{padding:10px}
+ .tabs button{font-size:11px}
+ .tabs button strong{font-size:12px}
+ .wordmark{font-size:13px}
+ nav button{font-size:12px}
+ .utility{gap:10px}
+ .row.lens button{font-size:12px;padding:5px}
+ .lens label{font-size:12px}
+ .lens select{padding:6px 2px}
+ .legend{column-gap:12px;font-size:12px}
+ .endrow{gap:5px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media print{
+ :root{color-scheme:light}
+ body,main,article,.panel,.instrument,details,#verify,button{background:white!important}
+ main{width:100%}
+ body *{color:#101b24!important;box-shadow:none!important}
+ nav,button,.utility{display:none}
+ article,table,canvas,.panel,.instrument{break-inside:avoid}
+ .twocol,.examples,#bench{display:block}
+ canvas{max-width:390px}
+}
+
+/* Space flex items consistently on browsers predating flex gap. */
+.row{gap:0;margin-bottom:-5px}
+.row>*{margin:0 10px 5px 0}
+.row>*:last-child{margin-right:0}
+.row.split{margin-bottom:0}
+.row.utility>*:not(:last-child){margin-right:18px}
+.wordmark{margin-bottom:0}
+.panel{gap:0}
+.panel>*:not(:first-child){margin-top:13px}
+.panel>.endrow{margin-top:auto;padding-top:13px}
+.tabs button{gap:0}
+.tabs button strong{margin-top:4px}
+.legend{gap:0}
+.legend span+span{margin-left:17px}
+nav button{gap:0}
+nav button span{margin-right:10px}
+.picker>*{margin-right:8px}
+.lens{margin-bottom:-3px}
+@media(max-width:910px){nav button span{margin-right:0;margin-bottom:3px}}
+@media(max-width:620px){
+ .row>*{margin-right:7px}
+ .row.utility>*:not(:last-child){margin-right:12px}
+ .panel>*:not(:first-child){margin-top:10px}
+ nav button:nth-child(n+4) span{margin:0 6px 0 0}
+ .legend span+span{margin-left:12px}
+ .picker>*{margin-right:5px}
+}
+@media(max-width:365px){
+ .row>*{margin-right:5px}
+ .row.utility>*:not(:last-child){margin-right:9px}
+ .legend span+span{margin-left:10px}
+}
+
+</style></head>
+<body><a class="skip" href="#experiments">Skip to the experiments</a>
+<main id="top">
+<header class="row split">
+ <div class="row wordmark"><svg aria-hidden="true" viewBox="0 0 40 44" width="36" height="40" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M20 2 38 13V32L20 42 2 32V13Z M20 2 32 27 2 13 20 42 38 13 8 27Z M8 27H32L20 42Z M2 32 8 27 M38 32 32 27"/><circle cx="20" cy="2.4" r="2.4" fill="#ffd183" stroke="none"/></svg>
+ <div><strong>ATG</strong><span class="divide"></span><a href="../../index.html#companion-laboratories">Companion Laboratories</a></div></div>
+ <div class="row utility"><a href="#guide">Presenter notes</a><a href="#verify">Checks</a><button id="reset">↺ &nbsp;Reset lab</button></div>
+</header>
+<div class="intro">
+ <div><div class="eyebrow">Laboratory 02 &nbsp; / &nbsp; Arithmetic Tensor Geometry</div>
+ <h1>Golden <em>Network</em></h1></div>
+ <div class="lede"><strong>Can two different messages look identical?</strong>Follow twelve numbers through a network. Find the first place where the difference disappears.</div>
+</div>
+<noscript>Open the extracted HTML file in a browser with JavaScript enabled to operate this lab. The proof and the worked examples below can be read without it.</noscript>
+<nav id="experiments" aria-label="Worked examples">
+ <button data-case="0" aria-pressed="true"><span>01</span> Meter loss</button>
+ <button data-case="1"><span>02</span> Network loss</button>
+ <button data-case="2"><span>03</span> Recovery</button>
+ <button data-case="3"><span>04</span> Six clocks</button>
+ <button data-case="4"><span>05</span> The exception</button>
+</nav>
+<div class="prompt" id="instruction"></div>
+<section id="bench" aria-label="Signal experiment">
+ <div class="instrument">
+  <div class="row split"><h2 class="eyebrow">Difference map</h2><span class="micro" id="stageName"></span></div>
+  <canvas width="1120" height="860" id="diagram" role="img" aria-describedby="mapHelp">The full data are also given in the signal table.</canvas>
+  <div class="legend" id="mapHelp"><span><i class="live"></i>Changed</span><span><i></i>Equal</span><span><i class="outline"></i>Inspected</span></div>
+  <div class="row lens">
+   <button id="rotate" title="Turn the icosahedron to the next face">Turn solid ↻</button>
+   <label for="node">Inspect</label><select id="node" aria-label="Vertex to inspect"></select>
+   <button id="opp">Opposite</button>
+  </div>
+  <div class="annotation" id="detail"></div>
+ </div>
+ <div class="panel">
+  <div class="row split"><h2 class="eyebrow">Signal trace</h2><button class="trace" id="play">▶ &nbsp;Trace both</button></div>
+  <div class="fields">
+   <label>Clock <i>p</i><select id="prime"></select></label>
+   <label>Weight <i>c</i><select id="weight"></select></label>
+   <label>Pair meter<select id="meter"><option value="H">Sum &amp; difference</option><option value="K">Sum &amp; right</option></select></label>
+  </div>
+  <p id="rules" class="small"></p>
+  <div class="tabs" role="group" aria-label="View each step">
+   <button data-step="0"><span>1 &nbsp; Sent</span><strong></strong></button>
+   <button data-step="1"><span>2 &nbsp; Network</span><strong></strong></button>
+   <button data-step="2"><span>3 &nbsp; Meters</span><strong></strong></button>
+  </div>
+  <div class="row split"><div class="micro" id="pairLabel"></div><span class="small" id="delta"></span></div>
+  <table id="signals"><caption class="sr">Messages by opposite pair for the selected stage</caption><thead><tr><th scope="col"><span class="sr">Message</span></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th></tr></thead><tbody id="values"></tbody></table>
+  <div id="verdict" role="status"></div>
+  <div class="row split endrow"><a href="#editor" id="editLink">Edit the messages ↓</a><a href="#decoder" id="countLink">Explore possible inputs ↓</a></div>
+ </div>
+</section>
+<p class="how">Start with <b>Trace both</b> or select a stage. Gold numbers mark the slots that differ. The solid shows each difference, II minus I on the selected clock. A dashed diameter joins opposite vertices. At the meter stage, + and − positions display the first and second readings of each pair.</p>
+<details id="editor">
+ <summary>Edit all twelve values of each message</summary>
+ <p>A+ and A− mark opposite vertices. The same convention applies to B through F. Select numbers for the two messages, then compare what survives. On clock <i>p</i>, counting starts over after <i>p</i> − 1. Changing clocks displays the remainders of the stored values.</p>
+ <div class="twocol" id="editors"></div>
+ <div class="row"><button id="silence">Clear both</button><button id="copy">Copy I into II</button><button id="add">Add 1 to all of II</button><button id="pairFlip">Add 1 to A± of II</button><a href="#experiments">Return to trace ↑</a></div>
+ <p id="editNote" class="small" role="status"></p>
+</details>
+<section class="chapter" id="decoder">
+ <div class="eyebrow">01 &nbsp; / &nbsp; Inverse problem</div>
+ <h2>Which message was sent?</h2>
+ <p>Cover the original inputs. Keep only the meter reading for <b>message I</b>. A decoder solves twelve equations using that reading. If there is more than one answer, every answer below would fit the evidence equally well.</p>
+ <div class="twocol">
+  <article>
+   <h3>What survived?</h3>
+   <p class="small">Each bar counts the independent values left after that step. Mathematicians call this number the <b>rank</b> of the map from the original inputs.</p>
+   <div id="bars"></div>
+   <p id="loss"></p>
+   <div class="equation" id="formula"></div>
+  </article>
+  <article>
+   <div class="row split"><h3>Possible inputs</h3><span class="badge" id="readTag"></span></div>
+   <div id="reader"></div>
+   <div class="row picker"><button id="prev" aria-label="Previous possible input">←</button><label>Input <input id="which" type="number" inputmode="numeric" min="1" step="1" value="1"></label><span id="of"></span><button id="next" aria-label="Next possible input">→</button></div>
+   <div id="decodeNote" role="status"></div>
+   <div class="row"><button id="use" class="solid">Use as message II</button><button id="another">Find a different input</button></div>
+   <p class="small" id="pickerHelp">Type a number and press Enter, or use the arrows. The lab generates each possibility on demand.</p>
+  </article>
+ </div>
+ <details><summary>How can the decoder list millions of possible inputs?</summary>
+ <p>Write <i>N</i> for the network, <i>H</i> for the chosen meter and <i>M = HN</i>. The observed vector is <i>y</i>. Row reduction of the augmented matrix [<i>M</i> | <i>y</i>] identifies the values determined by the equations once we choose the remaining free values.</p>
+ <p>If there are <i>r</i> independent equations, we have 12 − <i>r</i> free choices of slots. Each free slot can hold any one of <i>p</i> values. That gives exactly <i>p</i><sup>12−r</sup> inputs for every reachable reading. A reading outside the image has zero inputs. The lab starts with a real transmission, so a solution always exists.</p>
+ <p id="freeText" class="work"></p>
+ <p>The decoder starts with every free slot set to zero, even if the original message used other values. It orders the free slots by A+ through F+, followed by A− through F−. It writes the input number minus one in base <i>p</i>. The least significant digit sets the first free slot. This makes even the last entry directly accessible. It uses the sender’s original only to check the result after solving.</p>
+ </details>
+</section>
+<section class="chapter" id="sweep">
+ <div class="eyebrow">02 &nbsp; / &nbsp; Changing arithmetic</div>
+ <h2>One design, seven clocks</h2>
+ <p>Keep the wiring and meter fixed. Choose a clock in the table to change the arithmetic everywhere in the lab. A rank of 12 means that stage preserves all twelve independent values.</p>
+ <div class="twocol compare">
+  <article>
+   <div class="row split"><h3 id="profileTitle"></h3><a href="#experiments">Back to trace ↑</a></div>
+   <table id="clocks"><caption class="sr">Rank for each prime and number of matching messages per reachable reading</caption><thead><tr><th scope="col">Clock</th><th scope="col">Network</th><th scope="col">Meter</th><th scope="col">Both</th><th scope="col">Inputs</th></tr></thead><tbody id="clockRows"></tbody></table>
+   <p class="small">The first two ranks test each operation on its own. <b>Both</b> applies the meter after the network. <b>Inputs</b> counts how many starting messages fit one reachable reading.</p>
+  </article>
+  <article>
+   <h3>Can we keep all six?</h3>
+   <p>The first lab tested clocks 2, 3, 5, 7, 11 and 13. Each square below shows <b>how many of those six</b> allow full recovery at the indicated weight. Select a weight to try it with the current meter.</p>
+   <div id="squares" role="group" aria-label="Weights from 0 to 24"></div>
+   <div class="row split"><span class="small">Weight above · clocks passed below</span><button id="toggle"></button></div>
+   <p id="scan" role="status"></p>
+   <p class="small">Clock 23 is an extra test. It stays outside the six-clock score.</p>
+  </article>
+ </div>
+</section>
+<section class="chapter" id="why">
+ <div class="eyebrow">03 &nbsp; / &nbsp; Worked examples</div>
+ <h2>Why the difference disappears</h2>
+ <div class="examples">
+  <article><div class="glyph">2</div><h3>At the meter</h3>
+  <p>Send zeros. In the second message, switch on A+ and A−. Each other vertex touches exactly one of them. Ten network values change, and both members of each affected pair now read 1.</p>
+  <p>On clock 2, both 1 + 1 and 1 − 1 give 0. The meter erases the difference. Read the right value directly instead, and five readings change. All twelve input values become recoverable.</p><button data-demo="0">Show meter loss ↑</button></article>
+  <article><div class="glyph">5</div><h3>In the wiring</h3>
+  <p>Change every zero to 1. Every vertex adds five ones. With weight 0, every output reads 5, which wraps to 0 on clock 5. Even a perfect meter receives the same twelve zeros.</p>
+  <p>Set the weight to 4. Each sum becomes 9, which reads 4. That separates these two messages. The independent rank check goes further and verifies that all messages can be distinguished on this clock.</p><button data-demo="2">Show recovery ↑</button></article>
+  <article><div class="glyph">23</div><h3>Beyond six tests</h3>
+  <p>Add 1 at both A vertices and subtract 1 at both B vertices. All other vertices receive the changes +1 and −1 together, so those changes cancel. Each A vertex gets −1 from B. Each B vertex gets +1 from A.</p>
+  <p>With weight 24 the net changes are +23 at A and −23 at B. On clock 23, all four vanish. Neither reading can reveal what happened.</p><button data-demo="4">Show the exception ↑</button></article>
+ </div>
+ <details><summary>Why use a golden icosahedron?</summary>
+ <p>The golden ratio φ = (1 + √5)/2 gives a convenient coordinate system for a regular icosahedron. Our six positive points are (0, 1, φ), (0, −1, φ), (1, φ, 0), (−1, φ, 0), (φ, 0, 1) and (φ, 0, −1). Their negatives complete the solid. Join two points exactly when their squared distance is 4. The lab uses φ² = φ + 1 to make the test exact.</p>
+ <p>Each vertex has five neighbors, one from each of the other pairs. This is why sending the same change from the two members of a pair makes the first example so easy to follow. Pairing alone requires no golden ratio. In this experiment the geometry supplies the wiring, then ordinary integer arithmetic supplies the update.</p>
+ <p>All twelve vertices update simultaneously, once. For an input <i>x</i>, each output is the sum of the five neighboring inputs plus <i>c</i> copies of its own input, reduced modulo <i>p</i>. The opposite point is a measuring partner. The network never sends directly along that diameter.</p>
+ </details>
+ <details><summary>How do we know 24 is the first working weight for the six original clocks?</summary>
+ <p>With the sum and right meter, knowing the right slot and subtracting it from the sum recovers the left on any clock. The sum and difference meter always fails at 2. That leaves the network matrix <i>N = A + cI</i>, where <i>A</i> is adjacency and <i>I</i> is the identity.</p>
+ <p class="equation">det(<i>N</i>) = (c + 5)(c − 1)<sup>5</sup>(c² − 5)<sup>3</sup></p>
+ <p>As shown in <a href="../spherical-computer/index.html#network">Spherical Computer</a>, over the reals the opposite-pair sums have eigenvalues 5 and −1, the latter five times. The differences have eigenvalues ±√5, each three times. Adding <i>c</i> shifts each eigenvalue by <i>c</i>. This integer polynomial remains valid after reduction even at 2, where the change to sums and differences itself fails.</p>
+ <p>At 24 the three factors before powers are 29, 23 and 571. None is divisible by 2, 3, 5, 7, 11 or 13. The lab checks every smaller nonnegative integer weight by elimination. Each fails on at least one original clock. The first success is specific to this update, these meters and this list of primes.</p>
+ <p>On clock 23 the weight becomes 1. The six pair sums all map to their common total, leaving one independent sum. The six pair differences are recoverable since 1² − 5 is nonzero there. The total rank is 7, leaving 23⁵ = 6,436,343 possible inputs per reachable reading. A vanishing determinant alone would only tell us that recovery failed.</p>
+ </details>
+ <details><summary>Where does Arithmetic Tensor Geometry enter?</summary>
+ <p>The same map can be placed on one index of a tensor. Let <i>e</i><sub>j</sub> be the twelve coordinate vectors and start from the shared-index tensor Σ<sub>j</sub> <i>e</i><sub>j</sub> ⊗ <i>e</i><sub>j</sub> ⊗ <i>e</i><sub>j</sub>. Apply the entire machine <i>M</i> to the first index. Grouping the last two indices as columns puts the columns of <i>M</i> into the twelve diagonal index positions. Every other column is zero.</p>
+ <p id="cut" class="work"></p>
+ <p>That is a matrix rank across a cut. For another check, group the second index against the other two. Distinct rows live in disjoint third-index positions. Every column of this machine is nonzero for the offered settings, so this second cut has rank 12. The displayed twelve-term expression gives the matching upper bound on tensor rank. A loss in the first cut can coexist with tensor rank 12.</p>
+ <p>Why are the columns nonzero? An impulse at any vertex reaches one member of each of five other pairs. Their first meters report 1 on every offered clock, whatever the local weight. The argument uses this particular shared tensor and this update.</p>
+ </details>
+</section>
+<section class="chapter" id="verify">
+ <div class="row split"><h2>Check the mathematics</h2><button class="solid" id="check">Run checks</button></div>
+ <p>Rebuild the 30 edges from an independent list, check the ranks and decoder for all 350 arrangements, then enumerate every binary message with both meters at weight zero. A temporary copy tests the controls and six page widths. Your inputs stay in place.</p>
+ <div id="result" role="status" class="work">Ready to run offline.</div>
+</section>
+<details id="guide"><summary>How to present the experiment in 90 seconds</summary>
+ <ol><li><b>0–20 s · Meter loss.</b> Choose 01 and press Trace both. Two changed inputs become ten changes and then none. Change just the meter to Sum &amp; right. The reading now identifies exactly one input.</li>
+ <li><b>20–40 s · Network loss.</b> Choose 02. Every vertex receives five ones. Where did the distinction go? Swap meters. Both see the same zeros. In Possible inputs, ask the decoder for a different message and trace it.</li>
+ <li><b>40–55 s · Recovery.</b> Choose 03. Edit a value in message I. Scroll to the decoder. It can now reconstruct that message from the readings alone.</li>
+ <li><b>55–75 s · Six clocks.</b> Choose 04. In the clock table, show how a search through integer weights finds the first design that preserves all six original clocks.</li>
+ <li><b>75–90 s · The exception.</b> Choose 05. The wiring and messages are unchanged from 04. Only the clock changes. The four changes cancel before the meter. Ask what a successful test on a finite list actually establishes.</li></ol>
+</details>
+<details id="sources"><summary>Connections, sources and scope</summary>
+ <p>Continue from <a href="../spherical-computer/index.html">Spherical Computer</a>. Further course reading includes <a href="../../lessons/ATG-05/index.html">ATG-05</a> on exact arithmetic, <a href="../../lessons/ATG-08/index.html">ATG-08</a> on reduction and <a href="../../lessons/ATG-12/index.html">ATG-12</a> on the shared-index example.</p>
+ <p><a href="https://ctftheory.com/golden-geodesic-spherical-computer/">Griff Gurwell’s Golden Geodesic</a> inspired our use of opposite pairs. For the regular icosahedron, see <a href="https://www.math.ucla.edu/~pak/geompol8.pdf#page=179">Igor Pak, Lectures on Discrete and Polyhedral Geometry</a>. For wider context, see <a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/README.md">Arithmetic tensor geometry</a>.</p>
+ <p>Our worked example defines its own twelve-vertex update and two meters. Its counts apply to a single noiseless transmission. Gurwell’s larger mesh and harmonic experiments use other states and operations. This example makes no claim about their measured performance or about optimal communication costs on a sphere.</p>
+</details>
+<footer class="row split"><div>ATG Mathematical Learning Library contributors · January 2027<br>Software MIT · Original educational material <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div><span>SC2 · Golden Network<br>Only reference links need internet.</span><a href="#top">Back to top ↑</a></footer>
+</main><script>
+'use strict';
+// Column order A+ through F+, then A− through F−. The display groups antipodes.
+// A coordinate is an exact integer pair [a,b] representing a + b phi.
+const clocks = [2,3,5,7,11,13,23];
+const axes = 'ABCDEF';
+const vertices = Array.from({length:12},(_,j)=>axes[j%6]+(j<6?'+':'−'));
+const range = n=>Array.from({length:n},(_,j)=>j);
+const V=range(12), I=range(6), weights=range(25);
+const mod=(x,p)=>(x%p+p)%p;
+const sum=x=>x.reduce((a,b)=>a+b,0);
+const equal=(x,y)=>x.length===y.length && x.every((a,i)=>a===y[i]);
+const diffCount=(x,y)=>x.filter((a,i)=>a!==y[i]).length;
+const zero=()=>V.map(()=>0), mat=f=>V.map(i=>V.map(j=>f(i,j)));
+const q=(a,b=0)=>[a,b], g=q(0,1);
+const rep=[[0,1,g],[0,-1,g],[1,g,0],[-1,g,0],[g,0,1],[g,0,-1]].map(r=>r.map(x=>typeof x==='number'?q(x):x));
+const coords=rep.concat(rep.map(r=>r.map(([a,b])=>q(-a,-b))));
+function edge(i,j){
+ let rational=0, golden=0;
+ coords[i].forEach(([a,b],k)=>{
+  const [c,d]=coords[j][k], u=a-c,v=b-d;
+  rational+=u*u+v*v;
+  golden+=2*u*v+v*v;
+ });
+ return Number(rational===4 && golden===0);
+}
+const graph=mat(edge), neighbors=graph.map(row=>V.filter(j=>row[j]));
+const points=coords.map(r=>r.map(([a,b])=>a+b*(1+Math.sqrt(5))/2));
+const edges=neighbors.flatMap((r,i)=>r.filter(j=>j>i).map(j=>[i,j]));
+const transform=(matrix,x,p)=>matrix.map(row=>mod(sum(row.map((a,j)=>a*x[j])),p));
+const product=(a,b)=>mat((i,j)=>sum(a[i].map((x,k)=>x*b[k][j])));
+function matrices(c,meter){
+ const network=mat((i,j)=>i===j?c:graph[i][j]);
+ const read=mat((i,j)=>i%6!==j%6?0:i<6?1:meter==='H'?(j<6?1:-1):Number(j>=6));
+ return {network,read,both:product(read,network)};
+}
+// Reduce [matrix | reading]. No original input is passed to this solver.
+function solve(matrix,reading,p){
+ const a=matrix.map((row,i)=>[...row,reading[i]].map(n=>mod(n,p)));
+ const pivots=[];
+ for(const j of V){
+  const i=pivots.length, k=a.findIndex((r,t)=>t>=i && r[j]!==0);
+  if(k<0)continue;
+  [a[i],a[k]]=[a[k],a[i]];
+  let u=1;
+  while(u<p && a[i][j]*u%p!==1)u++;
+  if(u===p)throw Error('A prime clock is required');
+  a[i]=a[i].map(t=>t*u%p);
+  for(const t of V)if(t!==i && a[t][j]){
+   const scale=a[t][j];
+   a[t]=a[t].map((x,h)=>mod(x-scale*a[i][h],p));
+  }
+  pivots.push(j);
+ }
+ if(a.slice(pivots.length).some(row=>row[12]))throw Error('Unreachable reading');
+ const free=V.filter(j=>!pivots.includes(j));
+ const base=zero();
+ pivots.forEach((j,i)=>{base[j]=a[i][12]});
+ const basis=free.map(k=>{
+  const z=zero(); z[k]=1;
+  pivots.forEach((j,i)=>{z[j]=mod(-a[i][k],p)});
+  return z;
+ });
+ const count=p**free.length;
+ if(!Number.isSafeInteger(count))throw Error('Count exceeds exact range');
+ return {free,base,basis,count,rank:pivots.length};
+}
+function candidate(s,index,p){
+ if(!Number.isSafeInteger(index)||index<0||index>=s.count)throw Error('Out of range');
+ const x=s.base.slice();
+ for(const v of s.basis){
+  const d=index%p;index=Math.floor(index/p);
+  v.forEach((a,j)=>{x[j]=(x[j]+d*a)%p});
+ }
+ return x;
+}
+const ordinal=(s,x,p)=>s.free.reduceRight((n,k)=>n*p+x[k],0);
+function profile(p,c,m){
+ const {network,read,both}=matrices(c,m);
+ const n=solve(network,zero(),p).rank,h=solve(read,zero(),p).rank,b=solve(both,zero(),p).rank;
+ return {n,h,b,count:p**(12-b)};
+}
+const rankMap = new Map();
+function ranks(p,c,m){
+ const key=[p,c,m].join('/');
+ if(!rankMap.has(key))rankMap.set(key,profile(p,c,m));
+ return rankMap.get(key);
+}
+function trace(x,p,c,m){
+ const {network,read}=matrices(c,m);
+ const start=x.map(t=>mod(t,p)),mid=transform(network,start,p);
+ return [start,mid,transform(read,mid,p)];
+}
+function shape(kind){
+ return V.map(j=>Number(j%6===0)-(kind==='contrast'?Number(j%6===1):0))
+   .map((t,i)=>kind==='all'?1:kind==='single'?Number(i===0):t);
+}
+const plus=(x,d,p)=>x.map((a,j)=>mod(a+d[j],p));
+// A second implementation for the in-page audit, using the signed six-axis connections.
+function audit(){
+ const ensure=(v,label)=>{if(!v)throw Error(label)};
+ const negative=['AF','BC','BD','BF','DE','DF'];
+ const alt=mat((i,j)=>{
+  let a=i%6,b=j%6;if(a===b)return 0;
+  const flip=negative.includes([axes[a],axes[b]].sort().join(''));
+  return Number(flip===((i<6)!==(j<6)));
+ });
+ ensure(edges.length===30&&V.every(i=>equal(graph[i],alt[i])&&neighbors[i].length===5),'Edge list');
+ const pairs=(u,m,p)=>I.map(i=>mod(u[i]+u[i+6],p)).concat(I.map(i=>mod(m==='H'?u[i]-u[i+6]:u[i+6],p)));
+ const mix=(x,c,p)=>alt.map((r,i)=>mod(c*x[i]+sum(r.map((b,j)=>b?x[j]:0)),p));
+ // Column-space dimension by subtracting multiples without division.
+ function dimension(columns,p){
+  const stack={}; let count=0;
+  for(const input of columns){
+   let v=input.slice();
+   for(const j of V)if(v[j]){
+    if(!stack[j]){stack[j]=v;count++;break}
+    const b=stack[j];
+    v=v.map((u,k)=>mod(u*b[j]-v[j]*b[k],p));
+   }
+  }
+  return count;
+ }
+ let tested=0,unique=0,ambiguous=0;
+ const unit=mat((i,j)=>Number(i===j));
+ for(const p of clocks)for(const c of weights)for(const m of ['H','K']){
+  const {network,read,both}=matrices(c,m);
+  const ncols=unit.map(x=>mix(x,c,p)), hcols=unit.map(x=>pairs(x,m,p));
+  const cols=ncols.map(x=>pairs(x,m,p));
+  const a=profile(p,c,m);
+  ensure(equal([a.n,a.h,a.b],[ncols,hcols,cols].map(L=>dimension(L,p))),'Independent ranks');
+  for(const i of V)ensure(equal(cols[i],transform(both,unit[i],p))&&equal(ncols[i],transform(network,unit[i],p))&&equal(hcols[i],transform(read,unit[i],p)),'Unit inputs');
+  const det=mod(c+5,p)*mod(c-1,p)*mod(c*c-5,p);
+  ensure((a.n===12)===(det%p!==0),'Determinant prediction');
+  const x=V.map(j=>(j*j+3*j+1+c)%p),y=pairs(mix(x,c,p),m,p),s=solve(both,y,p);
+  ensure(equal(candidate(s,ordinal(s,x,p),p),x)&&s.count===a.count,'Reconstruction');
+  for(const v of s.basis)ensure(equal(pairs(mix(v,c,p),m,p),zero()),'Invisible direction');
+  const second=candidate(s,s.count-1,p);
+  ensure(equal(pairs(mix(second,c,p),m,p),y),'Reading mismatch');
+  if(s.count===1){ensure(equal(second,x),'Unique input');unique++}
+  else {ensure(!equal(s.base,second),'Distinct inputs');ambiguous++}
+  tested++;
+ }
+ const bins=new Map(), direct=new Set();
+ for(let mask=0;mask<4096;mask++){
+  const bits=V.map(j=>mask>>j&1);
+  const key=trace(bits,2,0,'H')[2].join('');
+  bins.set(key,(bins.get(key)||0)+1);direct.add(trace(bits,2,0,'K')[2].join(''));
+ }
+ ensure(bins.size===64&&[...bins.values()].every(n=>n===64)&&direct.size===4096,'Binary census');
+ ensure([2,3,5,7,11,13].every(p=>profile(p,24,'K').b===12)&&
+  weights.slice(0,24).every(c=>clocks.slice(0,6).some(p=>profile(p,c,'K').b<12))&&profile(23,24,'K').b===7,'Six clocks and a seventh');
+ return {tested,unique,ambiguous,binary:4096,edges:edges.length};
+}
+
+// Orthographic projection along a face normal. Rotations end on face views
+// so all twelve labels remain separated, even on a narrow phone.
+const dot=(a,b)=>sum(a.map((v,i)=>v*b[i]));
+const normalize=a=>a.map(t=>t/Math.hypot(...a));
+const cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x];
+const faces=[];
+for(const [i,j] of edges)for(const k of neighbors[j])if(k>j&&graph[i][k])faces.push([i,j,k]);
+const normals=faces.map(f=>normalize([0,1,2].map(k=>sum(f.map(j=>points[j][k])))));
+const initialFace=normals.findIndex(a=>a.every(t=>t>0.57));
+function project(face){
+ const z=normals[face],x=normalize(cross(Math.abs(z[1])>.88?[1,0,0]:[0,1,0],z)),y=cross(z,x);
+ return points.map(v=>[280+dot(x,v)*99,215-dot(y,v)*99,dot(z,v)]);
+}
+function placeLabels(pts){
+ const boxes=[];
+ for(const [i,[x,y,z]] of pts.entries()){
+  const candidates=[[0,y<215?-36:36],[x<280?-43:43,0],[0,y<215?36:-36],[x<280?43:-43,0],[-32,-28],[32,28],[-32,28],[32,-28],[-43,12],[43,12],[-43,-12],[43,-12]];
+  const possible=candidates.map(([a,b])=>[x+a,y+b]).filter(([a,b])=>a>20&&a<540&&b>13&&b<417);
+  const good=possible.find(([a,b])=>pts.every(([u,v])=>Math.hypot(Math.max(0,Math.abs(a-u)-14),Math.max(0,Math.abs(b-v)-10))>22)&&boxes.every(([u,v])=>Math.abs(a-u)>37||Math.abs(b-v)>25));
+  boxes.push(good||possible[0]);
+ }
+ return boxes;
+}
+function drawMap(canvas,t,stage,focus,face,p){
+ const c=canvas.getContext('2d'), w=560,h=430;
+ const pts=project(face),labs=placeLabels(pts);
+ const pair=focus%6, other=(focus+6)%12;
+ const diff=V.map(j=>mod(t.b[stage][j]-t.a[stage][j],p));
+ c.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);c.clearRect(0,0,w,h);
+ c.lineCap='round';c.lineJoin='round';
+ function line(a,b,color,width=1,dash=[]){
+  c.beginPath(); c.setLineDash(dash);c.strokeStyle=color;c.lineWidth=width;
+  c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();c.setLineDash([]);
+ }
+ function ring(x,y,r,fill,edge,lw=1){
+  c.beginPath();c.arc(x,y,r,0,Math.PI*2);
+  if(fill){c.fillStyle=fill;c.fill()}
+  if(edge){c.strokeStyle=edge;c.lineWidth=lw;c.stroke()}
+ }
+ function label(x,y,s,color,size,weight=600){
+  c.fillStyle=color;c.textBaseline='middle';c.textAlign='center';
+  c.font=weight+' '+size+'px "DejaVu Sans Mono", Consolas, monospace';c.fillText(s,x,y);
+ }
+ const center=c.createRadialGradient(245,141,0,280,215,206);
+ center.addColorStop(0,'#10384a');center.addColorStop(.78,'#092433');center.addColorStop(1,'#081c2a');
+ ring(280,215,189,center,'#285064');
+ ring(280,215,207,null,'#244254');
+ for(let i=0;i<120;i++){
+  const a=i*Math.PI/60,offset=r=>[280+Math.sin(a)*r,215+Math.cos(a)*r];
+  line(offset(i%5?204:200),offset(207),i%5?'#254459':'#50758a',i%5?1:1.3);
+ }
+ for(const f of faces){
+  const z=sum(f.map(i=>pts[i][2]));
+  if(z<=0)continue;
+  c.beginPath();
+  f.forEach((j,i)=>{const [x,y]=pts[j];if(!i)c.moveTo(x,y);else c.lineTo(x,y)});
+  c.closePath();c.fillStyle='rgba(89,177,198,'+(z*.016+.012)+')';c.fill();
+ }
+ for(const front of [false,true])for(const [i,j] of edges){
+  const z=pts[i][2]+pts[j][2];if(front!==(z>=0))continue;
+  line(pts[i],pts[j],front?'#51849a':'#345968',front?1.8:1.2);
+ }
+ if(stage===2){
+  for(const i of I)if(i!==pair)line(pts[i],pts[i+6],'#7794a6',1,[3,7]);
+ } else {
+  for(const i of neighbors[focus])line(pts[focus],pts[i],'#63c9be',2);
+ }
+ line(pts[focus],pts[other],'#acf6e8',2.2,[6,6]);
+ for(const i of V.slice().sort((a,b)=>pts[a][2]-pts[b][2])){
+  const [x,y,z]=pts[i],sel=i===focus,active=diff[i]!==0;
+  const radius=z>0?19:17;
+  if(active){
+   const glow=c.createRadialGradient(x,y,12,x,y,36);
+   glow.addColorStop(0,'#ffc96055');glow.addColorStop(1,'#ffc96000');ring(x,y,36,glow);
+  }
+  if(sel)ring(x,y,radius+5,'#062535','#8bffe5',2.6);
+  ring(x,y,radius,active?'#ffd287':'#092032',active?'#ffe6bf':z>0?'#9dc8db':'#7199ae',1.8);
+  label(x,y+.8,String(diff[i]),active?'#30210f':'#def4ff',19);
+  const text=stage===2?axes[i%6]+(i<6?'S':t.m==='H'?'D':'R'):vertices[i];
+  // Choose a label position away from other nodes and the boundary.
+  const [lx,ly]=labs[i];
+  c.fillStyle='#081e2e';c.fillRect(lx-15,ly-10.5,30,21);
+  label(lx,ly+.4,text,sel?'#8bffe5':active?'#ffdb95':'#c3ddeb',17);
+ }
+ for(const [x,s] of [[31,'Δ'],[528,'p'+p]]){
+  label(x,20,s,'#83bdc6',16,500)
+ }
+}
+
+function init(root=document){
+ const $=id=>root.getElementById(id);
+ const all=s=>Array.from(root.querySelectorAll(s));
+ const words=(id,s)=>{$(id).textContent=s}, put=(id,s)=>{$(id).innerHTML=s};
+ const fmt=n=>n.toLocaleString('en-US');
+ const setOn=(el,b)=>el.setAttribute('aria-pressed',String(b));
+ const options=values=>values.map((x,i)=>'<option value="'+(typeof x==='number'?x:i)+'">'+x+'</option>').join('');
+ const names=['Sent','Network','Meters'],roman=['I','II'];
+ const messageName=m=>m==='H'?'sum & difference':'sum & right';
+ const cases=[
+  [2,0,'H','pair','Change just the two A vertices. Trace both messages. Ten values change in the network. What reaches the meters?'],
+  [5,0,'H','all','Start with all zeros and all ones. Each vertex hears five neighbors. On clock 5, can changing the meter alone help?'],
+  [5,4,'K','all','Keep the same two messages. Add four copies of each local input and read the right slot directly. Can we recover all twelve values?'],
+  [7,24,'K','contrast','Add 1 to pair A and subtract 1 from pair B. The first six clocks all permit recovery at weight 24. Compare the seven clocks below.'],
+  [23,24,'K','contrast','Keep the messages and wiring from 04. Only the clock changes. Look at what happens to the differences of +23 and −23.']
+ ];
+ let p,c,m,input,active,sample,step,selected,face,timer=null,report;
+ function stop(){
+  if(timer!==null)clearInterval(timer);
+  timer=null;words('play','▶  Trace both');
+ }
+ function preset(k){
+  stop();active=k;[p,c,m]=cases[k];const base=k>=3?[0,2,1,3,1,2,5,3,4,0,6,2]:zero();
+  // Keep the same integer messages while changing the clock in examples 04 and 05.
+  input=[base,shape(cases[k][3]).map((a,j)=>a+base[j])];step=0;sample=null;
+  selected=k===0?2:0;face=initialFace;
+  render();
+ }
+ function pairText(x,i){return '('+x[i]+', '+x[i+6]+')'}
+ function inspect(){
+  const i=selected,r=i%6,n=neighbors[i],v=vertices[i],name=axes[r],inputs=[report.a,report.b];
+  const at=inputs.map(x=>x[0][i]).join(' and '), vals=inputs.map(x=>x[1][i]).join(' and ');
+  let html;
+  if(step===0)html='<b>'+v+' starts at '+at+'.</b> Its five neighbors are '+n.map(j=>vertices[j]).join(', ')+'. The opposite vertex is '+vertices[(i+6)%12]+'.';
+  if(step===1){
+   html='<b>'+v+' receives '+vals+'.</b> Its neighbors are '+n.map(j=>vertices[j]).join(', ')+'.';
+   inputs.forEach((x,j)=>{const values=n.map(k=>x[0][k]);html+='<br>'+roman[j]+' &nbsp; '+values.join(' + ')+' + '+c+' × '+x[0][i]+' = '+(sum(values)+c*x[0][i])+' → <b>'+x[1][i]+'</b> on clock '+p+'.'});
+  }
+  if(step===2){
+   html='<b>Pair '+name+' at the meters.</b> S adds both slots. '+(m==='H'?'D subtracts the right slot from the left.':'R reads the right slot directly.')+' The labels now show meter channels.';
+   inputs.forEach((x,j)=>{html+='<br>'+roman[j]+' &nbsp; '+pairText(x[1],r)+' → <b>'+pairText(x[2],r)+'</b> on clock '+p+'.'});
+  }
+  put('detail',html);
+  $('node').value=String(i);
+  const d=V.map(j=>mod(report.b[step][j]-report.a[step][j],p));
+  const labels=vertices.map((x,j)=>step===2?axes[j%6]+(j<6?'S':m==='H'?'D':'R'):x);
+  $('diagram').setAttribute('aria-label',names[step]+'. Differences for message II minus I on clock '+p+'. '+labels.map((v,j)=>v+' '+d[j]).join(', ')+'.');
+  drawMap($('diagram'),report,step,i,face,p);
+ }
+ function cells(x,y){
+  return I.map(i=>'<td>'+[i,i+6].map(j=>'<span'+(y&&x[j]!==y[j]?' class="hot"':'')+'>'+x[j]+'</span>').join('<span class="sr">, </span><b class="dot" aria-hidden="true">·</b>')+'</td>').join('');
+ }
+ function verdict(){
+  const [a,b,e]=report.diffs, num=report.s.count;
+  const label=num===1?'Each reading identifies one input.':fmt(num)+' inputs fit the same reading.';
+  let title,explain;
+  if(a===0){title='The inputs already match.';explain='Choose different values to test what the machine can distinguish.'}
+  else if(!b){title='The network erased the difference.';explain='The two sets of twelve arriving values are identical. A new meter alone cannot separate them.'}
+  else if(!e){title='The meter erased the difference.';explain='The network delivered different values. '+(p===2&&m==='H'?'On clock 2, subtraction gives the same result as addition. Try Sum & right.':'The receiver reports identical readings.')}
+  else if(num===1){title='Both messages are recoverable.';explain='All twelve values can be recovered from either reading. Try editing any input.'}
+  else{title='This pair survives, but others merge.';explain='These readings differ. Use the decoder to find two messages with identical readings.'}
+  put('verdict','<strong>'+title+'</strong>'+explain+' <b>'+label+'</b>');
+  words('countLink',num===1?'Decode message I ↓':fmt(num)+' possible inputs ↓');
+ }
+ function paint(){
+  const [x,y]=[report.a[step],report.b[step]];
+  all('[data-step]').forEach((b,i)=>{
+   setOn(b,i===step);
+   b.querySelector('strong').textContent=report.diffs[i]+' changed';
+  });
+  words('stageName',String(step+1).padStart(2,'0')+' / '+names[step]);
+  words('pairLabel',step===2?'Each pair · '+(m==='H'?'sum, difference':'sum, right'):'Each pair · plus, minus');
+  words('delta',report.diffs[step]+' of 12 differ');
+  put('values','<tr><th scope="row">I</th>'+cells(x,y)+'</tr><tr><th scope="row">II</th>'+cells(y,x)+'</tr>');
+  inspect();
+ }
+ function syncEditor(){
+  for(let i=0;i<2;i++)for(const j of V){
+   const sel=$('x'+i+'_'+j);
+   if(sel.options.length!==p)sel.innerHTML=options(range(p));
+   sel.value=String(mod(input[i][j],p));
+  }
+  words('editNote',report.diffs[0]+' sent values differ. '+report.diffs[1]+' network values differ. '+report.diffs[2]+' readings differ. Clock '+p+' uses 0 through '+(p-1)+'.');
+ }
+ function drawReader(){
+  const {s,a}=report;
+  const u=candidate(s,sample,p);
+  const checked=equal(trace(u,p,c,m)[2],a[2]);
+  const same=equal(u,a[0]);
+  const difference=diffCount(u,a[0]);
+  const head='<tr><th scope="col"><span class="sr">Vector</span></th>'+I.map(i=>'<th scope="col">'+axes[i]+'</th>').join('')+'</tr>';
+  put('reader','<p class="small">The first row gives the readings ('+messageName(m)+'). The second gives a possible input (+, −).</p><table class="compact"><caption class="sr">Observed reading y and decoded message x</caption><thead>'+head+'</thead><tbody><tr><th scope="row">y</th>'+cells(a[2])+'</tr><tr><th scope="row">x</th>'+cells(u)+'</tr></tbody></table>');
+  const unique=s.count===1;
+  $('which').max=String(s.count);$('which').value=String(sample+1);
+  $('which').disabled=unique; $('prev').disabled=unique;$('next').disabled=unique;
+  $('another').disabled=unique;$('use').disabled=same||!checked;
+  words('of','of '+fmt(s.count));
+  words('readTag',unique?'Unique':'Multiple');
+  words('decodeNote',!checked?'Check failed. Reopen the original file.':unique?'Recovered all twelve values from the readings alone. Sending them again reproduces the reading exactly.':same?'This is message I. A different input can produce exactly the same reading.':'Verified. This input differs from message I in '+difference+' of 12 positions. Sending it again gives exactly the same reading.');
+  words('pickerHelp',unique?'Choose a setting with information loss to browse other possible inputs.':'Type a number and press Enter, or use the arrows. Each input is calculated on demand.');
+ }
+ function decoder(){
+  const {r,s}=report;
+  const sets=[12,r.n,r.b];
+  put('bars',sets.map((n,i)=>'<div><span>'+['Sent','Network','Both'][i]+'</span><span class="strip" aria-hidden="true">'+V.map(j=>'<i class="'+(j<n?'filled':'')+'"></i>').join('')+'</span><span>'+n+'</span></div>').join(''));
+  words('loss','The network loses '+(12-r.n)+' independent values. The meter loses '+(r.n-r.b)+' more from what reaches it. That leaves '+r.b+' independent values out of 12.');
+  put('formula',p+'<sup>12 − '+r.b+'</sup> = '+fmt(s.count)+(s.count===1?' possible input':' possible inputs'));
+  words('freeText',s.free.length?'The free slots here are '+s.free.map(j=>vertices[j]).join(', ')+'. Each takes '+p+' possible values, giving '+fmt(s.count)+' answers.':'There are no free slots here. All twelve input values are determined.');
+  words('cut','For the current setting, the first cut has rank '+r.b+'. This is the rank of the combined map M on clock '+p+'. The other two cuts each have rank 12.');
+  if(sample===null||sample>=s.count)sample=0;
+  drawReader();
+ }
+ function chooseClock(v){p=v;custom()}
+ function sweep(){
+  words('profileTitle','Weight '+c+' · '+messageName(m));
+  all('[data-p]').forEach((el,i)=>{
+   const clock=clocks[i], z=ranks(clock,c,m);
+   const row=el.parentNode.parentNode;
+   row.className=p===clock?'active':'';
+   setOn(el,p===clock);
+   [z.n,z.h,z.b,fmt(z.count)].forEach((v,k)=>{
+    row.cells[k+1].textContent=String(v);
+    row.cells[k+1].className=(k===2||k===3)?(z.b===12?'good':'bad'):'';
+   });
+  });
+  const totals=weights.map(j=>clocks.slice(0,6).filter(v=>ranks(v,j,m).b===12).length);
+  all('[data-c]').forEach((el,i)=>{
+   el.querySelector('strong').textContent=totals[i]+'/6';el.className=totals[i]===6?'good':'';
+   el.setAttribute('aria-label','Weight '+i+' recovers '+totals[i]+' of six clocks');
+   setOn(el,i===c);
+  });
+  const first=totals.indexOf(6),lim=ranks(23,c,m);
+  words('scan','Weight '+c+' works on '+totals[c]+' of the first six clocks. '+(first<0?'Sum and difference fails on clock 2 for every weight.':'The first weight that works on all six is '+first+'.')+' On clock 23, weight '+c+' gives rank '+lim.b+' and '+fmt(lim.count)+(lim.count===1?' possible input.':' possible inputs.'));
+  words('toggle','Try '+messageName(m==='H'?'K':'H'));
+ }
+ function render(){
+  const a=trace(input[0],p,c,m), b=trace(input[1],p,c,m);
+  report={a,b,m,diffs:a.map((x,i)=>diffCount(x,b[i])),r:ranks(p,c,m),s:solve(matrices(c,m).both,a[2],p)};
+  $('prime').value=String(p);$('weight').value=String(c);$('meter').value=m;
+  all('[data-case]').forEach((el,k)=>setOn(el,k===active));
+  words('instruction',active===-1?'Custom experiment. Compare the changed slots at each step. One distinguishable pair alone cannot prove that every message is recoverable.':cases[active][4]);
+  const residue=mod(c,p);
+  words('rules','Each vertex sums its five neighbors'+(c===0?'': ' and '+c+' × its own value')+'. On clock '+p+', '+p+' wraps to 0.'+(c>=p?' Weight '+c+' acts like '+residue+'.':'')+' Each meter reads one opposite pair.');
+  paint();verdict();syncEditor();decoder();sweep();
+ }
+ function custom(keep=false){
+  stop();active=-1;if(!keep)sample=null;render();
+ }
+ function jump(id){$(id).scrollIntoView({block:'start'})}
+ function pick(n){sample=mod(n,report.s.count);drawReader()}
+ function setPick(){
+  const n=Number($('which').value);
+  if(!Number.isSafeInteger(n)||n<1||n>report.s.count){
+   $('which').value=String(sample+1);
+   words('decodeNote','Enter a whole number from 1 to '+fmt(report.s.count)+'. The previous selection is still shown.');
+  }else pick(n-1);
+ }
+ function bind(){
+  put('prime',options(clocks));put('weight',options(weights));put('node',options(vertices));
+  put('clockRows',clocks.map(v=>'<tr><th scope="row"><button data-p="'+v+'" aria-label="Select clock '+v+'">'+v+'</button></th><td></td><td></td><td></td><td></td></tr>').join(''));
+  put('squares',weights.map(v=>'<button data-c="'+v+'">'+v+'<strong></strong></button>').join(''));
+  put('editors',roman.map((s,i)=>'<fieldset><legend>Message '+s+'</legend><div class="editGrid">'+V.map(j=>'<label>'+vertices[j]+'<select id="x'+i+'_'+j+'" aria-label="Message '+s+' vertex '+vertices[j]+'"></select></label>').join('')+'</div></fieldset>').join(''));
+  all('[data-case]').forEach((el,i)=>el.onclick=()=>preset(i));
+  all('[data-demo]').forEach(el=>el.onclick=()=>{preset(Number(el.dataset.demo));jump('experiments')});
+  all('[data-step]').forEach((el,i)=>el.onclick=()=>{stop();step=i;paint()});
+  all('[data-p]').forEach((el,i)=>el.onclick=()=>chooseClock(clocks[i]));
+  all('[data-c]').forEach((el,i)=>el.onclick=()=>{c=i;custom()});
+  for(let i=0;i<2;i++)for(const j of V){
+   const el=$('x'+i+'_'+j);
+   el.onchange=()=>{input[i][j]=Number(el.value);custom(i===1)};
+  }
+  $('prime').onchange=()=>chooseClock(Number($('prime').value));
+  $('weight').onchange=()=>{c=Number($('weight').value);custom()};
+  $('meter').onchange=()=>{m=$('meter').value;custom()};
+  $('toggle').onclick=()=>{m=m==='H'?'K':'H';custom()};
+  $('node').onchange=()=>{selected=Number($('node').value);inspect()};
+  $('opp').onclick=()=>{selected=(selected+6)%12;inspect()};
+  $('rotate').onclick=()=>{face=(face+1)%faces.length;inspect()};
+  $('play').onclick=()=>{
+   if(timer!==null){stop();return}
+   step=0;paint();words('play','■  Stop');
+   timer=setInterval(()=>{step++;paint();if(step===2)stop()},1900);
+  };
+  $('prev').onclick=()=>pick(sample-1);$('next').onclick=()=>pick(sample+1);
+  $('which').onchange=setPick;
+  $('which').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();setPick()}};
+  $('another').onclick=()=>{
+   const j=ordinal(report.s,report.a[0],p);
+   let q=mod(sample+1,report.s.count);
+   if(q===j)q=mod(q+1,report.s.count);
+   pick(q);
+  };
+  $('use').onclick=()=>{
+   input[1]=candidate(report.s,sample,p);step=0;custom(true);jump('experiments');
+  };
+  $('silence').onclick=()=>{input=[zero(),zero()];custom()};
+  $('copy').onclick=()=>{input[1]=input[0].slice();custom(true)};
+  $('add').onclick=()=>{input[1]=plus(input[1],shape('all'),p);custom(true)};
+  $('pairFlip').onclick=()=>{input[1]=plus(input[1],shape('pair'),p);custom(true)};
+  $('editLink').onclick=()=>{$('editor').open=true};
+  $('reset').onclick=()=>{
+   preset(0);all('details').forEach(el=>el.open=false);
+   if(!$('check').disabled)words('result','Ready to run offline.');
+   jump('top');
+  };
+  $('check').onclick=runChecks;
+ }
+ bind();preset(0);
+}
+
+// Test a disposable, private copy of the interface in this browser. No data leaves the page.
+function checkLayout(){
+ const probe=document.createElement('iframe');
+ probe.setAttribute('aria-hidden','true');probe.setAttribute('tabindex','-1');probe.title='Offline layout verification';
+ probe.style.cssText='visibility:hidden;position:fixed;left:0;top:0;width:1280px;height:900px;pointer-events:none;border:0';
+ document.body.appendChild(probe);
+ try{
+  const page=probe.contentDocument;
+  page.open();page.write('<!doctype html><html lang="en"><head><title>Offline verification</title></head><body></body></html>');page.close();
+  page.head.appendChild(page.importNode(document.querySelector('style'),true));
+  page.body.appendChild(page.importNode(document.getElementById('top'),true));
+  const $=id=>page.getElementById(id), tap=sel=>page.querySelector(sel).click();
+  const check=(ok,s)=>{if(!ok)throw Error(s)};
+  init(page);
+  const counts=['64','625','1','1','6436343'];
+  for(let i=0;i<5;i++){
+   tap('[data-case="'+i+'"]');
+   check($('which').max===counts[i],'Example '+(i+1));
+   for(let k=0;k<3;k++){
+    tap('[data-step="'+k+'"]');check($('stageName').textContent.startsWith('0'+(k+1)),'Stage '+(k+1));
+   }
+  }
+  $('which').value='6436343';$('which').onchange();
+  check(!$('use').disabled,'Browse possible inputs');
+  $('use').click();
+  check($('delta').textContent!=='0 of 12 differ','Different messages');
+  tap('[data-step="2"]');check($('delta').textContent==='0 of 12 differ','Identical readings');
+  $('reset').click();$('meter').value='K';$('meter').onchange();
+  check($('which').max==='1','Meter change');
+  $('silence').click();$('x0_0').value='1';$('x0_0').onchange();
+  check($('values').textContent.includes('1'),'Signal edit');
+  $('reset').click();check($('which').max==='64','Reset');
+  $('x0_6').value='1';$('x0_6').onchange();
+  check($('which').value==='1' && !$('use').disabled,'First result without sender hint');
+  $('next').click();
+  check($('which').value==='2' && $('use').disabled, 'Second result matches sent message');
+  tap('[data-case="4"]');$('which').value='6436343';$('which').onchange();$('use').click();
+  page.querySelectorAll('details').forEach(el=>el.open=true);
+  const widths=[320,390,600,850,1024,1280];
+  for(const width of widths){
+   probe.style.width=width+'px';probe.getBoundingClientRect();
+   const viewport=page.documentElement.clientWidth;
+   check(viewport>0&&Math.abs(viewport-width)<30,'Unable to measure '+width+' px');
+   for(let k=0;k<3;k++){
+    tap('[data-step="'+k+'"]');
+    check(page.documentElement.scrollWidth<=viewport+1,'Page width at '+width+' px');
+    for(const el of page.querySelectorAll('#signals,#clocks,.compact,#diagram,nav,.tabs')){
+     const r=el.getBoundingClientRect();
+     check(r.width>0&&r.right<=viewport+1&&r.left>=-1,'Panel at '+width+' px');
+    }
+   }
+  }
+  return widths.length;
+ } finally{probe.remove()}
+}
+function runChecks(){
+ const out=document.getElementById('result'),btn=document.getElementById('check');
+ btn.disabled=true;out.textContent='Running the offline checks…';
+ setTimeout(()=>{
+  let math='';
+  try{
+   const a=audit();
+   math='Math PASS · '+a.edges+' edges · '+a.tested+' settings ('+a.unique+' unique, '+a.ambiguous+' ambiguous) · 4,096 binary inputs per meter.';
+   const layouts=checkLayout();
+   out.textContent=math+' Controls PASS · 5 examples · '+layouts+' layout widths from 320 to 1280 px.';
+  }catch(err){
+   out.textContent=(math?math+' Browser check':'Math check')+' failed at '+err.message+'. Keep this result for review.';
+  }finally{btn.disabled=false}
+ },30);
+}
+if(typeof document!=='undefined')init();
+
+</script></body></html>

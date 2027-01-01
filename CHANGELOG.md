@@ -1,5 +1,10 @@
 # Changelog
 
+## Companion Laboratories · Golden Network · January 1, 2027
+
+- Trace two messages, explore inverse images and compare seven prime clocks on the same icosahedron.
+- Add the second lab to the homepage with a sharing image, a 90-second presentation and offline checks for 350 settings.
+
 ## Companion Laboratories · Spherical Computer · January 1, 2027
 
 - Add a standalone flight, receiver and icosahedron experiment next to ATG-12. Keep the twelve numbered lessons, 96 worked exercises and Meridian releases intact.
