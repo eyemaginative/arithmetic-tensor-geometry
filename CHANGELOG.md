@@ -1,5 +1,11 @@
 # Changelog
 
+## Companion Laboratories · The Reversible Observatory · January 1, 2027
+
+- Compare the visible row with the complete state while stepping forward and backward.
+- Check how the placement of five saved inputs affects recovery and carry a compass around two loops.
+- Add the fifth companion lab, sharing diagram, independent verifier and homepage links.
+
 ## Companion Laboratories · Reconstruction Chamber · January 1, 2027
 
 - Compare alternative senders, direct input readings and two transmissions with different weights.

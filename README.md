@@ -24,6 +24,10 @@ Open the [offline lesson](docs/labs/the-silent-prime/index.html) and select **Ru
 
 Open the [offline lesson](docs/labs/reconstruction-chamber/index.html) and choose **Run checks**. Run `node tests/test_reconstruction_chamber.js` independently to check all 66 placements, 18 outage certificates and 18,639 single-outage cases across 171 primes.
 
+[The Reversible Observatory](https://eyemaginative.github.io/arithmetic-tensor-geometry/labs/the-reversible-observatory/) shows how two registers make an otherwise irreversible update reversible. At weight 1 on clock 2 two ordinary updates erase every input. A different rule keeps enough information to reverse each step. Compare all 792 five-input sets on clock 23 at weight 24. Exactly 192 identify the sender. Then carry a tangent arrow around two triangles and compare histories with the same final heading.
+
+Open the [offline lesson](docs/labs/the-reversible-observatory/index.html) and choose **Run checks**. Run `node tests/test_the_reversible_observatory.js` to verify 4,096 binary starts, 40,698 combinations of arithmetic, weights and time, and all 16 two-loop routes.
+
 ## The capstone
 
 Do equal cut ranks over the rationals guarantee equal cut ranks after reduction? Construct one integral tensor family, find a counterexample, and prove the exact criterion. Apply it to a pair of noiseless measurement devices. The default grid tests all 900 ordered pairs. A change of one sign increases the number of recoverable pairs from 576 to 675. The lesson explains why.
