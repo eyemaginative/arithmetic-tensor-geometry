@@ -1,5 +1,10 @@
 # Changelog
 
+## Companion Laboratories · The Silent Prime · January 1, 2027
+
+- Predict network and meter losses, compare 171 prime clocks and test the limits of changing one weight.
+- Add a third companion lab, 1200 × 630 preview and an independent check of 11,286 settings.
+
 ## Companion Laboratories · Golden Network · January 1, 2027
 
 - Trace two messages, explore inverse images and compare seven prime clocks on the same icosahedron.

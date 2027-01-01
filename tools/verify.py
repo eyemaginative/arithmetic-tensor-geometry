@@ -123,7 +123,9 @@ def site():
     require('companion-laboratories' in pages[DOCS/'index.html'].ids,lab)
     golden=DOCS/'labs/golden-network/index.html'
     require('labs/golden-network/index.html' in pages[DOCS/'index.html'].refs,golden)
-    for path in [DOCS/'index.html',lab,golden,*lessons]:
+    silent=DOCS/'labs/the-silent-prime/index.html'
+    require('labs/the-silent-prime/index.html' in pages[DOCS/'index.html'].refs,silent)
+    for path in [DOCS/'index.html',lab,golden,silent,*lessons]:
         page=pages[path]
         relative=path.parent.relative_to(DOCS).as_posix()
         expected=BASE+('' if relative=='.' else relative+'/')
@@ -142,7 +144,7 @@ def site():
             check_link(path,url.rstrip('.,)'),pages)
             social+=1
     print(len(pages),'HTML pages,',links,'site links and assets,',social,'social links,',
-          len(lessons)+3,'preview declarations,',sum(pages[p].exercises for p in lessons),'worked exercises')
+          len(lessons)+4,'preview declarations,',sum(pages[p].exercises for p in lessons),'worked exercises')
 
 
 if __name__=='__main__':
