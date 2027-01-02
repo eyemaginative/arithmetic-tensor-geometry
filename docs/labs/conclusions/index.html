@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What survives a change of arithmetic? · ATG Companion Laboratories</title>
+<meta name="description" content="Six experiments on an icosahedron. See why one binary test finds 512 ways to recover a message for every prime clock and every uniform integer weight.">
+<link rel="canonical" href="https://eyemaginative.github.io/arithmetic-tensor-geometry/labs/conclusions/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="What survives a change of arithmetic?">
+<meta property="og:description" content="A single binary test identifies 512 ways to save six starting values for every prime clock and every uniform integer weight in this twelve-station experiment.">
+<meta property="og:url" content="https://eyemaginative.github.io/arithmetic-tensor-geometry/labs/conclusions/">
+<meta property="og:image" content="https://eyemaginative.github.io/arithmetic-tensor-geometry/assets/images/conclusions.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Five gold stations on an icosahedron. Changing the sixth saved value from D+ to D− distinguishes two senders.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What survives a change of arithmetic?">
+<meta name="twitter:description" content="A single binary test identifies 512 ways to save six starting values for every prime clock and every uniform integer weight in this twelve-station experiment.">
+<meta name="twitter:image" content="https://eyemaginative.github.io/arithmetic-tensor-geometry/assets/images/conclusions.png">
+<meta name="twitter:image:alt" content="Five gold stations on an icosahedron. Changing the sixth saved value from D+ to D− distinguishes two senders.">
+<style>:root{color-scheme:dark;--ink:#f5f5f2;--gold:#ffcf86;--mint:#7bf0d8;--rule:#315164;--muted:#b6cedc;--mono:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;--face:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#06141f radial-gradient(ellipse at 79% 0%,#1c4050,#0c2233 39%,#06141f 78%) no-repeat;background-size:100% 1240px;font:17px/1.57 "Segoe UI",Arial,sans-serif;overflow-wrap:anywhere}
+main{width:93%;max-width:1090px;margin:auto;padding:18px 0 28px}
+.line,.barhead,.legend{display:flex;flex-wrap:wrap;align-items:center}
+.split,.barhead{justify-content:space-between}
+a{color:var(--mint);text-underline-offset:4px}
+a:hover,summary:hover{color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.skip{position:absolute;left:-9999px;background:#113447;padding:8px;z-index:1}.skip:focus{top:10px;left:10px}
+header{border-bottom:1px solid var(--rule);padding-bottom:13px}
+header a{text-decoration:none;font-weight:600}
+.brand{font-size:15px;margin:3px 0}
+.brand svg{height:36px;width:36px;margin-right:10px}.brand strong{font:700 23px var(--mono);letter-spacing:.06em}
+.brand span{margin-left:15px;padding-left:14px;border-left:1px solid #506a78;color:var(--muted)}nav a{margin:8px 20px 8px 0;font-size:14px}nav a:last-child{margin-right:0}
+section,details{scroll-margin:12px}
+.mast{margin:43px 0 32px}
+.kicker,label,legend,.legend,.story article>span{color:var(--mint);font:650 13px/1.5 var(--mono);letter-spacing:.075em;text-transform:uppercase}
+h1,h2,h3,p,fieldset,legend,dl,dd{padding:0;margin:0}
+h1,h2,h3,.stats strong,dd{font:400 32px/1.11 var(--face);letter-spacing:-.018em;color:#fff4df}
+h1{font-size:clamp(45px,6.6vw,80px);line-height:1.03;letter-spacing:-.035em;margin:15px 0 18px}
+em{color:var(--mint)}
+h2{font-size:clamp(29px,4.2vw,47px);margin:8px 0 16px;letter-spacing:-.024em}
+h3{font-size:clamp(24px,2.7vw,31px);margin:8px 0}
+p{max-width:82ch;margin:12px 0;color:#d0e1eb}
+b{color:#f6faf9}
+.mast p,.lead{font-size:clamp(18px,1.9vw,22px);line-height:1.5;max-width:75ch}
+.note,.legend,dt,footer{font-size:15px;color:var(--muted)}
+.card{border:1px solid var(--rule);background:linear-gradient(133deg,#102e42,#0a1c2b);border-radius:19px;padding:clamp(17px,2.8vw,32px)}
+button,select{max-width:100%;font:650 15px/1.35 "Segoe UI",Arial,sans-serif;cursor:pointer;background:#112e40;border:1px solid #3d6276;border-radius:8px;color:var(--ink);padding:10px 14px;min-height:42px}
+button:hover,select:hover{border-color:var(--mint);background:#175066}
+button:disabled{opacity:.54}
+.primary{color:#0b2232;background:linear-gradient(130deg,#a7fce7,#71dece);border-color:var(--mint)}
+.primary:hover{background:#befbef}
+.play{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(16px,3vw,36px);margin-top:25px}
+.play>*{min-width:0}
+.pairs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:8px 0}
+.pairs div{line-height:1.35;text-align:center;font:650 17px var(--mono);color:#bed2df;background:#071b2a;border:1px solid var(--rule);padding:9px 2px;border-radius:9px}
+.pairs div[data-mode=base]{color:var(--gold);border-color:#b28b57;background:#372e25}
+.pairs div[data-mode=add]{color:var(--mint);border-color:var(--mint);background:#0c454c}
+.pairs span{margin-right:6px;font-size:14px}
+.legend{font-size:12px;letter-spacing:.035em;text-transform:none}
+.legend span{margin-right:19px;line-height:2}.legend span:nth-child(2){color:var(--mint)}
+.warm{color:var(--gold)}fieldset{min-width:0;border:none;margin:16px 0 12px}
+#candidates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:7px}
+#candidates button{font:650 17px var(--mono);padding:8px 0}
+#candidates button[aria-pressed=true]{background:#14474e;border-color:var(--mint);color:var(--mint)}
+.drop{margin:20px 0 6px;display:block}
+select{width:100%;background:#071b2a;font:600 16px var(--mono);padding:10px}
+label,legend{color:#bbd2e0;font-size:12px}
+.readout{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;border:1px solid #886d4d;background:radial-gradient(ellipse at 80% 0%,#31332f,#091e2e 81%);padding:21px;border-radius:14px}
+.readout.ok{border-color:#449889;background:radial-gradient(ellipse at 80% 0%,#125055,#091e2e 78%)}
+.readout h3{font-size:clamp(26px,2.8vw,36px);color:var(--gold)}.ok h3{color:var(--mint)}
+.readout p{font-size:16px;margin:4px 0 13px}
+dl div{display:flex;border-top:1px solid var(--rule);align-items:center;justify-content:space-between;padding:11px 0;gap:12px}
+dd{font:600 18px var(--mono);white-space:nowrap;letter-spacing:0;color:var(--ink)}
+#witness{margin-top:23px;padding-top:19px;border-top:1px solid var(--rule)}
+.formula{background:#061825;color:var(--mint);border-left:2px solid var(--mint);padding:14px 18px;font:600 16px/1.5 var(--mono);margin:16px 0}
+#bits{letter-spacing:.13em;color:var(--gold)}
+.chapter{margin:54px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--rule);padding:24px 0;margin:25px 0;gap:15px}
+.stats strong{display:block;font-size:44px;color:var(--mint);margin-bottom:6px}
+.stats>div{padding:0 14px 0 0;border-right:1px solid var(--rule)}
+.stats>div:last-child{border:0}
+.stats span{color:#c2d7e3;font-size:16px}
+details{border:1px solid var(--rule);background:#0c2335;border-radius:12px;margin:12px 0;padding:0 19px}
+summary{font-size:17px;font-weight:650;color:#f4f6fa;cursor:pointer;padding:16px 0}
+summary::marker{color:var(--mint)}
+details[open] summary{color:var(--mint)}details[open]{padding-bottom:12px}
+details p{font-size:16px}
+.story article{display:grid;grid-template-columns:63px minmax(0,1fr);gap:20px;border-top:1px solid var(--rule);padding:20px 0}
+.story article>span{font-size:16px;letter-spacing:.05em;padding-top:13px;color:var(--gold)}
+.story p{margin-bottom:0}.story a{color:var(--ink);text-decoration-thickness:1px;text-decoration-color:#507f8e}.story a:hover{color:var(--mint)}
+table{border-collapse:collapse;width:100%;font-size:16px;max-width:810px;line-height:1.45;margin:18px 0}
+caption{text-align:left;color:var(--muted);font-size:15px;padding-bottom:10px}
+th,td{border-bottom:1px solid var(--rule);padding:12px 10px;text-align:right;font-variant-numeric:tabular-nums}
+th:first-child{text-align:left}thead{background:#13354a;color:#f4fbff}td:last-child{color:var(--mint);font-weight:700}
+.risk{margin:27px 0}
+.bars{margin:20px 0}.barhead span{font:600 16px var(--mono)}.track{height:13px;background:#375467;border-radius:20px;margin:7px 0 16px;overflow:hidden}
+.track div{height:100%;width:11.1111111%;background:var(--gold);border-radius:25px}.track:last-child div{width:1.1111111%;background:var(--mint)}
+#check h2{font-size:34px;margin:5px 0}#report{color:var(--mint)}#check{margin-top:32px}
+footer{border-top:1px solid var(--rule);margin-top:32px;padding:19px 0;font-size:14px}footer>*{margin:5px 6px 5px 0}
+@media(max-width:840px){.play{grid-template-columns:1fr}.readout{padding:17px}.mast{margin:28px 0}.wide{display:none}.pairs div{padding:11px 1px}.stats>div{padding-right:8px}.story article{gap:7px;grid-template-columns:38px minmax(0,1fr)}.chapter{margin:35px 0}nav a{font-size:14px;margin-right:15px}}
+@media(max-width:560px){main{padding-top:9px}header{padding-bottom:5px}body{font-size:16px}nav a{font-size:13px;margin-right:12px}.brand{font-size:13px}.brand span{margin-left:10px;padding-left:10px}.brand svg{width:31px;margin-right:5px}.brand strong{font-size:20px}.kicker{font-size:11px}.mast{margin:20px 0}.mast h1{font-size:clamp(37px,9.3vw,50px)}.mast p,.lead{font-size:17px}h2{font-size:29px}.pairs div{font-size:15px}.pairs span{display:block;margin:0 auto 5px}.legend span{margin-right:9px;font-size:11px}fieldset{margin-top:11px}.line button{margin:8px 0}select{padding:10px 5px;font-size:14px}.readout{padding:13px}.play{gap:10px}.formula{font-size:14px;padding:10px}#bits{font-size:13px;letter-spacing:.025em}.stats{display:block;padding:9px 0}.stats>div{display:grid;grid-template-columns:73px minmax(0,1fr);align-items:center;border:0;padding:6px 0}.stats strong{font-size:33px;margin:0}.stats span{font-size:15px}summary{font-size:16px}details{padding:0 13px}th,td{padding:10px 5px;font-size:13px}table{width:100%}.story article{display:block;padding:14px 0}.barhead{font-size:14px}.barhead span{font-size:14px}#candidates{gap:4px}#candidates button{font-size:15px}}
+@media(max-width:370px){.card{padding:13px}.pairs{gap:4px}.legend span{font-size:10px}#bits{font-size:12px}#example{font-size:13px;padding:7px 9px}dd{font-size:16px}dt{font-size:14px}#candidates button{font-size:14px}}
+.ringbuttons{margin:6px 0}.ringbuttons button:first-child{margin-right:8px}.ringbuttons button[aria-pressed=true]{border-color:var(--mint);color:var(--mint);background:#14474e}
+.ringcard .stats strong{font-size:clamp(29px,4vw,40px)}#oddVerdict{margin:0;color:#fff4df;font-weight:600}
+@media(max-width:560px){.ringcard .stats>div{grid-template-columns:110px minmax(0,1fr)}.ringcard #oddHits{white-space:nowrap;font-size:22px}.ringbuttons{display:grid;grid-template-columns:1fr;width:100%}.ringbuttons button,.ringbuttons button:first-child{margin:4px 0}.ringcard .stats span{font-size:14px}}
+@media(max-width:370px){.ringcard .stats>div{grid-template-columns:95px minmax(0,1fr)}.ringcard #oddHits{font-size:19px}}
+@media print{body{background:#fff;color:#000}body *{color:#111!important;background:transparent!important;border-color:#777!important}button,nav,select,.skip,.actions,label{display:none}section,.stats,.risk,.story article{break-inside:avoid}#check{break-inside:avoid}details{break-inside:avoid}#journey,#proof,#outages{break-inside:auto}}
+</style>
+</head><body>
+<a class="skip" href="#compare">Skip to the experiment</a>
+<main id="top">
+<header class="line split">
+<a class="brand line" href="../../index.html#companion-laboratories"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="22" cy="22" r="17"/><ellipse cx="22" cy="22" rx="21" ry="9" transform="rotate(-36 22 22)"/><path d="M22 1V43 M4 22H40" opacity=".6"/><path d="M22 6L26 18 38 22 26 26 22 38 18 26 6 22 18 18Z" fill="#08232f"/><circle cx="22" cy="22" r="3" fill="#ffda93" stroke="none"/></svg>
+<strong>ATG</strong><span>Companion Laboratories</span></a>
+<nav class="line"><a href="#journey">Six labs</a><a href="#proof">Proof</a><a href="#rings">Five copies</a><a href="#outages">Travel</a><a href="#check">Data &amp; checks</a></nav>
+</header>
+<div class="mast">
+<div class="kicker">Series conclusion &nbsp; / &nbsp; Arithmetic Tensor Geometry</div>
+<h1>What survives a change<br class="wide"> of <em>arithmetic?</em></h1>
+<p>Save five carefully chosen numbers and the receiver can recover a message on every prime clock at weight 24. Let the weight change too, and even the best five can fail. One more number can settle the question.</p>
+</div>
+<noscript>JavaScript enables the controls and calculations. The proof, results and examples are readable without it.</noscript>
+<section id="compare" class="card">
+<div class="line split"><span class="kicker">Try the sixth copy &nbsp; / &nbsp; SC6 layout <span id="pos">009</span></span><button id="example">Reset example</button></div>
+<h2 id="title">Which end of D should remember?</h2>
+<p>Each of twelve stations starts with a number. A station multiplies its number by the same weight used everywhere else, then adds its five neighbors. The receiver gets all twelve results. Six stations also send their <b>original</b> numbers. A clock of size p means we keep the remainder after division by the prime p. On clock 2, every even total reads zero.</p>
+<p>The first five copies are marked in gold. For layout 009, compare <b>D+</b> with <b>D−</b>. Both complete the six opposite pairs. Of these two choices, only one works for every prime and weight.</p>
+<div class="play">
+<div>
+<div class="kicker">Six opposite pairs</div>
+<div class="pairs" id="pairs" aria-label="Saved positions, plus ends above and minus ends below"><div id="v0"><span>○</span>A+</div><div id="v1"><span>○</span>B+</div><div id="v2"><span>○</span>C+</div><div id="v3"><span>○</span>D+</div><div id="v4"><span>○</span>E+</div><div id="v5"><span>○</span>F+</div><div id="v6"><span>○</span>A−</div><div id="v7"><span>○</span>B−</div><div id="v8"><span>○</span>C−</div><div id="v9"><span>○</span>D−</div><div id="v10"><span>○</span>E−</div><div id="v11"><span>○</span>F−</div></div>
+<div class="legend"><span class="warm">● &nbsp;First five</span><span>✦ &nbsp;Sixth</span><span>○ &nbsp;Uncopied</span></div>
+<fieldset><legend>Choose one more station</legend><div id="candidates"></div></fieldset>
+<div class="line actions"><button class="primary" id="switch">Swap the two ends of the missing pair</button></div>
+<label for="base" class="drop">Try another five-copy layout from SC6</label><select id="base"></select>
+<p class="note" id="extra"></p>
+</div>
+<div class="readout" id="verdict" aria-live="polite">
+<div class="kicker">Sixth copy &nbsp; / &nbsp; <span id="choice">D+</span></div>
+<h3 id="outcome">Fails on clock 2 at weight 1</h3>
+<p id="why">All six pairs are covered, yet two different messages give identical readings.</p>
+<dl><div><dt>Binary rank</dt><dd id="bRank">11 / 12</dd></div><div><dt>Absolute determinant of the cross matrix</dt><dd id="det">4</dd></div><div><dt>Longest delivery to any receiver</dt><dd id="bound">11 hops</dd></div></dl>
+</div>
+</div>
+<div id="witness">
+<div class="kicker">A hidden message &nbsp; / &nbsp; Clock 2 · Weight 1</div>
+<p>Start with twelve zeros. Switch on just the six uncopied stations, <b id="hidden">E+ A− B− C− D− F−</b>. Each station now counts an even number of ones among itself and its neighbors. Every updated value and all six copies still read zero.</p>
+<div id="bits" class="formula">0 0 0 0 1 0 1 1 1 1 0 1</div>
+<p class="note">Read A+ through F+ first, then A− through F−. This is a second sender that produces exactly the same record as the all-zero sender.</p>
+</div>
+</section>
+<section class="chapter" id="result">
+<div class="kicker">Main finding &nbsp; / &nbsp; One update on the icosahedron</div>
+<h2>One binary test identifies all 512 layouts</h2>
+<p class="lead">For this network, a set of six saved positions works for every prime clock and every common integer weight <b>if and only if</b> it works on clock 2 at weight 1.</p>
+<div class="stats"><div><strong>924</strong><span>sets of six positions</span></div><div><strong>512</strong><span>work across all primes and weights</span></div><div><strong>72</strong><span>of those 512 keep every trip to ten hops or fewer</span></div></div>
+<p>Start from any of the 192 working layouts in <a href="../the-geometric-engine/index.html#survey">The Geometric Engine</a>. You have seven places left for a sixth copy. <b>Exactly six work.</b> You may copy the other end of any of the five represented pairs. Or use the missing pair and choose the end that leaves an even number of minus signs in the six saved positions.</p>
+<p>The sign rule uses the coordinate labels in these labs. The receiver knows the weight and clock. The same positions work across changes, although the calculation that recovers the sender can change.</p>
+<details><summary>How 480 plus 32 gives 512</summary>
+<p>Covering five pairs with six copies requires one doubled pair and one unused pair. Choose which pair is doubled in six ways, which is unused in five ways and one end of each remaining pair in 2⁴ ways. All 6 × 5 × 16 = 480 pass.</p>
+<p>Covering all six pairs gives 2⁶ = 64 choices. Exactly 32 have an even number of minus ends. The other 32 fail the binary test. Covering fewer than five pairs also fails. We verified these rules against the rank of all 924 sets.</p>
+</details>
+</section>
+<section id="journey" class="chapter">
+<div class="kicker">The six experiments</div><h2>How the question changed</h2>
+<div class="story">
+<article><span>01</span><div><h3><a href="../spherical-computer/index.html#capstone">One address can hide two destinations</a></h3>
+<p>A ship can return to its dock with its compass turned. Even the final heading may leave more than one route possible. A meter can hide a similar distinction. On clock 2, the sum and difference of two signals coincide. Measuring the sum and the right signal separately preserves both.</p></div></article>
+<article><span>02</span><div><h3><a href="../golden-network/index.html#decoder">The network can erase a difference first</a></h3>
+<p>Give every station weight 24. With the reversible sum-and-right meter, the receiver identifies the sender on clocks 2, 3, 5, 7, 11 and 13. On clock 23 the same twelve equations have only seven independent rows. Every attainable reading fits 23⁵ = 6,436,343 senders.</p></div></article>
+<article><span>03</span><div><h3><a href="../the-silent-prime/index.html#design">We can predict the failed clocks</a></h3>
+<p>For weight 24 the exceptional primes are 23, 29 and 571. Weight 32 fixes those cases and has new exceptions at 31, 37 and 1,019. With no copies, every fixed nonnegative uniform weight c has at least one problem prime. Any prime divisor of c + 5 makes a constant change invisible.</p></div></article>
+<article><span>04</span><div><h3><a href="../reconstruction-chamber/index.html#geometry">Repairing a reading can leave the sender unknown</a></h3>
+<p>A total can fill a known gap while millions of possible senders remain. Changing the geometry of the weights offers another solution. Give two stations weight 3 and the other ten weight 2. Their separation makes the determinant 0 for neighbors, 1 at two edges and 13 at opposite ends. The middle case works on every prime. Add a total to the twelve sum-and-right readings to protect against one known scalar erasure.</p></div></article>
+<article><span>05</span><div><h3><a href="../the-reversible-observatory/index.html#bench">A dark display can still belong to a reversible machine</a></h3>
+<p>On clock 2 at weight 1, two ordinary steps send all 4,096 binary messages to zero. A different rule keeps two rows from the beginning. If the new pair is (u, v) = (x, Bx − h), the old pair is (Bu − v, u). This reversal works even when B alone loses information.</p></div></article>
+<article><span>06</span><div><h3><a href="../the-geometric-engine/index.html#bench">Placement changes the cost of recovery</a></h3>
+<p>In <b>False economy</b>, two placements each use five saved numbers and five hops. One leaves 23 possible senders. Replacing B− with F+ gives one. Once recovery is assured, the layout determines who gets a short trip and who has to wait for a longer one.</p></div></article>
+</div>
+</section>
+<section id="proof" class="chapter">
+<div class="kicker">Proof and finite enumeration</div>
+<h2>Why the test covers infinitely many clocks</h2>
+<p>A <b>clock p</b> means that we take remainders modulo a prime p. Let A add each station’s five neighbors and let I leave the input alone. Write B = A + cI for a single step and S for the positions copied beforehand. All twelve updated readings and every copy arrive without errors.</p>
+<p class="formula">Observed record = (Bx, x restricted to S)</p>
+<p>Two inputs have the same record precisely when their difference z satisfies Bz = 0 and z is zero on S. We ask whether the only such difference is zero. This is equivalent to rank twelve for the stacked equations.</p>
+<details><summary>Why five copies suffice for weights 24 and 32 on every prime clock</summary>
+<p>The determinant identity proved in <a href="../the-silent-prime/index.html">The Silent Prime</a> is</p>
+<div class="formula">det(A + cI) = (c + 5)(c − 1)⁵(c² − 5)³.</div>
+<p>Any prime outside the three factors already gives unique recovery. At weight 24, the three prime divisors are 23, 29 and 571. At weight 32, they are 31, 37 and 1,019. We checked all 792 five-copy arrangements on each of these six clocks at the corresponding weight.</p>
+<p>For 23 and 31, the missing differences are constant on each opposite pair and the six changes sum to zero. One saved end from each of five distinct pairs fixes the last change as well. There are 6 × 2⁵ = 192 arrangements. Each has full rank on all four other exceptional cases too. Since the uncopied rank is seven on 23 and 31, fewer than five scalar copies cannot suffice.</p>
+</details>
+<details open><summary>Why six copies are necessary when the weight can change</summary>
+<p>At weight 1 on clock 2, the twelve rows of A + I have rank six. A single extra scalar equation can increase the rank by at most one. With five copies, the total rank is at most eleven. Six is the least possible number if all weights and primes must work.</p>
+</details>
+<details open><summary>A determinant proof that one binary test suffices</summary>
+<p>Let S contain the six saved stations and U the other six. For a hidden difference, z is already zero on S. Look first at the update equations at S. The term cz vanishes there, leaving just the adjacency rows at S and columns at U. Call this 6 × 6 cross matrix C.</p>
+<div class="formula">C z<sub>U</sub> = 0 &nbsp; &nbsp; C = A[S, U]</div>
+<p>Any prime that does not divide det C forces the remaining six entries to zero, regardless of the weight. We enumerated all ways to choose S. The table shows the absolute integer determinant of C and how many layouts pass the binary rank test.</p>
+<table><caption>All 924 placements of six copies</caption><thead><tr><th scope="col">|det C|</th><th scope="col">Layouts</th><th scope="col">Binary passes</th></tr></thead>
+<tbody><tr><th scope="row">0</th><td>392</td><td>0</td></tr><tr><th scope="row">1</th><td>500</td><td>500</td></tr><tr><th scope="row">4</th><td>20</td><td>0</td></tr><tr><th scope="row">5</th><td>12</td><td>12</td></tr></tbody></table>
+<p><b>500 layouts</b> have determinant ±1. Their cross matrix is invertible on every prime clock. <b>12 more</b> have determinant ±5. Only clock 5 needs further work. For each of these twelve sets, using the full record gives rank twelve at each of the five possible weight remainders on clock 5. Those 60 exact rank tests settle all integer weights.</p>
+<p>The other 412 sets fail the full binary test at weight 1, so none can cover every case. This proves the criterion by exhaustive finite calculation plus the determinant argument. The sign rule above is a second way to identify the same 512 layouts using the labels of this icosahedron.</p>
+</details>
+<details><summary>Why 180 of the five-copy layouts already handle every odd prime</summary>
+<p>Suppose two inputs give the same record and subtract them to get z. Let T be the sum of its twelve values, P the operation of exchanging opposite stations, and J the matrix of ones. Count all two-edge walks from any station. Five return to that station, none reach its opposite and two reach each of the other ten. Thus</p>
+<div class="formula">A² = 3I + 2J − 2P.</div>
+<p>Since Az = −cz, we also have A²z = c²z. At a copied station i, the difference is zero, so 2(T − z<sub>opp(i)</sub>) = 0. <b>On every odd prime clock, the opposite of each copied value has difference T.</b></p>
+<p>Save one end from each of five pairs. If T = 0 then those ten stations have zero difference. Each of the last two stations has a neighbor among those ten, and no station sees both ends of a pair as neighbors. The update equations at those ten stations force the last two differences to zero as well.</p>
+<p>If T is nonzero, add the two update equations in any covered pair. Its two ends total T and together see all ten other values once. The result is cT = 0. So c is zero on this clock. Adding all twelve equations now gives 5T = 0 because each station has five neighbors. <b>The only possible exception is clock 5 with the weight divisible by 5.</b></p>
+<p>Look from one of the two uncovered poles. Its neighbors each have difference zero or T. Their sum vanishes only if all five are zero or all five are T. Therefore the five copies form the ring around one pole. Conversely, give this ring difference zero, its opposite ring difference 1 and both poles difference 3. Each neighborhood sums to 0 or 5. A nonzero difference is invisible on clock 5 at weight 0. All seven uncopied entries are nonzero in this example.</p>
+<p>The same argument applies to every hidden difference in this case. The five opposite values are T, and a ring station sees two values T, two zeros and a pole. Each pole must therefore equal −2T = 3T. <b>Any sixth copy detects the difference.</b> Exactly 12 rings fail, leaving 180 of the 192 layouts that work for every odd prime and every uniform weight.</p>
+</details>
+<details><summary>How clock 2 rules out exactly 32 more six-copy layouts</summary>
+<p>Missing two whole pairs always fails at weight 1. Add 1 to both ends of one missed pair and subtract 1 at both ends of the other. Every station counts one contribution from each pair when it includes itself. The changes cancel. The 480 six-copy sets covering five pairs and 64 covering six all contain five copies from distinct pairs plus an extra copy. The odd-prime argument shows that all 544 work on every odd clock with prime modulus.</p>
+<p>On clock 2, an even weight leaves A alone. It is invertible because A² = I on this clock. For an odd weight we have A + I, of rank six. Its 64 invisible binary messages, including zero, come in two groups.</p>
+<p><b>32 whole-pair patterns.</b> Turn on both ends of an even number of opposite pairs. Every update counts one per active pair. None of the nonzero patterns can avoid copies covering at least five pairs.</p>
+<p><b>32 one-end patterns.</b> First turn on the six plus ends. The twelve updates at weight 1 before reduction are 5, 3, 5, 3, 5, 3, 1, 3, 1, 3, 1, 3. Swapping the active end of one pair toggles every result, since each update uses one end of every pair. Exactly the choices with an odd number of minus ends give all zeros.</p>
+<p>A doubled pair catches every one-end pattern. If the copies cover all six pairs, only the complementary pattern can avoid them. Its minus count has the same parity as the copies. This eliminates the 32 odd choices and leaves <b>544 − 32 = 512</b>.</p>
+</details>
+<details><summary>What the 72 lowest worst-case layouts achieve</summary>
+<p>For six delivered copies each pair of opposite receivers has a combined shortest-path cost of 18. So the maximum is at least 9. Among the 512 universal sets, an exact distance calculation gives 72 with peak 10, 240 with peak 11 and 200 with peak 12. Thus 10 is the best guarantee within this class. For instance, choose A+, B+, C+, F+, D− and E−.</p>
+<p>The 20 six-copy sets with a flat nine-hop bill consist of three complete opposite pairs. They miss three pairs, so they fail the recovery requirement.</p>
+</details>
+</section>
+<section id="rings" class="chapter">
+<div class="kicker">Five copies &nbsp; / &nbsp; Odd primes</div>
+<h2>What if we use only odd primes?</h2>
+<p>Five copies now suffice for every uniform integer weight in <b>180 layouts</b>. Each of the other twelve SC6 layouts forms a ring around one station. They fail only on clock 5 when the weight is a multiple of 5.</p>
+<div class="card ringcard">
+<div class="line split"><h3>Move one copy, keep five</h3><div class="line ringbuttons"><button id="use8">008 · Ring</button><button id="use9">009 · Separated flips</button></div></div>
+<p>Compare 008 with 009. Leave A+, B+, C+ and F+ in place. Move D− to E−. Check what happens to both recovery and delivery.</p>
+<label class="drop" for="oddLayout">Five saved positions · independent of the example above</label><select id="oddLayout"></select>
+<div role="status" aria-live="polite">
+<div class="stats"><div><strong id="oddCount">5</strong><span>possible senders on clock 5 at weight 0</span></div><div><strong id="oddPeak">10</strong><span>maximum hops with all links available</span></div><div><strong id="oddHits">40 / 360</strong><span>cases reaching ten hops or more with one link out</span></div></div>
+<p id="oddVerdict">Layout 008 is a ring. Each attainable reading leaves five possible senders on clock 5 at weight 0.</p></div>
+</div>
+<p>The counts use each of 12 receivers and 30 possible link failures once. We change the arithmetic to test recovery, then independently measure delivery. The failed link affects routing after the computation.</p>
+</section>
+<section id="outages" class="chapter">
+<div class="kicker">Travel after a failure &nbsp; / &nbsp; Five copies at weight 24</div>
+<h2>Same average, different risk</h2>
+<p>Return to the original 192 five-copy layouts. Count a hop each time one saved number crosses an edge. Assume the full network and shortest routes. Every pair of opposite destinations shares a total of fifteen hops. The mean for equally likely receivers is always 7.5.</p>
+<p>Now remove one of the thirty links, then reroute. Each layout has 12 × 30 = 360 combinations of receiver and missing link. Moving the copies changes which trips get longer, but <b>exactly 25 of those 360 cases cost one extra hop</b> for every layout.</p>
+<div class="card risk">
+<h3>How often do two tied layouts reach ten?</h3>
+<p>With one link out, two families tie for the best worst-case bill of ten hops. Count how often a layout in each family reaches that limit.</p>
+<div class="bars" role="img" aria-label="Unbroken ring reaches ten hops 40 times out of 360. Two separated flips reach ten hops 4 times out of 360.">
+<div class="barhead"><strong>Unbroken ring</strong><span>40 / 360</span></div><div class="track"><div></div></div>
+<div class="barhead"><strong>Two separated flips</strong><span>4 / 360</span></div><div class="track"><div></div></div>
+</div>
+<p class="note">Bar length shows the fraction of all 360 cases. Each separated-flip layout reaches ten hops one tenth as often as each ring layout if every case is equally likely.</p>
+</div>
+<table><caption>Worst trip over all receivers in each five-copy family</caption><thead><tr><th scope="col">Family</th><th scope="col">Layouts</th><th scope="col">Intact</th><th scope="col">One link out</th></tr></thead><tbody>
+<tr><th scope="row">Unbroken ring</th><td>12</td><td>10</td><td>10</td></tr>
+<tr><th scope="row">One flip</th><td>60</td><td>10</td><td>11</td></tr>
+<tr><th scope="row">Two adjacent flips</th><td>60</td><td>11</td><td>11</td></tr>
+<tr><th scope="row">Two separated flips</th><td>60</td><td>9</td><td>10</td></tr>
+</tbody></table>
+<details><summary>Why the added cost is always 25 hops across 360 cases</summary>
+<p>Each of five sources has five adjacent receivers. Losing that direct edge forces a two-edge detour. Two-edge trips have two disjoint shortest routes, and opposite stations have several. A single cut leaves a shortest route for each longer trip. Thus each source contributes five cases, and the five sources’ direct-link cases are distinct. The combined bill is 30 × 90 + 25 = 2,725 hops, giving 2,725 / 360 ≈ 7.569 hops per case.</p>
+<p>The transport calculation counts only the five extra copies on the full graph. It assumes shared links have capacity for all traffic and every copy arrives. The outage calculation concerns a failed link. SC4 concerns a missing reading. The 72 five-copy layouts that tie after a cut and the 72 universal six-copy layouts belong to different sets.</p>
+</details>
+</section>
+<section id="scope" class="chapter">
+<div class="kicker">Interpretation</div><h2>What the experiments establish</h2>
+<p class="lead">The number of copies alone cannot tell us whether we can recover a message. Their positions determine which changes remain visible. Even among placements that preserve every message, those same positions decide how far the copies travel.</p>
+<p>Griff Gurwell’s <a href="https://ctftheory.com/golden-geodesic-spherical-computer/">Golden Geodesic</a> inspired the opposite-pair geometry. We use the twelve vertices of an icosahedron. The connection to <a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/README.md">Arithmetic Tensor Geometry</a> is the way a matrix rank across a tensor cut can change with arithmetic. For a measurement matrix M, the tensor ∑ⱼ (Meⱼ) ⊗ eⱼ ⊗ eⱼ places the columns of M in its first flattening, with zero columns elsewhere. The two ranks agree. See <a href="../../lessons/ATG-12/index.html">the capstone</a>.</p>
+<p>These are results of a specified teaching model. They establish neither priority in the literature nor a physical energy law. A planar bound in the underlying research needs a separate argument before it can be applied on a sphere. The 512-layout result assumes one noiseless update, all outputs received, known arithmetic and a single common weight. Different weights at each station, multiple rounds, unknown errors or lost copies require separate tests.</p>
+<p><b>Open question.</b> If the receiver moves more often to some stations than others, which layout balances average travel against the chance of a long detour?</p>
+</section>
+<section class="card" id="check">
+<div class="line split"><h2>Check the conclusion</h2><button id="run" class="primary">Run checks</button></div>
+<p id="report" role="status">Recompute the odd-clock exceptions, the six-copy classification, the exceptional clock-5 cases and the single-link results in your browser. This covers 1,344 sixth choices and 69,120 single-link cases. Your example will stay in place.</p>
+<p><a href="companion-results.zip" download>Download the five CSV tables and independent verifier (ZIP)</a></p>
+<p class="note">The ZIP includes every five-copy and six-copy set and a separate check using exact integer arithmetic. Extract it and run <code>node verify.cjs</code> with Node.js 18 or newer. The page itself runs offline.</p>
+</section>
+<footer class="line split"><span>ATG Mathematical Learning Library contributors · January 2027<br>Software MIT · Original educational material <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><a href="../the-geometric-engine/index.html">Open SC6</a><a href="#top">Back to top ↑</a></footer>
+</main><script>'use strict';
+// Reconstruct the icosahedron. Rank uses only columns not already known from copies.
+const indices=n=>Array.from({length:n},(_,i)=>i),V=indices(12),letter=i=>'ABCDEF'[i%6]+(i<6?'+':'−');
+const sum=v=>v.reduce((n,a)=>n+a,0),opp=i=>(i+6)%12,signature=S=>S.map(letter).join(' ');
+const phi=(Math.sqrt(5)+1)/2,half=[[0,1,phi],[0,-1,phi],[1,phi,0],[-1,phi,0],[phi,0,1],[phi,0,-1]];
+const coordinates=half.concat(half.map(v=>v.map(t=>-t)));
+const A=coordinates.map(x=>coordinates.map(y=>+(Math.abs(sum(y.map((z,i)=>(x[i]-z)**2))-4)<1e-8)));
+const D=A.map((row,i)=>row.map((e,j)=>i===j?0:e?1:j===opp(i)?3:2));
+function sets(k){
+ let out=[];
+ function visit(s,f){
+  if(s.length===k){out.push(s);return}
+  for(let i=f;i<13-k+s.length;i++)visit([...s,i],i+1);
+ }
+ visit([],0);return out;
+}
+const countPairs=s=>new Set(s.map(i=>i%6)).size;
+const five=sets(5).filter(t=>countPairs(t)===5);
+const mod=(x,p)=>(x%p+p)%p;
+function rank(t,c,p){
+ const u=V.filter(v=>!t.includes(v)),a=V.map(i=>u.map(j=>mod(A[i][j]+(i===j?c:0),p)));
+ let r=0;
+ for(let j=0;j<u.length;j++){
+  const k=a.findIndex((row,i)=>i>=r&&row[j]!==0);
+  if(k<0)continue;
+  [a[k],a[r]]=[a[r],a[k]];
+  let inv=1;
+  while(inv*a[r][j]%p!==1)inv++;
+  a[r]=a[r].map(x=>x*inv%p);
+  for(let i=0;i<12;i++)if(i!==r&&a[i][j]){
+   const q=a[i][j];a[i]=a[i].map((v,l)=>mod(v-q*a[r][l],p));
+  }
+  r++;
+ }
+ return r+t.length;
+}
+// Integer Laplace expansion. The independent verifier uses fraction-free elimination.
+function determinant(t){
+ const u=V.filter(j=>!t.includes(j));
+ function rec(i,v){
+  if(!v.length)return 1;
+  let n=0;
+  for(const [k,j] of v.entries())if(A[t[i]][j])n+=(k%2?-1:1)*rec(i+1,v.filter(m=>m!==j));
+  return n;
+ }
+ return Math.abs(rec(0,u));
+}
+const bill=t=>D.map(row=>sum(t.map(i=>row[i])));
+function examine(t){
+ const r=rank(t,1,2),d=determinant(t),peak=Math.max(...bill(t)),full=d===1||(d===5&&indices(5).every(w=>rank(t,w,5)===12));
+ return {r,d,peak,full};
+}
+function ringView(t){
+ const d=bill(t),r=rank(t,0,5);
+ // Cutting a direct source-to-receiver link adds one hop. Check against full rerouting below.
+ const hits=sum(V.map(v=>d[v]>=10?30:d[v]===9?sum(t.map(i=>A[v][i])):0));
+ return {count:5**(12-r),peak:Math.max(...d),hits};
+}
+function audit(){
+ const check=(x,m)=>{if(!x)throw Error(m)};
+ const hist=[0,0,0,0,0,0],peaks=[0,0,0];
+ let n=0,exceptions=0;
+ for(const t of sets(6)){
+  const z=examine(t);hist[z.d]++;
+  check(z.full===(z.r===12),'Clock 2');
+  check(z.full===(countPairs(t)===5||(countPairs(t)===6&&t.filter(i=>i>=6).length%2===0)),'Pair rule');
+  if(z.full){peaks[z.peak-10]++;n++}
+  if(z.d===5)exceptions+=5;
+ }
+ check(hist.join()==='392,500,0,0,20,12'&&exceptions===60&&n===512&&peaks.join()==='72,240,200','Six-copy counts');
+ let cases=0,rings=0;const groups={};
+ const links=V.flatMap(i=>V.filter(j=>i<j&&A[i][j]).map(j=>[i,j]));
+ check(links.length===30&&five.length===192&&rank([],1,2)===6,'Graph or binary rank');
+ const rerouted=links.map(([a,b])=>{
+  const d=V.map(i=>V.map(j=>i===j?0:A[i][j]&&!(i===a&&j===b||i===b&&j===a)?1:99));
+  for(const k of V)for(const i of V)for(const j of V)d[i][j]=Math.min(d[i][j],d[i][k]+d[k][j]);
+  return d;
+ });
+ for(const t of five){
+  const modes=[[24,23],[24,29],[24,571],[32,31],[32,37],[32,1019]];
+  check(modes.every(([c,p])=>rank(t,c,p)===12),'Five-copy rank');
+  check(V.filter(j=>!t.includes(j)&&examine([...t,j]).full).length===6,'Sixth copy');
+  const y=bill(t),loss=rerouted.flatMap(matrix=>matrix.map(row=>sum(t.map(j=>row[j]))));
+  check(V.every(i=>y[i]+y[opp(i)]===15)&&sum(loss)===2725&&loss.filter((x,k)=>x===y[k%12]+1).length===25,'Opposites and rerouting');
+  const view=ringView(t),ring=V.some(i=>t.every(j=>A[i][j]));
+  check(view.count===(ring?5:1)&&view.hits===loss.filter(n=>n>=10).length,'Clock 5 and link outages');
+  rings+=Number(ring);cases+=loss.length;
+  const k=[Math.max(...y),Math.max(...loss),loss.filter(z=>z===10).length].join(',');
+  groups[k]=(groups[k]||0)+1;
+ }
+ check(rings===12&&cases===69120&&groups['10,10,40']===12&&groups['10,11,61']===60&&groups['11,11,62']===60&&groups['9,10,4']===60,'Family totals');
+ return 'PASS · 180 non-ring layouts, 12 rings, 924 six-copy layouts, 60 clock-5 checks, 1,344 sixth choices and 69,120 single-link cases.';
+}
+function init(){
+ const $=id=>document.getElementById(id),put=(id,v)=>$(id).textContent=v;
+ let id=8,pick=3;
+ const odd=$('oddLayout');
+ five.forEach((t,j)=>odd.add(new Option(String(j+1).padStart(3,'0')+'    '+signature(t),String(j))));
+ function move(j){
+  const t=five[j],s=ringView(t);
+  odd.value=String(j);put('oddCount',s.count);put('oddPeak',s.peak);put('oddHits',s.hits+' / 360');
+  for(const i of [8,9])$('use'+i).setAttribute('aria-pressed',String(j===i-1));
+  const id=String(j+1).padStart(3,'0');
+  const pole=V.find(i=>t.every(k=>A[i][k]));
+  put('oddVerdict',pole!==undefined?'Layout '+id+' is the ring around '+letter(pole)+'. On clock 5 with a weight divisible by 5, each attainable reading fits five senders.':'Layout '+id+' identifies the sender on every odd prime clock at every known uniform integer weight.');
+ }
+ odd.onchange=()=>move(+odd.value);$('use8').onclick=()=>move(7);$('use9').onclick=()=>move(8);move(7);
+ const select=$('base');
+ five.forEach((t,j)=>select.add(new Option(String(j+1).padStart(3,'0')+'    '+signature(t),String(j))));
+ function load(j,k){
+  id=j;select.value=String(id);
+  const t=five[j],available=V.filter(v=>!t.includes(v));
+  pick=k===undefined?available.find(i=>!examine(t.concat(i)).full):k;
+  $('candidates').textContent='';
+  for(const i of available){
+   const b=document.createElement('button');b.type='button';b.dataset.add=i;b.textContent=letter(i);
+   b.onclick=()=>{pick=i;render()};$('candidates').appendChild(b);
+  }
+  render();
+ }
+ function render(){
+  const a=five[id],t=a.concat(pick),z=examine(t),pairs=countPairs(t),minus=t.filter(j=>j>=6).length;
+  const other=V.filter(i=>!a.includes(i)&&!examine(a.concat(i)).full)[0];
+  put("pos",String(id+1).padStart(3,"0"));put("title","Which end of "+letter(other)[0]+" should remember?");
+  const message=z.full?'Works on every prime clock':'Fails on clock 2 at weight 1';
+  put('outcome',message);$('verdict').classList.toggle('ok',z.full);
+  put('bRank',z.r+' / 12');put('bound',z.peak+' hops');put('choice',letter(pick));put('det',z.d);
+  put('why',(pairs===5?'Five pairs are covered. One pair is saved twice.':'All six pairs are covered. '+(minus===1?'One saved end carries a minus sign.':minus+' saved ends carry a minus sign.'))+' '+(z.full?(z.d===5?'The determinant needs a second check on clock 5. All five weight residues pass.':'A determinant of magnitude one lets the copied stations resolve the remaining values on every clock.'):'Two starts give the same record on the binary clock. Move the sixth copy to '+letter(opp(other))+' or try any of the other choices.'));
+  put('extra','For this layout, six choices work. The exception is '+letter(other)+'.');
+  for(const b of $('candidates').children)b.setAttribute('aria-pressed',String(+b.dataset.add===pick));
+  for(const i of V){
+   const e=$('v'+i),role=a.includes(i)?'base':i===pick?'add':'free';
+   e.dataset.mode=role;e.setAttribute('aria-label',letter(i)+(role==='base'?', original copy':role==='add'?', sixth copy':', uncopied'));
+   e.querySelector('span').textContent=role==='base'?'●':role==='add'?'✦':'○';
+  }
+  const hidden=V.filter(i=>!t.includes(i));
+  $('witness').hidden=z.full;
+  if(!z.full){
+   put('hidden',signature(hidden));
+   put('bits',V.map(i=>hidden.includes(i)?'1':'0').join(' '));
+   const valid=V.every(i=>(Number(hidden.includes(i))+sum(hidden.map(j=>A[i][j])))%2===0);
+   if(!valid)throw Error('Witness mismatch');
+  }
+ }
+ select.onchange=()=>load(+select.value);
+ $('switch').onclick=()=>{
+  const a=five[id],bad=V.find(i=>!a.includes(i)&&!examine(a.concat(i)).full);
+  pick=pick===bad?opp(bad):bad;render();
+ };
+ $('example').onclick=()=>load(8,3);
+ $('run').onclick=()=>{
+  $('run').disabled=true;put('report','Computing ranks, determinants and shortest routes…');
+  setTimeout(()=>{try{put('report',audit())}catch(e){put('report','Check failed. '+e.message)}finally{$('run').disabled=false}},60);
+ };
+ load(8,3);
+}
+if(typeof document!=='undefined')init();
+</script></body></html>

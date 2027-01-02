@@ -4,6 +4,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 import re
 import struct
+import zipfile
 from urllib.parse import unquote, urljoin, urlsplit
 
 BASE='https://eyemaginative.github.io/arithmetic-tensor-geometry/'
@@ -129,7 +130,24 @@ def site():
     require('labs/reconstruction-chamber/index.html' in pages[DOCS/'index.html'].refs,chamber)
     observatory=DOCS/'labs/the-reversible-observatory/index.html'
     require('labs/the-reversible-observatory/index.html' in pages[DOCS/'index.html'].refs,observatory)
-    for path in [DOCS/'index.html',lab,golden,silent,chamber,observatory,*lessons]:
+    engine=DOCS/'labs/the-geometric-engine/index.html'
+    end=DOCS/'labs/conclusions/index.html'
+    for path in (engine,end):
+        require(path.relative_to(DOCS).as_posix() in pages[DOCS/'index.html'].refs,path)
+    require('../conclusions/index.html' in pages[engine].refs,engine)
+    require('companion-results.zip' in pages[end].refs,end)
+    for lesson in (lab,golden,silent,chamber,observatory,engine):
+        require(any(url.split('#')[0]=='../'+lesson.parent.name+'/index.html' for url in pages[end].refs),lesson)
+    with zipfile.ZipFile(end.parent/'companion-results.zip') as bundle:
+        expected={'LICENSE-MIT','READ_ME.txt','SHA256SUMS.txt','five_copies.csv','six_copies.csv',
+                  'mod_five.csv','sixth_choices.csv','one_link_out.csv','verify.cjs'}
+        require(len(bundle.namelist())==len(expected) and set(bundle.namelist())==expected, 'Unexpected result files')
+        require(bundle.testzip() is None,'Damaged result ZIP')
+        items=[row.split('  ',1) for row in bundle.read('SHA256SUMS.txt').decode('ascii').splitlines()]
+        require({n for _,n in items}==expected-{'SHA256SUMS.txt'},'Results manifest')
+        for h,n in items:
+            require(sha256(bundle.read(n)).hexdigest()==h,n)
+    for path in [DOCS/'index.html',lab,golden,silent,chamber,observatory,engine,end,*lessons]:
         page=pages[path]
         relative=path.parent.relative_to(DOCS).as_posix()
         expected=BASE+('' if relative=='.' else relative+'/')
@@ -148,7 +166,7 @@ def site():
             check_link(path,url.rstrip('.,)'),pages)
             social+=1
     print(len(pages),'HTML pages,',links,'site links and assets,',social,'social links,',
-          len(lessons)+6,'preview declarations,',sum(pages[p].exercises for p in lessons),'worked exercises')
+          len(lessons)+8,'preview declarations,',sum(pages[p].exercises for p in lessons),'worked exercises')
 
 
 if __name__=='__main__':

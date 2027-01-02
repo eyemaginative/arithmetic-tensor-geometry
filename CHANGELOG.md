@@ -1,5 +1,11 @@
 # Changelog
 
+## Companion Laboratories · The Geometric Engine and series conclusion · January 1, 2027
+
+- Compare traffic, installed links, geometric length and single-link detours for five saved values.
+- Choose a sixth input and reproduce the 512-layout criterion for all prime clocks and common integer weights in the one-step model.
+- Add the six-lab conclusion, proof, five data tables, verification code and two sharing diagrams.
+
 ## Companion Laboratories · The Reversible Observatory · January 1, 2027
 
 - Compare the visible row with the complete state while stepping forward and backward.

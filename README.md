@@ -28,6 +28,12 @@ Open the [offline lesson](docs/labs/reconstruction-chamber/index.html) and choos
 
 Open the [offline lesson](docs/labs/the-reversible-observatory/index.html) and choose **Run checks**. Run `node tests/test_the_reversible_observatory.js` to verify 4,096 binary starts, 40,698 combinations of arithmetic, weights and time, and all 16 two-loop routes.
 
+[The Geometric Engine](https://eyemaginative.github.io/arithmetic-tensor-geometry/labs/the-geometric-engine/) compares how five saved readings reach a receiver. All 192 layouts that preserve the input on clock 23 at weight 24 have the same 7.5-hop mean for a uniform receiver. Sixty limit the worst delivery to nine hops on the intact graph.
+
+[What survives a change of arithmetic?](https://eyemaginative.github.io/arithmetic-tensor-geometry/labs/conclusions/) concludes the series. With one update, all twelve updated values available and six original coordinates saved, 512 of 924 placements work on every prime clock for every known uniform integer weight. The page explains the determinant reduction and the 60 remaining rank checks on clock 5. When only odd primes are allowed, 180 five-copy layouts suffice for every weight. Compare layouts 008 and 009 to see how a move changes both recovery and delivery.
+
+Run `node tests/test_the_geometric_engine.js` and `node tests/test_companion_conclusions.js` to recompute the results. The [reference ZIP](docs/labs/conclusions/companion-results.zip) contains five CSV files and a standalone verifier. Extract it into a separate folder and run `node verify.cjs` there. The interactive pages work offline.
+
 ## The capstone
 
 Do equal cut ranks over the rationals guarantee equal cut ranks after reduction? Construct one integral tensor family, find a counterexample, and prove the exact criterion. Apply it to a pair of noiseless measurement devices. The default grid tests all 900 ordered pairs. A change of one sign increases the number of recoverable pairs from 576 to 675. The lesson explains why.
