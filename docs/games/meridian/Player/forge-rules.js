@@ -1,7 +1,7 @@
 'use strict';
 const Forge=(A=>{
  const uv=[[1,0],[0,1],[1,1],[1,-1],[2,1],[1,2]];
- const forms=['A','B','A+B','A−B','2A+B','A+2B'],right=forms.map(x=>x.replaceAll('A','X').replaceAll('B','Y'));
+ const forms=['A','B','A+B','A−B','2A+B','A+2B'],right=forms.map(x=>x.replace(/A/g,'X').replace(/B/g,'Y'));
  const jobs=[
   ['Shared Spark','Build four paths using a single multiplier.',[1,1,1,1],'Split bus','Each dial feeds a sum into one side of the multiplier. Connect both rows and both columns.','One shared product supplied all four routes. A full panel can have rank one.'],
   ['Countercurrent','Use the split bus to flip only the second column.',[2,-2,1,-1],'Polarity fork','Read down the first column. Which input contributes twice as much? A difference on the right changes the sign.','A subtraction upstream reversed an entire column without a second multiplier.'],

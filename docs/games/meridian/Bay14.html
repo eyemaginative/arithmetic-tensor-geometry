@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'unsafe-inline'; media-src 'self'; font-src 'self' data:; connect-src 'none'">
+<title>Golden Network | Meridian R14</title>
+<style>
+@font-face{font-family:Gauge;src:url(Math.ttf)}
+@font-face{font-family:SerifAT;src:url(../shared-index-workshop/Title.ttf)}@font-face{font-family:SansAT;src:url(../shared-index-workshop/Sans.ttf)}@font-face{font-family:MonoAT;src:url(../shared-index-workshop/Mono.ttf)}
+*{box-sizing:border-box}html,body{margin:0;background:#030912;color:#fbeec8;width:100%;height:100%;overflow:hidden}
+body{display:grid;place-items:center;font:19px SansAT,system-ui}canvas{display:block;touch-action:none;outline:none;width:min(100vw,177.777778vh);height:min(100vh,56.25vw)}
+#load{position:absolute;inset:0;display:grid;place-content:center;background:#030912}#load[hidden]{display:none}
+#say{position:absolute;left:-200vw;width:100vw}
+</style></head><body>
+<canvas data-network="true" role="application" aria-label="Golden Network. Press a number from 1 to 4 to choose a dial. Use arrows to change it and Enter to run the instrument. G opens instructions." tabindex="0" id="board" width="1600" height="900"></canvas>
+<div id="say" role="status" aria-live="polite"></div>
+<div id="load">Opening the Aster archive…</div>
+<img id="sky" src="Auric.png" hidden alt="">
+<audio id="music" src="Music/Auric_Drive.mp3" loop preload="auto"></audio>
+<script src="Player/art7.js?v=r14"></script><script src="Player/golden-rules.js?v=r14"></script><script src="Player/link14.js?v=r14"></script><script src="Player/golden.js?v=r14"></script><script src="Player/optics.js?v=r14"></script><script src="Player/zoom.js?v=r14"></script><script src="Player/viewport.js?v=r14"></script></body></html>

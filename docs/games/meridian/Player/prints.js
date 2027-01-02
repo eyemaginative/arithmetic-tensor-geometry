@@ -2,11 +2,11 @@
 'use strict';
 const Prints=(()=>{
  const tau=2*Math.PI,{sin,cos}=Math;
- const ramps=[null,['#5cfff0','#79b9ff'],['#ffbb5e','#ffe0a4'],['#ff816c','#a2eafa'],['#66e6ff','#ffad4d'],['#db92ff','#65effd'],['#6ffdd1','#cf9afe'],['#67e7f7','#ffa951'],['#6cbfff','#ffb65a'],['#fc9855','#77fbea'],['#83eaff','#ffa06b'],['#71ffe1','#f691d8'],['#ff9758','#6dfff8'],['#65fff2','#df97ff']];
- const family=['','Shared diagonals','Shadow prism','Relay lattice','Conjugate orbits','Branch fan','Triple measure','Tension prism','Index wheel','Product circuit','Deep sky survey','Recovery array','Star switchyard','Antipode relay'];
- const rareSet=new Set('1-3 2-5 3-3 3-7 3-14 3-20 4-2 4-4 4-9 4-12 5-6 5-11 5-14 6-6 6-10 6-14 7-2 7-3 8-1 8-4 9-3 9-5 9-6 10-4 10-5 10-6 11-3 11-5 11-6 12-3 12-5 12-6 13-0 13-4 13-5 13-6'.split(' '));
+ const ramps=[null,['#5cfff0','#79b9ff'],['#ffbb5e','#ffe0a4'],['#ff816c','#a2eafa'],['#66e6ff','#ffad4d'],['#db92ff','#65effd'],['#6ffdd1','#cf9afe'],['#67e7f7','#ffa951'],['#6cbfff','#ffb65a'],['#fc9855','#77fbea'],['#83eaff','#ffa06b'],['#71ffe1','#f691d8'],['#ff9758','#6dfff8'],['#65fff2','#df97ff'],['#ffc763','#45fcdc']];
+ const family=['','Shared diagonals','Shadow prism','Relay lattice','Conjugate orbits','Branch fan','Triple measure','Tension prism','Index wheel','Product circuit','Deep sky survey','Recovery array','Star switchyard','Antipode relay','Golden network'];
+ const rareSet=new Set('1-3 2-5 3-3 3-7 3-14 3-20 4-2 4-4 4-9 4-12 5-6 5-11 5-14 6-6 6-10 6-14 7-2 7-3 8-1 8-4 9-3 9-5 9-6 10-4 10-5 10-6 11-3 11-5 11-6 12-3 12-5 12-6 13-0 13-4 13-5 13-6 14-3 14-5 14-6'.split(' '));
  function catalog(world){
-   return world.groups.flat().filter(r=>r.list!=='Studio'||r.key==='7-3'||r.key==='9-6'||r.key==='10-6'||r.key==='11-6'||r.key==='12-6'||r.key==='13-6').map((r,i)=>({...r,edition:i+1,rare:rareSet.has(r.key),name:r.key==='7-3'?'Balance the Prism':r.name,kind:r.key==='9-6'?'Spherical octant':family[r.wing]}))
+   return world.groups.flat().filter(r=>r.list!=='Studio'||r.key==='7-3'||r.key==='9-6'||r.key==='10-6'||r.key==='11-6'||r.key==='12-6'||r.key==='13-6'||r.key==='14-6').map((r,i)=>({...r,edition:i+1,rare:rareSet.has(r.key),name:r.key==='7-3'?'Balance the Prism':r.name,kind:r.key==='9-6'?'Spherical octant':family[r.wing]}))
  }
  function geometry(w,k){
   const V=[],E=[],F=[],put=(x,y,z=0,sz=.049,c=0)=>V.push([x,y,z,sz,c])-1;
@@ -76,6 +76,22 @@ const Prints=(()=>{
    });
    if(k===1){let a=put(-.51,-.83,.24,.03);for(let [x,y] of [[-.08,-.39],[-.24,-.13],[.18,.14],[.04,.34],[.44,.77]]){let b=put(x,y,.24,.03);edge(a,b,0,2.5);a=b}}
    loop(band(8,.25,.14,0,.035),0,1.4);
+  }else if(w===14){
+   // A common golden scaffold. Each bay engraves another layer of the circuit.
+   const p=(1+Math.sqrt(5))/2,a=[[0,1,p],[0,-1,p],[1,p,0],[-1,p,0],[p,0,1],[p,0,-1]];
+   const q=a.concat(a.map(u=>u.map(x=>-x))),r=(k===3?.29:k===2?.24:.39),spots=k===4?[0,1,2,5,10]:k===5?[0,1,2,5,10,9]:k===6?[0,1,2,5,6,10]:k===3?[0,4,6,10]:k===0?[7]:[0,6];
+   const tips=q.map(([x,y,z],i)=>put(x*r,y*r,z*r,spots.includes(i)?.115:.047,spots.includes(i)?0:1));
+   q.forEach(([x,y,z],i)=>{
+    for(let j=0;j<i;j++)if(Math.abs(Math.hypot(x-q[j][0],y-q[j][1],z-q[j][2])-2)<.0001)edge(tips[i],tips[j],spots.includes(i)&&spots.includes(j)?0:2,1.8);
+    if(spots.includes(i))edge(tips[i],star,0,2.6);
+   });
+   if(k===0){for(let j=1;j<=4;j++)loop(band(32,j*.123,-.44+j*.19,.3*j,.016,j%2),j%2,1.6)}
+   if(k===1){for(let d of [-1,1]){let pts=band(20,.64,d*.46,off,.035,d>0?1:0);loop(pts,0,2);pts.forEach(i=>edge(i,tips[d>0?0:6],1))}}
+   if(k===2){for(let i=0;i<6;i++){let ang=tau*i/6,b=[];for(let j=0;j<28;j++){let t=tau*j/28;b.push(put(.68*cos(ang)+.19*cos(t),.68*sin(ang)+.19*sin(t),.28*sin(2*t),.022,i%2))}loop(b,i%2,1.9);edge(b[0],tips[i],i%2,2)}}
+   if(k===3){for(let j=0;j<2;j++){const l=Array.from({length:144},(_,i)=>{let t=i*tau/144;return v(2*t,.74+.17*cos(5*t),.26*sin(5*t+j*.4),.015,j)});loop(l,j,2.4)}}
+   if(k===4){let l=band(25,.95,-.12,0,.03,1);l.forEach((s,j)=>{edge(s,l[(j+10)%25],j%2,1.6);if(j%5===0)edge(s,star,0,3)})}
+   if(k===5){for(let i=0;i<6;i++){let u=put(...q[spots[i]].map(x=>.52*x),.06,0);for(let j=0;j<12;j++)if(spots.includes(j)&&j!==spots[i])edge(u,tips[j],1,1.4)}}
+   if(k===6||k<0){for(let d of [-1,0,1]){let u=Array.from({length:120},(_,i)=>{let t=i*tau/120;return put(.93*cos(t),.85*sin(t)*cos(d),.85*sin(t)*sin(d)+.12*sin(6*t),i%10===0?.044:.01,d?0:1)});loop(u,d?0:1,1.8)}}
   }else if(w===13){
    // A spherical cage and a second motif particular to each instrument.
    const pole=put(0,0,.88,.09,1),south=put(0,0,-.88,.09,0),n=5+k;
@@ -155,8 +171,8 @@ const Prints=(()=>{
       for(let y=0;y<n;y++)for(let x=0;x<n;x++){
         const a=x/(n-1)-.5,b=y/(n-1)-.5,u=k===5?(y%2?1:-1):1;
         const j=put(1.24*a*u,1.24*b,(a*a+b*b)*1.28-.27,.042,(x+y)%2);
-        if(x)edge(j,grid.at(-1),0,1.51);
-        if(y)edge(j,grid.at(-n),1,1.51);
+        if(x)edge(j,grid[grid.length-1],0,1.51);
+        if(y)edge(j,grid[grid.length-n],1,1.51);
         if(x===y||x+y===n-1)edge(j,rim[Math.round((Math.atan2(b,a)/tau+1)*48)%48],2,1.55);
         grid.push(j)
       }

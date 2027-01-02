@@ -2,11 +2,11 @@
 // A collection is a local game record, not an authentication or ownership service.
 const Archive=(()=>{
  const key='atg.archives.v1',legacy='atg.meridian.routes.v1',format='meridian-observer/1';
- const make=name=>({name,route:{wins:{},place:'13-0'},extras:[],copies:{},edition:1,revision:0,backup:-1});
+ const make=name=>({name,route:{wins:{},place:'14-0'},extras:[],copies:{},edition:1,revision:0,backup:-1});
  const requireOk=(b,s='Invalid or incompatible Meridian save.')=>{if(!b)throw Error(s)};
  const title=v=>String(v||'').trim().slice(0,28)||'Observer';
  function open(store,nav,wings){
-  const empty=nav.create(wings,null),scores=empty.rooms.filter(r=>r.list!=='Studio'),bonuses=['7-3','9-6','10-6','11-6','12-6','13-6'];
+  const empty=nav.create(wings,null),scores=empty.rooms.filter(r=>r.list!=='Studio'),bonuses=['7-3','9-6','10-6','11-6','12-6','13-6','14-6'];
   const list=a=>scores.filter(r=>a.route.wins[r.key]).map(r=>r.key).concat(a.extras);
   function verify(o){
     requireOk(o?.edition===1&&typeof o.name==='string'&&o.route?.wins&&typeof o.route.wins==="object"&&!Array.isArray(o.route.wins)&&Array.isArray(o.extras)&&o.copies&&typeof o.copies==="object"&&!Array.isArray(o.copies)&&!o.trades);
@@ -38,7 +38,6 @@ const Archive=(()=>{
   }
   try{
     snapshot=store.getItem(key)??null;
-    // Preview progress can import a same-origin release, but never write back.
     const existing=snapshot;
     if(existing!==null){
       const raw=JSON.parse(existing);

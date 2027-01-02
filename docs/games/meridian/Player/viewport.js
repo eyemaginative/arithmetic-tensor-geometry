@@ -1,6 +1,6 @@
 'use strict';
 (()=>{
- if(typeof document.querySelector!=='function'||typeof Optics==='undefined'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(typeof document.querySelector!=='function'||document.querySelector('[data-network]')||typeof Optics==='undefined'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const sky=document.createElement('canvas'),ctx=sky.getContext('2d');
  sky.setAttribute('aria-hidden','true');sky.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:.6;z-index:1;mask-image:linear-gradient(to bottom,transparent 12%,#000 22%,#000 35%,transparent 47%)';
  document.body.appendChild(sky);

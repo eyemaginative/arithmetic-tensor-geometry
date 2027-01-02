@@ -157,5 +157,8 @@ const Wings=[
 },{
  n:13,title:'Antipode Relay',names:['The Lost Convoy','Mirror Chorus','Blind Frequency','Same Address','Borrowed North','False Home','Sky Loom'],
  main:6,extra:0,role:'Relay instrument',hue:'#82f9ff'
+},{
+ n:14,title:'Golden Network',names:['Wake Signal','Split Light','Six Bells','Ghost Pair','Broken Halo','Last Lantern','Star Atlas'],
+ main:6,extra:0,role:'Signal archive',hue:'#ffce71'
 }];
 if(typeof module!=='undefined')module.exports=Wings;

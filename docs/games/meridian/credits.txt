@@ -342,3 +342,8 @@ Wing 12 · Star Switchyard. Six routing challenges and Orbit Engine use matrix p
 
 Wing 13 · Antipode Relay. The Lost Convoy connects Recovery Array and Star Switchyard. Later voyages explore opposite points, arithmetic and parallel transport on a sphere. The preview shows the expedition briefing. Umbriel and Twin Wake are original artwork and music created for Meridian with OpenAI image generation and Sound. The discussion of antipodal addresses was inspired by Griff Gurwell’s The Golden Geodesic as a Spherical Computer.
 https://ctftheory.com/golden-geodesic-spherical-computer/
+
+Wing 14 · Golden Network. Six scored rooms and Star Atlas follow Aster’s last transmission. Wake Signal appears in the preview. The Auric sky and original track Auric Drive were created with OpenAI image generation and Sound. The seven collectible designs belong to this experiment.
+The model draws on the six Companion Laboratories and the spherical geometry discussed by Griff Gurwell. Its recovery results apply to the stated ATG model. No endorsement is implied.
+https://eyemaginative.github.io/arithmetic-tensor-geometry/labs/conclusions/
+https://ctftheory.com/golden-geodesic-spherical-computer/

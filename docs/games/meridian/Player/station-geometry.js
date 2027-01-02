@@ -10,7 +10,7 @@
  let visit='',phaseNow='',recovered=null;
  const pins={};let incoming=null;let ticket=0,last=0,art=[],t=0,arrowLock=false,playing='',startTime=0;
  let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const tracks=['04_Cross_Current','05_Umbra','06_Relay_Drive','Heliac','Switchback','Parallax','Parallax','Flywheel','Counterflow','Night_Parallax','Signal_Bloom','Phase_Runner','Twin_Wake'];
+ const tracks=['04_Cross_Current','05_Umbra','06_Relay_Drive','Heliac','Switchback','Parallax','Parallax','Flywheel','Counterflow','Night_Parallax','Signal_Bloom','Phase_Runner','Twin_Wake','Auric_Drive'];
  const pad=n=>String(n).padStart(2,'0'),set=(id,msg)=>{$(id).textContent=msg;};
  const active=()=>!inside&&!books&&!menu&&!document.hidden&&!paused;
  const startRadio=()=>{
@@ -76,7 +76,7 @@
      startTime=performance.now();return;
    }
    const slug=r.key==='7-3'?'Loft':'Bay'+r.wing;
-   const cargo=(r.wing===8||r.wing===9||r.wing===10||r.wing===11||r.wing===12||r.wing===13)&&r.need?'~'+encodeURIComponent(world.wins[r.need]||''):r.wing===7&&r.id>0?'~'+encodeURIComponent(world.wins['7-0']||''):'';
+   const cargo=(r.wing===8||r.wing===9||r.wing===10||r.wing===11||r.wing===12||r.wing===13||r.wing===14)&&r.need?'~'+encodeURIComponent(world.wins[r.need]||''):r.wing===7&&r.id>0?'~'+encodeURIComponent(world.wins['7-0']||''):'';
    bay.src=slug+'.html#bay-'+r.id+'-'+ticket+'-'+Number(quiet)+cargo;startTime=performance.now();
  }
  function reading(msg){
@@ -157,14 +157,14 @@
      if(d.kind==='to-yard'&&phaseNow==='array'&&Relay.recover(d.proof)){recovered=d.proof.slice();visitWing('yard');return}
      if(d.kind==='cleared'&&(phaseNow!=='yard'||!recovered||!Array.isArray(d.proof)||d.proof.length!==3))return;
    }
-   if(d.kind==='bonus'&&!bonusWon&&Array.isArray(d.proof)&&d.proof.length===(inside.key==='13-6'?4:inside.key==='12-6'?4:inside.key==='11-6'?4:inside.key==='10-6'?3:2)){
+   if(d.kind==='bonus'&&!bonusWon&&Array.isArray(d.proof)&&d.proof.length===(inside.key==='14-6'?4:inside.key==='13-6'?4:inside.key==='12-6'?4:inside.key==='11-6'?4:inside.key==='10-6'?3:2)){
      const [a,b]=d.proof;
-     const ok=inside.key==='13-6'?!!Relay.receipt(6,d.proof):inside.key==='12-6'?!!Yard.receipt(6,d.proof):inside.key==='11-6'?!!Recovery.receipt(6,d.proof):inside.key==='10-6'?!!Probe.receipt(6,d.proof):inside.key==='9-6'?!!Forge.receipt(6,d.proof):inside.key==='7-3'&&Number.isInteger(a)&&Number.isInteger(b)&&a>=105&&a<=175&&a%5===0&&b>=6&&b<=14&&Gate.balance(a,b).balanced;
+     const ok=inside.key==='14-6'?!!Golden.receipt(6,d.proof):inside.key==='13-6'?!!Relay.receipt(6,d.proof):inside.key==='12-6'?!!Yard.receipt(6,d.proof):inside.key==='11-6'?!!Recovery.receipt(6,d.proof):inside.key==='10-6'?!!Probe.receipt(6,d.proof):inside.key==='9-6'?!!Forge.receipt(6,d.proof):inside.key==='7-3'&&Number.isInteger(a)&&Number.isInteger(b)&&a>=105&&a<=175&&a%5===0&&b>=6&&b<=14&&Gate.balance(a,b).balanced;
      if(ok){bonusWon=true;cab.award(inside,book.list().includes(inside.key));photo()}
    }
    if(d.kind==='cleared'&&!justWon){
      const replay=!!world.wins[inside.key];
-     const payload=inside.wing===13?Relay.receipt(inside.id,inside.id===0?[...recovered,...d.proof]:d.proof):inside.wing===12?Yard.receipt(inside.id,d.proof):inside.wing===11?Recovery.receipt(inside.id,d.proof):inside.wing===10?Probe.receipt(inside.id,d.proof):inside.wing===9?Forge.receipt(inside.id,d.proof):inside.wing===8?Repair.receipt(inside.id,d.proof):inside.wing===7?Gate.receipt(inside.id,d.proof,world.wins['7-0']):d.charge;
+     const payload=inside.wing===14?Golden.receipt(inside.id,d.proof):inside.wing===13?Relay.receipt(inside.id,inside.id===0?[...recovered,...d.proof]:d.proof):inside.wing===12?Yard.receipt(inside.id,d.proof):inside.wing===11?Recovery.receipt(inside.id,d.proof):inside.wing===10?Probe.receipt(inside.id,d.proof):inside.wing===9?Forge.receipt(inside.id,d.proof):inside.wing===8?Repair.receipt(inside.id,d.proof):inside.wing===7?Gate.receipt(inside.id,d.proof,world.wins['7-0']):d.charge;
      if(!payload||!world.award(inside,payload))return;
      justWon=true;cab.award(inside,replay);photo();set('chip','Recovered '+inside.part+'    /    '+world.wins[inside.key]);
      $('out').innerHTML='Walk onward <kbd>Y</kbd>';
@@ -213,7 +213,7 @@
     if(e.code==='Escape'){e.preventDefault();exitBook()}
     cab.key(e);
     if(e.code==='Tab'){
-     let nodes=[...$('vault').querySelectorAll('button:not(:disabled),select:not(:disabled),input:not([hidden]),summary')],last=nodes.at(-1);
+     let nodes=[...$('vault').querySelectorAll('button:not(:disabled),select:not(:disabled),input:not([hidden]),summary')],last=nodes[nodes.length-1];
      if(e.shiftKey&&document.activeElement===nodes[0]){e.preventDefault();last.focus()}
      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();nodes[0].focus()}
     }
@@ -280,7 +280,8 @@
    ['The prime antenna','From the tip to the base, count two, three, five and seven jewels. Each ring has a prime number of positions. How many clicks before all four return to their starting positions if each advances one step per click?'],
    ['The receiving array','Look across the two offset grids. From which angle do the rows coincide? A second instrument is useful when it sees what the first one misses.'],
    ['The braided switchyard','Follow either rail to its starting point. At an apparent crossing, turn the seal sideways. Which rail passes in front?'],
-   ['The antipodal cage','Find the two ends of the bright diameter. The navigation map gives them the same address. Can you follow a path to the other side?']
+   ['The antipodal cage','Find the two ends of the bright diameter. The navigation map gives them the same address. Can you follow a path to the other side?'],
+   ['The golden network','Turn the twelve stars. Each has five neighbors. Find a pair of opposite stars. Can any neighbor see both at once?']
  ];
  const overlay=$('study'),inspect=$('observe'),spinButton=$('study-spin');
  let studyTarget=null,spin=false,angle=0,tilt=0,dragStudy=null,priorFocus=null;
@@ -392,10 +393,10 @@
    }
  }
  try{
-   const initial=location.hash.match(/^#(13|12|11|10|[1-9])$/);
+   const initial=location.hash.match(/^#(14|13|12|11|10|[1-9])$/);
    // A shared wing selects its first door. Keep every earned item in the same save.
    const entry=Number(initial?.[1] || location.hash!=='#resume' && document.documentElement?.dataset?.wing || 0);
-   const slug=({7:'tensegrity',8:'repair-bay',9:'circuit-forge',10:'deep-sky-probe',11:'recovery-array',12:'star-switchyard',13:'antipode-relay'})[entry];
+   const slug=({7:'tensegrity',8:'repair-bay',9:'circuit-forge',10:'deep-sky-probe',11:'recovery-array',12:'star-switchyard',13:'antipode-relay',14:'golden-network'})[entry];
    const fallback=$('lighter')?.querySelector?.('a');
    if(entry && world.groups[entry-1]){
      if(fallback)fallback.href=document.getElementById('unity').dataset?.edition==='2d' ? (slug ? slug+'/' : './#'+entry) : 'gallery.html#'+entry;
@@ -410,10 +411,10 @@
      $('unity').hidden=false;
      window.meridianPose=(x,z,yaw,pitch)=>{if(active()&&ready&&!studyMode)Object.assign(p,{x,z,yaw,pitch});};
      native=await window.startMeridianUnity($('unity'),s=>set('badge',s));
-     send('Layout',world.rooms.map(r=>r.wing===13?'D':r.wing===12?'C':r.wing===11?'B':r.wing===10?'A':String(r.wing)).join(''));sync();photo();send('Motion',reduced?'0':'1');
+     send('Layout',world.rooms.map(r=>r.wing===14?'E':r.wing===13?'D':r.wing===12?'C':r.wing===11?'B':r.wing===10?'A':String(r.wing)).join(''));sync();photo();send('Motion',reduced?'0':'1');
    }else{
-     art=await Promise.all(['FirstLight','Eclipse','Aurelia','Binary','Orbit','Meridian','DeepField','Helix','Corona','Nadir','Array','Junction','Umbriel'].map(async (a,i)=>{
-      const pic=new Image();pic.src=["../shared-index-workshop/FirstLight.png", "../eclipse-gantry/Eclipse.png", "../relay-foundry/Aurelia.png", "../twin-observatories/Binary.png", "../branching-lift/Orbit.png", "../three-receivers/Meridian.png", "../shared-index-workshop/DeepField.png", "Helix.png", "Corona.png", "Nadir.png", "Array.png", "Junction.png", "Umbriel.png"][i];
+     art=await Promise.all(['FirstLight','Eclipse','Aurelia','Binary','Orbit','Meridian','DeepField','Helix','Corona','Nadir','Array','Junction','Umbriel','Auric'].map(async (a,i)=>{
+      const pic=new Image();pic.src=["../shared-index-workshop/FirstLight.png", "../eclipse-gantry/Eclipse.png", "../relay-foundry/Aurelia.png", "../twin-observatories/Binary.png", "../branching-lift/Orbit.png", "../three-receivers/Meridian.png", "../shared-index-workshop/DeepField.png", "Helix.png", "Corona.png", "Nadir.png", "Array.png", "Junction.png", "Umbriel.png", "Auric.png"][i];
       await pic.decode();return pic;
      }));
      await document.fonts.ready;
